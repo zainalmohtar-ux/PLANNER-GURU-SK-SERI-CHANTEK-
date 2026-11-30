@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLANNER GURU SK SERI CHANTEK 2027 (JBA0010)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF9F6',
+            sage: {
+              50: '#F4F7F5',
+              100: '#E3EBE6',
+              200: '#C5D7CD',
+              600: '#4A6B5D',
+              700: '#3B564A',
+              900: '#23352D',
+            },
+            terra: {
+              100: '#F8ECE8',
+              500: '#C87D65',
+              600: '#B0654D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1F2937;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .a4-portrait {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1122px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .a4-landscape {
+      width: 100%;
+      max-width: 1122px;
+      min-height: 794px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet-input {
+      background: transparent;
+      border-bottom: 1px dashed #CBD5E1;
+      transition: all 0.2s;
+      width: 100%;
+      padding: 3px 4px;
+    }
+    .sheet-input:focus {
+      outline: none;
+      border-bottom: 1.5px solid #4A6B5D;
+      background-color: rgba(74, 107, 93, 0.04);
+    }
+
+    .sheet-textarea {
+      background: transparent;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      transition: all 0.2s;
+      width: 100%;
+      padding: 8px;
+      resize: vertical;
+    }
+    .sheet-textarea:focus {
+      outline: none;
+      border-color: #4A6B5D;
+      background-color: rgba(74, 107, 93, 0.03);
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .a4-portrait, .a4-landscape {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-portrait:last-child, .a4-landscape:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      body.print-all-mode .tab-section {
+        display: block !important;
+      }
+      body.print-all-mode #print-all-rekod-extra {
+        display: block !important;
+      }
+      .sheet-input {
+        border-bottom: 1px solid #94A3B8 !important;
+      }
+      .sheet-textarea {
+        border: 1px solid #CBD5E1 !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-sage-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span id="toast-msg">Perubahan disimpan secara automatik</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center shadow-sm font-extrabold text-sm">
+            SKSC
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-stone-900 tracking-tight text-base sm:text-lg">PLANNER GURU SK SERI CHANTEK 2027</h1>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">JBA0010 • Parit Sulong</span>
+            </div>
+            <p class="text-xs text-stone-500">Ruang Kerja Peribadi Guru • Portofolio Tugas (T001–T079), Takwim & OPR</p>
+          </div>
+        </div>
+
+        <!-- Global Workspace Controls -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-sage-50 px-2.5 py-1 rounded-xl border border-sage-200">
+            <span class="text-xs">👤</span>
+            <select id="global-teacher-select" onchange="switchActiveUser(this.value)" class="bg-transparent text-xs font-bold text-sage-900 focus:outline-none max-w-[200px] sm:max-w-[260px]">
+              <!-- Populated by JS -->
+            </select>
+            <button onclick="toggleWorkspaceLock()" id="btn-lock-workspace" title="Kunci / Buka Pilihan Guru" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-white border border-sage-300 text-sage-700 hover:bg-sage-100">
+              🔓 Tukar
+            </button>
+          </div>
+          <button onclick="downloadUpdatedHtml()" title="Muat turun fail HTML dengan semua data terkini semua guru" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition flex items-center gap-1.5">
+            💾 Simpan & Kongsi HTML
+          </button>
+          <button onclick="printCurrentSection()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-sage-600 text-white hover:bg-sage-700 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Cetak Halaman Ini
+          </button>
+          <button onclick="printAllSections()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-terra-600 text-white hover:bg-terra-500 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
+            🖨️ Cetak Semua Bahagian
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Kawalan Pratonton Cetakan (Muncul apabila Mod Pratonton Cetak / Cetak Semua aktif) -->
+      <div id="print-preview-banner" class="hidden py-2.5 px-4 mb-2 rounded-xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🖨️</span>
+          <div>
+            <p class="font-bold text-amber-950" id="print-preview-title">Mod Pratonton Cetakan A4 Aktif</p>
+            <p class="text-amber-800 text-[11px]">Jika tetingkap cetak tidak keluar secara automatik dalam pratonton ini, tekan <strong>Ctrl + P</strong> (Windows) atau <strong>Cmd + P</strong> (Mac), atau klik <em>Buka Tetingkap Cetak</em>.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="triggerBrowserPrint()" class="px-3 py-1.5 rounded-lg bg-sage-600 text-white font-bold hover:bg-sage-700">
+            🖨️ Buka Tetingkap Cetak
+          </button>
+          <button onclick="exitPrintPreviewMode()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 font-bold hover:bg-amber-100">
+            ✕ Keluar Pratonton Cetak
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex space-x-1 overflow-x-auto pb-2.5 pt-1" id="main-nav">
+        <button onclick="switchTab('profil')" data-tab="profil" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>👤</span> 1. Profil & Tugas Saya
+        </button>
+        <button onclick="switchTab('kalendar')" data-tab="kalendar" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>🗓️</span> 2. Kalendar Petak 2027
+        </button>
+        <button onclick="switchTab('mingguan')" data-tab="mingguan" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>⏳</span> 3. Perancangan Mingguan
+        </button>
+        <button onclick="switchTab('rekod')" data-tab="rekod" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>📚</span> 4. Log Tugas, Kelas & Mesyuarat
+        </button>
+        <button onclick="switchTab('opr')" data-tab="opr" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>📸</span> 5. Pelaporan OPR Saya
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="print-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: PROFIL GURU & AGIHAN TUGAS                                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-profil" class="tab-section space-y-6">
+      <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Ruang Kerja Peribadi Guru • SK Seri Chantek (JBA0010)</span>
+          <h2 id="active-workspace-title" class="text-lg font-bold text-stone-900">Ruang Kerja Peribadi Guru</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
+            ✅ Semua perubahan disimpan automatik dalam HTML & boleh dilihat oleh semua guru
+          </span>
+        </div>
+      </div>
+
+      <div class="a4-portrait p-8 sm:p-12 border border-stone-200 space-y-6">
+        <!-- Banner -->
+        <div class="flex items-center justify-between border-b-2 border-sage-600 pb-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Sekolah Kebangsaan Seri Chantek • JBA0010</p>
+            <h3 class="text-2xl font-extrabold text-stone-900 mt-0.5">PROFIL GURU & AGIHAN TUGAS 2027</h3>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-sage-50 border border-sage-200 font-bold text-sage-800 text-xs">Parit Sulong, Johor</span>
+        </div>
+
+        <!-- Maklumat Guru & Sekolah -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl bg-cream border border-stone-200 space-y-3">
+            <h4 class="font-bold text-sage-800 text-xs uppercase tracking-wider border-b border-stone-200 pb-2">A. Maklumat Peribadi Guru</h4>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Nama Penuh Guru</label>
+                <input type="text" data-bind="profile.nama" readonly class="sheet-input font-bold text-stone-900 bg-stone-100/60 rounded px-2" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Jawatan Hakiki</label>
+                  <input type="text" data-bind="profile.jawatan" class="sheet-input text-stone-800" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Opsyen Utama</label>
+                  <input type="text" data-bind="profile.opsyen" class="sheet-input font-semibold text-sage-800" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Gred Jawatan</label>
+                  <input type="text" data-bind="profile.gred" placeholder="Cth: DG41 / DG44" class="sheet-input text-stone-800" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">No. Telefon</label>
+                  <input type="text" data-bind="profile.telefon" placeholder="01X-XXXXXXX" class="sheet-input text-stone-800" />
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Emel Rasmi DELIMa</label>
+                <input type="text" data-bind="profile.emel" placeholder="g-xxxxxxxx@moe-dl.edu.my" class="sheet-input text-stone-800" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-cream border border-stone-200 space-y-3">
+            <h4 class="font-bold text-terra-600 text-xs uppercase tracking-wider border-b border-stone-200 pb-2">B. Maklumat Sekolah & Kelas</h4>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Nama Sekolah & Kod</label>
+                <input type="text" data-bind="profile.sekolah" class="sheet-input font-bold text-stone-900" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">PPD / Negeri</label>
+                  <input type="text" data-bind="profile.ppd" class="sheet-input text-stone-800" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Kelas Diajar / Kelas Angkat</label>
+                  <input type="text" data-bind="profile.kelas" placeholder="Cth: 5 Cerdik" class="sheet-input text-stone-800" />
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Mata Pelajaran Utama</label>
+                <input type="text" data-bind="profile.subjek" placeholder="Cth: Bahasa Melayu / Matematik" class="sheet-input text-stone-800" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Falsafah / Sasaran Peribadi 2027</label>
+                <input type="text" data-bind="profile.moto" class="sheet-input italic text-sage-800" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portofolio Tugas Rasmi Guru Ini Sahaja -->
+        <div class="p-5 rounded-2xl border border-sage-200 bg-sage-50/50 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-sage-900 text-xs uppercase tracking-wider">C. Senarai Jawatan & Agihan Tugas Rasmi Saya</h4>
+              <p class="text-[11px] text-sage-700">Hanya tugas rasmi yang dilantik kepada guru ini dipaparkan</p>
+            </div>
+            <span id="profile-duty-points" class="text-xs font-bold px-3 py-1 rounded-full bg-sage-600 text-white shadow-sm">0 Tugas • 0 Pemberat</span>
+          </div>
+          <div id="profile-duties-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Barisan Pentadbir SK Seri Chantek -->
+        <div class="space-y-2.5">
+          <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wider">D. Barisan Pentadbir SK Seri Chantek (JBA0010)</h4>
+          <div id="profile-admins-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Senarai Semak Awal Tahun Guru -->
+        <div class="p-5 rounded-2xl border border-stone-200 bg-white space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wider">E. Senarai Semak Persediaan Awal Tahun 2027 (Mengikut Jawatan)</h4>
+              <p id="checklist-role-subtitle" class="text-[11px] text-stone-500">Disesuaikan mengikut jawatan hakiki & agihan tugas rasmi guru</p>
+            </div>
+            <span id="checklist-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-800">0/6 Selesai</span>
+          </div>
+          <div id="teacher-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: KALENDAR PETAK 2027 (LANDSKAP A4)                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-kalendar" class="tab-section hidden space-y-6">
+      <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 2 • Takwim & Catatan Harian Peribadi</span>
+            <h2 class="text-lg font-bold text-stone-900">Kalendar Petak Guru 2027 (Susun Atur Landskap A4)</h2>
+          </div>
+          <span class="text-xs text-stone-500">Klik mana-mana petak tarikh untuk menaip catatan peribadi anda</span>
+        </div>
+        <div id="month-pills" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div id="kalendar-sheet" class="a4-landscape p-6 sm:p-8 border border-stone-200 flex flex-col justify-between">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: PERANCANGAN MINGGUAN (53 MINGGU BERTARIKH 2027)                -->
+    <!-- ===================================================================== -->
+    <section id="tab-mingguan" class="tab-section hidden space-y-6">
+      <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 3 • Log Tugasan & Fokus Mingguan Peribadi</span>
+          <h2 class="text-lg font-bold text-stone-900">Perancangan Kerja Mingguan Guru 2027</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="stepWeek(-1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700">◀</button>
+          <select id="week-select" onchange="pickWeek(this.value)" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-cream text-xs sm:text-sm font-bold text-stone-800 focus:outline-none">
+            <!-- 53 weeks -->
+          </select>
+          <button onclick="stepWeek(1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700">▶</button>
+        </div>
+      </div>
+
+      <div id="mingguan-sheet" class="a4-portrait p-7 sm:p-10 border border-stone-200 space-y-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: REKOD KELAS, MESYUARAT, TAKWIM & PORTOFOLIO TUGAS SAYA         -->
+    <!-- ===================================================================== -->
+    <section id="tab-rekod" class="tab-section hidden space-y-6">
+      <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 4 • Buku Log Peribadi Guru</span>
+          <h2 class="text-lg font-bold text-stone-900">Rekod Takwim, Minit Curai Mesyuarat, Kelas & Tugas Rasmi Saya</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setRekodSub('takwim')" id="btn-rekod-takwim" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-600 text-white">Takwim Program Saya</button>
+          <button onclick="setRekodSub('mesyuarat')" id="btn-rekod-mesyuarat" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">Log Mesyuarat / Taklimat</button>
+          <button onclick="setRekodSub('kelas')" id="btn-rekod-kelas" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">Rekod Kelas Diajar</button>
+          <button onclick="setRekodSub('tugas')" id="btn-rekod-tugas" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">Portofolio Tugas Saya</button>
+        </div>
+      </div>
+
+      <div id="rekod-sheet" class="a4-portrait p-8 sm:p-11 border border-stone-200 space-y-6">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Kontena Khas Cetakan Penuh Semua Sub-Log (Takwim, Mesyuarat, Kelas & Portofolio Tugas) -->
+      <div id="print-all-rekod-extra" class="hidden space-y-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: PELAPORAN ONE-PAGE REPORT (OPR) BERGAMBAR                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-opr" class="tab-section hidden space-y-6">
+      <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 5 • Dokumentasi Bergambar Peribadi</span>
+          <h2 class="text-lg font-bold text-stone-900">Laporan Program / Aktiviti One-Page (OPR) SK Seri Chantek</h2>
+        </div>
+        <span class="text-xs text-stone-500">Disediakan khusus atas nama pemilik akaun guru ini</span>
+      </div>
+
+      <div class="a4-portrait p-8 sm:p-11 border border-stone-200 space-y-5">
+        <div class="border-b-2 border-sage-700 pb-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Sekolah Kebangsaan Seri Chantek • JBA0010</p>
+            <h3 class="text-2xl font-extrabold text-stone-900">LAPORAN PROGRAM / AKTIVITI (OPR)</h3>
+          </div>
+          <div class="text-right text-xs text-stone-500">
+            <p class="font-bold text-stone-800">PARIT SULONG, BATU PAHAT</p>
+            <p>Sesi Persekolahan 2027</p>
+          </div>
+        </div>
+
+        <!-- Butiran Program -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-cream p-5 rounded-2xl border border-stone-200 text-xs sm:text-sm">
+          <div class="sm:col-span-2">
+            <label class="text-[11px] font-bold text-stone-500 uppercase">Nama Program / Aktiviti</label>
+            <input type="text" data-bind="opr.tajuk" class="sheet-input font-bold text-base text-stone-900" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-stone-500 uppercase">Tarikh & Hari</label>
+            <input type="text" data-bind="opr.tarikh" class="sheet-input text-stone-800" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-stone-500 uppercase">Masa & Tempat</label>
+            <input type="text" data-bind="opr.tempat" class="sheet-input text-stone-800" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-stone-500 uppercase">Kumpulan Sasaran & Kehadiran</label>
+            <input type="text" data-bind="opr.sasaran" class="sheet-input text-stone-800" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-stone-500 uppercase">Unit / Panitia Anjuran</label>
+            <input type="text" data-bind="opr.anjuran" class="sheet-input text-stone-800" />
+          </div>
+        </div>
+
+        <!-- Objektif & Impak -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl border border-stone-200 space-y-1.5">
+            <h4 class="text-xs font-bold uppercase text-sage-700">Objektif Pelaksanaan</h4>
+            <textarea rows="4" data-bind="opr.objektif" class="sheet-textarea text-xs"></textarea>
+          </div>
+          <div class="p-4 rounded-xl border border-stone-200 space-y-1.5">
+            <h4 class="text-xs font-bold uppercase text-terra-600">Impak & Rumusan Aktiviti</h4>
+            <textarea rows="4" data-bind="opr.impak" class="sheet-textarea text-xs"></textarea>
+          </div>
+        </div>
+
+        <!-- Lensa Dokumentasi -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase text-stone-700">Lensa Dokumentasi Program</h4>
+            <span class="no-print text-[11px] text-stone-400">Klik kotak di bawah untuk muat naik gambar aktiviti</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <label class="cursor-pointer h-44 rounded-2xl border-2 border-dashed border-stone-300 bg-cream/70 hover:border-sage-500 flex flex-col items-center justify-center overflow-hidden transition">
+              <img id="opr-img-1" class="hidden w-full h-full object-cover" alt="Gambar Program 1" />
+              <div id="opr-ph-1" class="text-center p-4 space-y-1">
+                <span class="text-2xl">📸</span>
+                <p class="text-xs font-semibold text-stone-600">Muat Naik Gambar 1</p>
+                <p class="text-[10px] text-stone-400">Sesi Utama / Taklimat</p>
+              </div>
+              <input type="file" accept="image/*" onchange="uploadOprImg(event, 1)" class="hidden" />
+            </label>
+
+            <label class="cursor-pointer h-44 rounded-2xl border-2 border-dashed border-stone-300 bg-cream/70 hover:border-sage-500 flex flex-col items-center justify-center overflow-hidden transition">
+              <img id="opr-img-2" class="hidden w-full h-full object-cover" alt="Gambar Program 2" />
+              <div id="opr-ph-2" class="text-center p-4 space-y-1">
+                <span class="text-2xl">🖼️</span>
+                <p class="text-xs font-semibold text-stone-600">Muat Naik Gambar 2</p>
+                <p class="text-[10px] text-stone-400">Penglibatan Murid / Guru</p>
+              </div>
+              <input type="file" accept="image/*" onchange="uploadOprImg(event, 2)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Pengesahan Pentadbir SK Seri Chantek -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-3 text-xs text-stone-600">
+          <div class="space-y-6">
+            <div>
+              <p class="font-semibold text-stone-500">Disediakan oleh,</p>
+              <select id="opr-sel-prepared" onchange="setOprSigner('prepared', this.value)" class="no-print mt-1 w-full text-[11px] bg-cream border border-stone-300 rounded-lg px-2 py-1 text-stone-700"></select>
+            </div>
+            <div class="border-t border-stone-400 pt-1.5">
+              <input type="text" data-bind="opr.prepName" class="sheet-input font-bold text-stone-800 text-xs" />
+              <input type="text" data-bind="opr.prepRole" class="sheet-input text-[11px] text-stone-500" />
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <p class="font-semibold text-stone-500">Disemak oleh,</p>
+              <select id="opr-sel-reviewed" onchange="setOprSigner('reviewed', this.value)" class="no-print mt-1 w-full text-[11px] bg-cream border border-stone-300 rounded-lg px-2 py-1 text-stone-700"></select>
+            </div>
+            <div class="border-t border-stone-400 pt-1.5">
+              <input type="text" data-bind="opr.revName" class="sheet-input font-bold text-stone-800 text-xs" />
+              <input type="text" data-bind="opr.revRole" class="sheet-input text-[11px] text-stone-500" />
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <p class="font-semibold text-stone-500">Disahkan oleh,</p>
+              <select id="opr-sel-approved" onchange="setOprSigner('approved', this.value)" class="no-print mt-1 w-full text-[11px] bg-cream border border-stone-300 rounded-lg px-2 py-1 text-stone-700"></select>
+            </div>
+            <div class="border-t border-stone-400 pt-1.5">
+              <input type="text" data-bind="opr.appName" class="sheet-input font-bold text-stone-800 text-xs" />
+              <input type="text" data-bind="opr.appRole" class="sheet-input text-[11px] text-stone-500" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simpanan Data Terbenam Dalam HTML (Dikongsi Untuk Semua Guru) -->
+  <script id="embedded-all-teachers-data" type="application/json">{}</script>
+
+  <script>
+    // =========================================================================
+    // 1. DATA SEDIA ADA SK SERI CHANTEK (JBA0010) - TANPA NOMBOR KP
+    //    MERANGKUMI 79 REKOD AGIHAN TUGAS RASMI (T001 - T079)
+    // =========================================================================
+    const SKSC_ADMINS = [
+      { role: "GURU BESAR", name: "ZAINAL BIN MOHTAR" },
+      { role: "GPK PENTADBIRAN", name: "ROZITA BINTI KAMARI" },
+      { role: "GPK HEM", name: "MOHD HANIFF BIN KADIS" },
+      { role: "GPK KOKURIKULUM", name: "SHAHRUN RAZI BIN TAWFEK AHMAD" }
+    ];
+
+    const SKSC_TEACHERS = [
+      { name: "PN. NORIZAN BINTI MOHD YUSOF", role: "GURU PERPUSTAKAAN DAN MEDIA", opsyen: "BAHASA MELAYU" },
+      { name: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", role: "GURU PRASEKOLAH", opsyen: "PRA SEKOLAH" },
+      { name: "PN. MAHYUN BINTI MA’AROF", role: "GURU PEMULIHAN", opsyen: "PEMULIHAN" },
+      { name: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", role: "GURU AKADEMIK BIASA", opsyen: "BAHASA INGGERIS" },
+      { name: "EN. GHOZAHAR BIN GHOZI", role: "GURU AKADEMIK BIASA", opsyen: "PENDIDIKAN ISLAM" },
+      { name: "EN. HASBUN NAZLI BIN KOMAR", role: "GURU AKADEMIK BIASA", opsyen: "PENDIDIKAN JASMANI" },
+      { name: "EN. MOHAMAD JAMSARI BIN PARMO", role: "GURU AKADEMIK BIASA", opsyen: "PENGAJIAN MELAYU" },
+      { name: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", role: "GURU AKADEMIK BIASA", opsyen: "BAHASA INGGERIS" },
+      { name: "EN. MOHD HARITH BIN ABDUL RAHIM", role: "GURU AKADEMIK BIASA", opsyen: "BAHASA CINA" },
+      { name: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", role: "GURU AKADEMIK BIASA", opsyen: "BAHASA ARAB" },
+      { name: "PN. KAMALIAH BINTI SAABAN", role: "GURU AKADEMIK BIASA", opsyen: "BAHASA ARAB" },
+      { name: "PN. NORAZILAH BINTI SAMIJAN", role: "GURU AKADEMIK BIASA", opsyen: "MATEMATIK" },
+      { name: "PN. NOR HAZLILA BINTI BASIRAN", role: "GURU AKADEMIK BIASA", opsyen: "MATEMATIK" },
+      { name: "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", role: "GURU AKADEMIK BIASA", opsyen: "PENDIDIKAN" },
+      { name: "CIK NUR MUIEZAH BINTI MUHYDIN", role: "GURU AKADEMIK BIASA", opsyen: "SENI VISUAL" },
+      { name: "PN. PUSPAWATI BINTI PARNI", role: "GURU AKADEMIK BIASA", opsyen: "BAHASA INGGERIS" },
+      { name: "PN. SALBIAH BINTI BUANG", role: "GURU PENDIDIKAN ISLAM", opsyen: "SEJARAH / BAHASA MELAYU" },
+      { name: "PN. SITI FATIMAH BINTI AHMAD", role: "GURU PENDIDIKAN ISLAM", opsyen: "PENDIDIKAN ISLAM" },
+      { name: "PN. SITI NADIRA BINTI ABU SAMAH", role: "GURU PENDIDIKAN ISLAM", opsyen: "PENDIDIKAN ISLAM" }
+    ];
+
+    const SKSC_DUTIES = [
+      { code: "T001", title: "Ketua Panitia Matematik", desc: "Mempengerusikan mesyuarat panitia, merancang pelan strategik peningkatan prestasi Matematik, menyelaraskan RPT/DSKP serta mengurus peruntukan PCG panitia.", field: "Kurikulum", weight: 8, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
+      { code: "T002", title: "Setiausaha Unit Pentadbiran", desc: "Mengurus surat-menyurat rasmi pentadbiran, menyediakan minit mesyuarat pengurusan & guru, serta menyelaras takwim dan dokumentasi induk sekolah.", field: "Pentadbiran", weight: 8, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
+      { code: "T003", title: "Setiausaha JPKA / JKPAK", desc: "Menyelaras mesyuarat Jawatankuasa Pengurusan Kewangan dan Akaun (JPKA) serta Pengurusan Aset Alih Kerajaan (JKPAK) secara berkala setiap suku tahun.", field: "Kewangan", weight: 5, teacher: "EN. MOHAMAD JAMSARI BIN PARMO", option: "PENGAJIAN MELAYU" },
+      { code: "T004", title: "Juruaudit Dalaman", desc: "Menjalankan semakan dan pengauditan dalaman ke atas penyata kewangan sekolah, buku tunai, resit rasmi dan tatacara perolehan mengikut pekeliling kewangan.", field: "Kewangan", weight: 6, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T005", title: "Pegawai Aset", desc: "Mendaftar semua penerimaan harta modal dan aset alih bernilai rendah (KEW.PA), mengemas kini daftar lokasi aset serta mengurus pelupusan dan kehilangan aset.", field: "Aset dan Inventori", weight: 4, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
+      { code: "T006", title: "Pegawai Pemeriksa Aset Alih", desc: "Melaksanakan pemeriksaan fizikal tahunan ke atas semua aset alih dan inventori sekolah serta menyediakan laporan pemeriksaan rasmi untuk dihantar ke PPD/JPN.", field: "Aset dan Inventori", weight: 6, teacher: "PN. SITI NADIRA BINTI ABU SAMAH", option: "PENDIDIKAN ISLAM" },
+      { code: "T007", title: "Setiausaha JPMS", desc: "Menyelaras Jawatankuasa Pengurusan Maklumat Sekolah (JPMS), memastikan kesahihan data operasi sekolah serta mengesahkan pelaporan data peringkat sekolah.", field: "Data dan Maklumat", weight: 5, teacher: "PN. NORIZAN BINTI MOHD YUSOF", option: "BAHASA MELAYU" },
+      { code: "T008", title: "Ketua Panitia RBT", desc: "Menyelaras kurikulum Reka Bentuk dan Teknologi, mengurus bengkel RBT, keselamatan peralatan pertukangan serta keperluan bahan amali murid.", field: "Kurikulum", weight: 6, teacher: "EN. HASBUN NAZLI BIN KOMAR", option: "PENDIDIKAN JASMANI" },
+      { code: "T009", title: "Penyelaras Sivik", desc: "Menyelaras penerapan nilai teras pendidikan sivik dalam mata pelajaran teras dan perhimpunan rasmi sekolah sepanjang tahun.", field: "Kurikulum", weight: 6, teacher: "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", option: "PENDIDIKAN" },
+      { code: "T010", title: "Penyelaras EMIS / SK@S / SSQS", desc: "Mengemas kini data asas sekolah dalam sistem EMIS Online, menyelaras penilaian kendiri Standard Kualiti Pendidikan (SK@S) dan penarafan pembestarian SSQS.", field: "Data dan Maklumat", weight: 3, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
+      { code: "T011", title: "Penyelaras e-SPLG / SPLKPM", desc: "Merekod dan memantau pencapaian hari berkursus (CPD) serta latihan dalam perkhidmatan semua guru dan AKP dalam sistem SPLKPM.", field: "Pembangunan Profesional", weight: 5, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
+      { code: "T012", title: "Setiausaha Unit Kurikulum", desc: "Mengurus mesyuarat Jawatankuasa Kurikulum Sekolah, menyediakan minit mesyuarat, menyelaras jadual waktu induk dan pelaporan akademik sekolah.", field: "Kurikulum", weight: 9, teacher: "PN. PUSPAWATI BINTI PARNI", option: "BAHASA INGGERIS" },
+      { code: "T013", title: "Penyelaras Dialog Prestasi", desc: "Menyediakan analisis data pencapaian murid dan menyelaras sesi Dialog Prestasi Kurikulum bersama pentadbir serta ketua panitia.", field: "Kurikulum", weight: 4, teacher: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", option: "BAHASA INGGERIS" },
+      { code: "T014", title: "Penyelaras Pencerapan dan Semakan Hasil Kerja", desc: "Menyediakan jadual pencerapan PdPc guru (SK@S Standard 4) dan jadual semakan buku latihan murid serta mengumpul rumusan pelaporan.", field: "Kurikulum", weight: 5, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
+      { code: "T015", title: "Penyelaras JDT FC", desc: "Menyelaras program kerjasama pembangunan bola sepak akar umbi JDT FC peringkat sekolah termasuk pemilihan pemain dan jadual latihan.", field: "Kurikulum", weight: 6, teacher: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", option: "BAHASA INGGERIS" },
+      { code: "T016", title: "Penyelaras SEGAK", desc: "Menyelaras pelaksanaan ujian kecergasan fizikal SEGAK dan BMI bagi murid Tahap 2 sebanyak dua kali setahun serta merekod data dalam sistem PAJSK.", field: "Kokurikulum", weight: 6, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
+      { code: "T017", title: "Penyelaras RMT dan Susu", desc: "Mengenal pasti murid layak Rancangan Makanan Tambahan dan Program Susu Sekolah, memantau kualiti penyediaan makanan serta rekod kehadiran penerima.", field: "Hal Ehwal Murid", weight: 3, teacher: "CIK NUR MUIEZAH BINTI MUHYDIN", option: "SENI VISUAL" },
+      { code: "T018", title: "Ketua Panitia Bahasa Arab", desc: "Memimpin perancangan PdPc Bahasa Arab, menyelaras aktiviti pengukuhan kosa kata serta mengurus bahan bantu mengajar dan peruntukan panitia.", field: "Kurikulum", weight: 8, teacher: "PN. KAMALIAH BINTI SAABAN", option: "BAHASA ARAB" },
+      { code: "T019", title: "Setiausaha PBD dan UASA", desc: "Menyelaras Pentaksiran Bilik Darjah (PBD) dan Ujian Akhir Sesi Akademik (UASA), mengurus jadual peperiksaan serta pengisian pelaporan dalam sistem IDME.", field: "Peperiksaan dan Pentaksiran", weight: 9, teacher: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", option: "BAHASA ARAB" },
+      { code: "T020", title: "Setiausaha Pentaksiran Psikometrik", desc: "Menyelaras pelaksanaan Inventori Kecerdasan Pelbagai (IKeP) bagi murid Tahun 6 serta menganalisis profil kecenderungan murid.", field: "Peperiksaan dan Pentaksiran", weight: 6, teacher: "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", option: "PENDIDIKAN" },
+      { code: "T021", title: "Ketua Panitia Bahasa Melayu", desc: "Mempengerusikan panitia Bahasa Melayu, merancang program intervensi literasi dan pemulihan bahasa serta mengurus perolehan bahan panitia.", field: "Kurikulum", weight: 8, teacher: "PN. NORIZAN BINTI MOHD YUSOF", option: "BAHASA MELAYU" },
+      { code: "T022", title: "Ketua Panitia Bahasa Inggeris", desc: "Memimpin pelaksanaan program HIP (Highly Immersive Programme), menyelaras penjajaran CEFR serta merancang aktiviti penguasaan Bahasa Inggeris.", field: "Kurikulum", weight: 8, teacher: "CIK NUR MUIEZAH BINTI MUHYDIN", option: "SENI VISUAL" },
+      { code: "T023", title: "Ketua Panitia Pendidikan Islam", desc: "Menyelaras kurikulum Pendidikan Islam, pelaksanaan Kem Bestari Solat, Kem Cemerlang Jawi serta program penghayatan syiar Islam sekolah.", field: "Kurikulum", weight: 8, teacher: "PN. SALBIAH BINTI BUANG", option: "SEJARAH / BAHASA MELAYU" },
+      { code: "T024", title: "Ketua Panitia Sejarah", desc: "Merancang pelaksanaan kurikulum Sejarah Tahap 2, menyelaras Kajian Kes Sejarah murid serta aktiviti patriotisme dan Bulan Kebangsaan.", field: "Kurikulum", weight: 8, teacher: "PN. PUSPAWATI BINTI PARNI", option: "BAHASA INGGERIS" },
+      { code: "T025", title: "Ketua Panitia Pendidikan Jasmani", desc: "Menyelaras RPT Pendidikan Jasmani dan Kesihatan, mengurus stor sukan serta memastikan keselamatan peralatan pendidikan jasmani.", field: "Kurikulum", weight: 8, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
+      { code: "T026", title: "Ketua Panitia Pendidikan Seni Visual", desc: "Menyelaras aktiviti Pendidikan Seni Visual, mengurus keperluan bahan seni murid serta pameran hasil karya kreatif peringkat sekolah.", field: "Kurikulum", weight: 8, teacher: "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", option: "PENDIDIKAN" },
+      { code: "T027", title: "Setiausaha Unit HEM", desc: "Mengurus mesyuarat Jawatankuasa Hal Ehwal Murid, menyediakan minit mesyuarat, menyelaras takwim HEM dan laporan kebajikan serta sahsiah murid.", field: "Hal Ehwal Murid", weight: 9, teacher: "PN. KAMALIAH BINTI SAABAN", option: "BAHASA ARAB" },
+      { code: "T028", title: "Penyelaras APDM dan Pendaftaran Murid", desc: "Mengurus pendaftaran murid baharu Tahun 1, pertukaran masuk/keluar murid, serta memastikan data induk dan kehadiran murid dalam APDM/MOEIS dikemas kini.", field: "Data dan Maklumat", weight: 3, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
+      { code: "T029", title: "Penyelaras Bimbingan dan Kaunseling", desc: "Merancang dan melaksanakan sesi bimbingan individu/kelompok, program motivasi sahsiah serta intervensi kehadiran murid.", field: "Hal Ehwal Murid", weight: 7, teacher: "PN. SALBIAH BINTI BUANG", option: "SEJARAH / BAHASA MELAYU" },
+      { code: "T030", title: "Penyelaras SPBT", desc: "Mengurus penerimaan, agihan, pemulangan dan pelupusan buku teks Skim Pinjaman Buku Teks (SPBT) serta mengurus bilik operasi BOSS.", field: "Hal Ehwal Murid", weight: 7, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
+      { code: "T031", title: "Penyelaras Kantin", desc: "Memantau kebersihan, kualiti makanan, pematuhan harga dan perjanjian pengusaha kantin sekolah melalui laporan kendiri harian.", field: "Hal Ehwal Murid", weight: 7, teacher: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", option: "BAHASA ARAB" },
+      { code: "T032", title: "Penyelaras KWAMP dan Bantuan Murid", desc: "Mengurus permohonan, pengesahan dan agihan bantuan Kumpulan Wang Amanah Pelajar Miskin (KWAMP), BAP serta bantuan kebajikan murid.", field: "Hal Ehwal Murid", weight: 6, teacher: "PN. NORIZAN BINTI MOHD YUSOF", option: "BAHASA MELAYU" },
+      { code: "T033", title: "Penyelaras Disiplin SSDM dan Pengawas", desc: "Mengurus pelantikan dan tugas Badan Pengawas Sekolah, memantau pematuhan peraturan sekolah serta merekod amalan baik dan salah laku dalam sistem SSDM.", field: "Hal Ehwal Murid", weight: 9, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
+      { code: "T034", title: "Penyelaras Kesihatan Murid", desc: "Menyelaras lawatan pasukan kesihatan dan pergigian sekolah, mengurus bilik rawatan/kesihatan serta rekod kesihatan murid.", field: "Hal Ehwal Murid", weight: 6, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T035", title: "Penyelaras Kebersihan Sekolah", desc: "Menyelaras program 3K (Kebersihan, Kesihatan & Keselamatan), pertandingan keceriaan kelas serta memantau kebersihan persekitaran dan tandas sekolah.", field: "Keceriaan dan Keselamatan", weight: 6, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
+      { code: "T036", title: "Penyelaras Keselamatan Sekolah", desc: "Mengurus pelan laluan kecemasan, latihan kebakaran (fire drill), pemeriksaan alat pemadam api serta keselamatan trafik murid.", field: "Keceriaan dan Keselamatan", weight: 4, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
+      { code: "T037", title: "Penyelaras PPDa", desc: "Merancang dan melaksanakan program Pendidikan Pencegahan Dadah (PPDa), sudut info anti-rokok/vape serta minggu kesedaran PPDa.", field: "Hal Ehwal Murid", weight: 5, teacher: "PN. PUSPAWATI BINTI PARNI", option: "BAHASA INGGERIS" },
+      { code: "T038", title: "Penyelaras Guru Penyayang", desc: "Menyelaras aktiviti amalan Guru Penyayang seperti menyambut kehadiran murid di pintu pagar, sambutan hari lahir dan program mentor-mentee.", field: "Hal Ehwal Murid", weight: 5, teacher: "PN. KAMALIAH BINTI SAABAN", option: "BAHASA ARAB" },
+      { code: "T039", title: "Penyelaras Sarana dan Pemuafakatan Sekolah", desc: "Menyelaras penglibatan ibu bapa, komuniti dan pihak swasta (PIBK) dalam program sekolah serta merekod data kehadiran ibu bapa.", field: "Hubungan Komuniti", weight: 6, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
+      { code: "T040", title: "Setiausaha Unit Kokurikulum", desc: "Mengurus mesyuarat induk Kokurikulum, menyelaras jadual perjumpaan mingguan semua unit serta pelaporan aktiviti kokurikulum peringkat sekolah.", field: "Kokurikulum", weight: 9, teacher: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", option: "BAHASA INGGERIS" },
+      { code: "T041", title: "Setiausaha Sukan", desc: "Merancang dan mengurus Kejohanan Olahraga Tahunan sekolah, merentas desa, jadual latihan rumah sukan serta penyelenggaraan padang.", field: "Kokurikulum", weight: 8, teacher: "EN. HASBUN NAZLI BIN KOMAR", option: "PENDIDIKAN JASMANI" },
+      { code: "T042", title: "Setiausaha PAJSK", desc: "Menyelaras pengisian markah penglibatan, penyertaan dan prestasi kokurikulum serta SEGAK murid Tahap 2 dalam portal PAJSK.", field: "Kokurikulum", weight: 5, teacher: "PN. SITI NADIRA BINTI ABU SAMAH", option: "PENDIDIKAN ISLAM" },
+      { code: "T043", title: "Penyelaras Unit Beruniform", desc: "Menyelaras perancangan tahunan, perkhemahan perdana dan pemantauan aktiviti mingguan bagi semua pasukan Badan Beruniform.", field: "Kokurikulum", weight: 5, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
+      { code: "T044", title: "Penyelaras Kelab dan Persatuan", desc: "Menyelaras aktiviti mingguan dan pertandingan ko-akademik bagi semua Kelab dan Persatuan peringkat sekolah.", field: "Kokurikulum", weight: 5, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
+      { code: "T045", title: "Penyelaras Sukan dan Permainan", desc: "Menyelaras latihan dan aktiviti mingguan Kelab Sukan dan Permainan (1Murid 1Sukan) serta pemilihan bakat sukan sekolah.", field: "Kokurikulum", weight: 5, teacher: "EN. HASBUN NAZLI BIN KOMAR", option: "PENDIDIKAN JASMANI" },
+      { code: "T046", title: "Penyelaras Rumah Sukan", desc: "Menyelaras pembahagian ahli rumah sukan murid dan guru penasihat serta jadual latihan rumah sukan.", field: "Kokurikulum", weight: 2, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
+      { code: "T047", title: "Jurulatih Pasukan Sekolah", desc: "Melatih dan membimbing pasukan elit sekolah bagi menyertai kejohanan sukan dan permainan peringkat MSSD/MSSJ.", field: "Kokurikulum", weight: 2, teacher: "EN. HASBUN NAZLI BIN KOMAR", option: "PENDIDIKAN JASMANI" },
+      { code: "T048", title: "Guru Kelas 1 Cerdik", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 1 Cerdik.", field: "Pengurusan Kelas", weight: 8, teacher: "PN. KAMALIAH BINTI SAABAN", option: "BAHASA ARAB" },
+      { code: "T049", title: "Guru Kelas 1 Bijak", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 1 Bijak.", field: "Pengurusan Kelas", weight: 8, teacher: "PN. SITI NADIRA BINTI ABU SAMAH", option: "PENDIDIKAN ISLAM" },
+      { code: "T050", title: "Guru Kelas 2 Cerdik", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 2 Cerdik.", field: "Pengurusan Kelas", weight: 8, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
+      { code: "T051", title: "Guru Kelas 2 Bijak", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 2 Bijak.", field: "Pengurusan Kelas", weight: 8, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
+      { code: "T052", title: "Guru Kelas 3 Cerdik", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 3 Cerdik.", field: "Pengurusan Kelas", weight: 8, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T053", title: "Guru Kelas 4 Cerdik", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 4 Cerdik.", field: "Pengurusan Kelas", weight: 8, teacher: "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", option: "PENDIDIKAN" },
+      { code: "T054", title: "Guru Kelas 4 Bijak", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 4 Bijak.", field: "Pengurusan Kelas", weight: 8, teacher: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", option: "BAHASA INGGERIS" },
+      { code: "T055", title: "Guru Kelas 5 Cerdik", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 5 Cerdik.", field: "Pengurusan Kelas", weight: 8, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
+      { code: "T056", title: "Guru Kelas 5 Bijak", desc: "Mengurus kehadiran harian APDM, rekod profil murid, kutipan maklumat bantuan, keceriaan bilik darjah dan pelaporan prestasi murid Kelas 5 Bijak.", field: "Pengurusan Kelas", weight: 8, teacher: "PN. PUSPAWATI BINTI PARNI", option: "BAHASA INGGERIS" },
+      { code: "T057", title: "Guru Kelas 6 Cerdik", desc: "Mengurus kehadiran harian APDM, rekod profil murid, sijil tamat sekolah rendah, keceriaan kelas dan pelaporan prestasi murid Kelas 6 Cerdik.", field: "Pengurusan Kelas", weight: 8, teacher: "CIK NUR MUIEZAH BINTI MUHYDIN", option: "SENI VISUAL" },
+      { code: "T058", title: "Penolong Guru Kelas 1 Cerdik", desc: "Membantu Guru Kelas 1 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
+      { code: "T059", title: "Penolong Guru Kelas 1 Bijak", desc: "Membantu Guru Kelas 1 Bijak mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
+      { code: "T060", title: "Penolong Guru Kelas 2 Cerdik", desc: "Membantu Guru Kelas 2 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
+      { code: "T061", title: "Penolong Guru Kelas 2 Bijak", desc: "Membantu Guru Kelas 2 Bijak mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
+      { code: "T062", title: "Penolong Guru Kelas 3 Cerdik", desc: "Membantu Guru Kelas 3 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. MOHAMAD JAMSARI BIN PARMO", option: "PENGAJIAN MELAYU" },
+      { code: "T063", title: "Penolong Guru Kelas 4 Cerdik", desc: "Membantu Guru Kelas 4 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
+      { code: "T064", title: "Penolong Guru Kelas 4 Bijak", desc: "Membantu Guru Kelas 4 Bijak mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
+      { code: "T065", title: "Penolong Guru Kelas 5 Cerdik", desc: "Membantu Guru Kelas 5 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. HASBUN NAZLI BIN KOMAR", option: "PENDIDIKAN JASMANI" },
+      { code: "T066", title: "Penolong Guru Kelas 5 Cerdik (Kebajikan & Pentaksiran)", desc: "Membantu Guru Kelas 5 Cerdik dalam pengurusan kebajikan, dokumen pentaksiran dan keceriaan kelas secara bersama.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", option: "BAHASA ARAB" },
+      { code: "T067", title: "Penolong Guru Kelas 6 Cerdik", desc: "Membantu Guru Kelas 6 Cerdik mengurus kehadiran murid, dokumen kelulusan Tahun 6 serta memangku tugas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. SALBIAH BINTI BUANG", option: "SEJARAH / BAHASA MELAYU" },
+      { code: "T068", title: "Ketua Panitia Sains", desc: "Memimpin perancangan PdPc Sains, mengurus bilik sains, keselamatan radas eksperimen serta program STEM peringkat sekolah.", field: "Kurikulum", weight: 8, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
+      { code: "T069", title: "Kedai Buku Sekolah", desc: "Menyelaras urusan pembekalan buku tulis, alat tulis dan keperluan persekolahan murid bersama pengusaha kedai buku sekolah.", field: "Pentadbiran", weight: 6, teacher: "PN. SALBIAH BINTI BUANG", option: "SEJARAH / BAHASA MELAYU" },
+      { code: "T070", title: "Pengerusi Bilik Guru", desc: "Menyelaras kebajikan guru, keceriaan dan kebersihan bilik guru, serta aktiviti sosial Kelab Guru dan Kakitangan (KGKT).", field: "Pentadbiran", weight: 5, teacher: "CIK NUR MUIEZAH BINTI MUHYDIN", option: "SENI VISUAL" },
+      { code: "T071", title: "Penyelaras Lawatan Sekolah", desc: "Menyelaras permohonan kebenaran lawatan sambil belajar murid mengikut garis panduan KPM, pengangkutan serta surat kebenaran waris.", field: "Hal Ehwal Murid", weight: 2, teacher: "CIK NUR MUIEZAH BINTI MUHYDIN", option: "SENI VISUAL" },
+      { code: "T072", title: "Penyelaras Pusat Sumber", desc: "Mengurus operasi Pusat Sumber Sekolah (PSS), pengkatalogan bahan bacaan, jadual penggunaan PSS dan pengawas pusat sumber.", field: "Pentadbiran", weight: 8, teacher: "PN. NORIZAN BINTI MOHD YUSOF", option: "BAHASA MELAYU" },
+      { code: "T073", title: "Penyelaras Nilam", desc: "Menyelaras program galakan membaca Nadi Ilmu Amalan Membaca (NILAM), merekod bacaan murid dalam sistem IQ-NILAM dan anugerah tokoh pembaca.", field: "Pentadbiran", weight: 6, teacher: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", option: "BAHASA ARAB" },
+      { code: "T074", title: "Penyelaras TVPSS", desc: "Mengurus penerbitan kandungan video pendidikan, liputan berita aktiviti sekolah dan pembangunan bakat kru penyiaran TVPSS sekolah.", field: "Pentadbiran", weight: 4, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
+      { code: "T075", title: "Penyelaras ICT", desc: "Menyelaras pengurusan makmal komputer, penyelenggaraan peralatan ICT sekolah, rangkaian internet serta sokongan teknikal DELIMa.", field: "Pentadbiran", weight: 8, teacher: "PN. SITI NADIRA BINTI ABU SAMAH", option: "PENDIDIKAN ISLAM" },
+      { code: "T076", title: "Penyelaras Smart Centre Sekolah", desc: "Mengurus jadual penggunaan bilik Smart Centre / bilik tayangan digital serta memastikan peralatan audio visual berfungsi dengan baik.", field: "Pentadbiran", weight: 4, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
+      { code: "T077", title: "Guru Pra Sekolah", desc: "Merancang dan melaksanakan PdP, menyediakan bahan bantu mengajar, mengurus murid, memastikan keselamatan dan kebajikan, menilai perkembangan murid, menjaga kebersihan kelas serta mengurus rekod dan dokumentasi.", field: "Pengurusan Kelas", weight: 8, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
+      { code: "T078", title: "Setiausaha PIBG", desc: "Perlaksanaan tugas Setiausaha PIBG dalam program, mesyuarat agung dan aktiviti pemuafakatan sekolah.", field: "Pentadbiran", weight: 5, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
+      { code: "T079", title: "Bendahari PIBG", desc: "Pengurusan kewangan, penyata akaun dan rekod sumbangan PIBG sekolah.", field: "Pentadbiran", weight: 4, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" }
+    ];
+
+    function getTeacherDuties(teacherName) {
+      const clean = (teacherName || "").trim().toUpperCase();
+      return SKSC_DUTIES.filter(d => d.teacher.toUpperCase() === clean);
+    }
+
+    function getRoleSpecificChecklist(teacherName, roleName) {
+      const cleanRole = (roleName || "").trim().toUpperCase();
+      const duties = getTeacherDuties(teacherName);
+      const items = [];
+
+      // 1. Item khusus berdasarkan Jawatan Hakiki
+      if (cleanRole === "GURU BESAR") {
+        items.push(
+          "Menyemak & mengesahkan Takwim Induk Pengurusan SK Seri Chantek 2027",
+          "Mempengerusikan Mesyuarat Pengurusan & Guru Bil. 1 / 2027",
+          "Menyemak agihan tugas rasmi guru (T001–T079) & jadual waktu induk",
+          "Memantau kesiapsiagaan fizikal, keselamatan & keceriaan kawasan sekolah",
+          "Menyemak perancangan perbelanjaan PCG & kewangan sekolah awal tahun",
+          "Menyelaras program hari pertama persekolahan & pemuafakatan PIBG"
+        );
+      } else if (cleanRole === "GPK PENTADBIRAN") {
+        items.push(
+          "Menyediakan & menyelaras Jadual Waktu Induk Guru serta Jadual Kelas 2027",
+          "Menyelaras Mesyuarat Jawatankuasa Kurikulum Sekolah Bil. 1 / 2027",
+          "Memastikan RPT, DSKP & Fail Panitia Mata Pelajaran dikemaskini",
+          "Menyusun takwim pencerapan PdPc (SK@S Standard 4) & semakan buku",
+          "Menyelaras pengurusan data operasi sekolah (EMIS / JPMS / SK@S)",
+          "Menyemak rekod latihan dalam perkhidmatan (SPLKPM) semua guru"
+        );
+      } else if (cleanRole === "GPK HEM") {
+        items.push(
+          "Menyelaras pendaftaran murid baharu Tahun 1 & pengesahan data APDM",
+          "Mempengerusikan Mesyuarat Jawatankuasa Hal Ehwal Murid (HEM) Bil. 1",
+          "Menyelaras agihan bantuan awal persekolahan (BAP, KWAMP, RMT & Susu)",
+          "Memastikan agihan buku teks SPBT selesai sebelum sesi persekolahan bermula",
+          "Menyelaras Program Amalan Guru Penyayang & minggu pertama persekolahan",
+          "Memantau tahap kebersihan kantin, tandas & pelan keselamatan (3K)"
+        );
+      } else if (cleanRole === "GPK KOKURIKULUM") {
+        items.push(
+          "Menyediakan Takwim Induk Kokurikulum, Sukan & Permainan 2027",
+          "Menyelaras pendaftaran ahli Badan Beruniform, Kelab/Persatuan & 1M1S",
+          "Mengagihkan murid & guru penasihat mengikut Rumah Sukan sekolah",
+          "Memeriksa keselamatan peralatan stor sukan & penyelenggaraan padang",
+          "Menyelaras jadual latihan merentas desa & kejohanan olahraga tahunan",
+          "Menyusun takwim pentaksiran PAJSK & ujian kecergasan SEGAK Tahap 2"
+        );
+      } else if (cleanRole === "GURU PERPUSTAKAAN DAN MEDIA") {
+        items.push(
+          "Mengemaskini pelan operasi, carta organisasi & jadual penggunaan PSS 2027",
+          "Menyusun bahan bacaan, sudut NILAM & pelantikan Pengawas Pusat Sumber",
+          "Menyelaras Mesyuarat JPMS & semakan kesahihan data sekolah (T007)",
+          "Mempengerusikan Mesyuarat Panitia Bahasa Melayu Bil. 1 / 2027 (T021)",
+          "Mengemaskini rekod murid layak bantuan KWAMP & kebajikan (T032)",
+          "Menyediakan RPT & Jadual Waktu Persendirian sesi persekolahan 2027"
+        );
+      } else if (cleanRole === "GURU PRASEKOLAH") {
+        items.push(
+          "Menyediakan RPT Prasekolah (KSPK) & bahan bantu mengajar awal tahun (T077)",
+          "Menyusun sudut pembelajaran, keselamatan & keceriaan kelas Prasekolah",
+          "Mengemaskini rekod profil murid Prasekolah & taklimat waris awal tahun",
+          "Menyediakan jadual pencerapan PdPc & semakan hasil kerja murid (T014)",
+          "Merancang takwim Sarana Ibu Bapa / PIBK & Setiausaha PIBG (T039 / T078)",
+          "Menyelaras perancangan awal aktiviti Kelab dan Persatuan sekolah (T044)"
+        );
+      } else if (cleanRole === "GURU PEMULIHAN") {
+        items.push(
+          "Mengemaskini data murid pemulihan khas & jadual waktu kelas pemulihan",
+          "Menyediakan bahan bantu mengajar literasi & numerasi serta sudut intervensi",
+          "Menyelaras pencapaian hari berkursus guru dalam sistem SPLKPM (T011)",
+          "Menyemak stok & agihan buku teks di Bilik Operasi SPBT / BOSS (T030)",
+          "Membantu pengurusan kehadiran & keceriaan Kelas 1 Cerdik & 1 Bijak (T058/T059)",
+          "Menyelaras pembahagian ahli & guru penasihat Rumah Sukan (T046)"
+        );
+      } else {
+        // Guru Akademik Biasa & Guru Pendidikan Islam
+        items.push(
+          "Mengemaskini Rancangan Pengajaran Tahunan (RPT) & DSKP mata pelajaran 2027",
+          "Menyediakan Jadual Waktu Persendirian & pelan pengajaran minggu pertama"
+        );
+
+        const classDuty = duties.find(d => d.title.startsWith("Guru Kelas"));
+        const asstDuties = duties.filter(d => d.title.startsWith("Penolong Guru Kelas"));
+        const panitiaDuties = duties.filter(d => d.title.toLowerCase().startsWith("ketua panitia"));
+        const suDuties = duties.filter(d => d.title.toLowerCase().startsWith("setiausaha"));
+        const otherDuties = duties.filter(d =>
+          !d.title.startsWith("Guru Kelas") &&
+          !d.title.startsWith("Penolong Guru Kelas") &&
+          !d.title.toLowerCase().startsWith("ketua panitia") &&
+          !d.title.toLowerCase().startsWith("setiausaha")
+        );
+
+        if (classDuty) {
+          const namaKelas = classDuty.title.replace("Guru Kelas ", "");
+          items.push(
+            `Mengemaskini daftar kehadiran APDM, profil murid & carta organisasi ${namaKelas} (${classDuty.code})`,
+            `Menyusun keceriaan fizikal, pelan tempat duduk & sudut informasi bilik darjah ${namaKelas}`
+          );
+        } else if (asstDuties.length > 0) {
+          const kelasList = asstDuties.map(a => a.title.replace("Penolong Guru Kelas ", "")).join(" & ");
+          items.push(`Membantu pengurusan kehadiran, keceriaan & sudut bacaan ${kelasList}`);
+        }
+
+        panitiaDuties.forEach(p => {
+          items.push(`Mengadakan Mesyuarat ${p.title} Bil. 1 & menyelaras RPT/PCG (${p.code})`);
+        });
+
+        suDuties.forEach(s => {
+          items.push(`Menyediakan takwim, fail induk & surat panggilan mesyuarat ${s.title} (${s.code})`);
+        });
+
+        otherDuties.forEach(o => {
+          items.push(`Menyediakan pelan tindakan awal tahun bagi tugas ${o.title} (${o.code})`);
+        });
+      }
+
+      // Pastikan sekurang-kurangnya 6 item kemas dipaparkan tanpa duplikasi
+      const uniqueItems = [...new Set(items)];
+      const fallbacks = [
+        "Menghadiri Mesyuarat Pengurusan & Guru SK Seri Chantek Bil. 1 / 2027",
+        "Mengemaskini Fail Meja / Portofolio Tugas Khas Peribadi 2027",
+        "Menyemak keperluan bahan bantu mengajar & rekod pentaksiran murid"
+      ];
+      for (const fb of fallbacks) {
+        if (uniqueItems.length >= 6) break;
+        if (!uniqueItems.includes(fb)) uniqueItems.push(fb);
+      }
+
+      return uniqueItems.slice(0, 8);
+    }
+
+    const MONTHS_2027 = [
+      { index: 0, name: "Januari", days: 31, startDay: 5, focus: "Minggu Pertama Persekolahan, Orientasi & Mesyuarat Pengurusan", holidays: { 1: "Tahun Baharu" } },
+      { index: 1, name: "Februari", days: 28, startDay: 1, focus: "Pelancaran Program NILAM, Kepimpinan Murid & Merentas Desa", holidays: { 6: "Tahun Baharu Cina", 7: "Tahun Baharu Cina" } },
+      { index: 2, name: "Mac", days: 31, startDay: 1, focus: "Pentaksiran Bilik Darjah (PBD) Fasa 1 & Latihan Sukan", holidays: { 10: "Hari Raya Aidilfitri", 11: "Hari Raya Aidilfitri" } },
+      { index: 3, name: "April", days: 30, startDay: 4, focus: "Bulan Bahasa, Pentaksiran Psikometrik (IKeP) & Minggu Sains", holidays: {} },
+      { index: 4, name: "Mei", days: 31, startDay: 6, focus: "Sambutan Hari Guru Peringkat SK Seri Chantek & Hari Pekerja", holidays: { 1: "Hari Pekerja", 16: "Hari Guru", 20: "Hari Wesak" } },
+      { index: 5, name: "Jun", days: 30, startDay: 2, focus: "Dialog Prestasi Pertengahan Tahun & Hari Terbuka", holidays: { 7: "Keputeraan YDP Agong", 17: "Hari Raya Aidiladha" } },
+      { index: 6, name: "Julai", days: 31, startDay: 4, focus: "Kejohanan Sukan Tahunan & Perkhemahan Unit Beruniform", holidays: { 7: "Awal Muharram" } },
+      { index: 7, name: "Ogos", days: 31, startDay: 0, focus: "Sambutan Bulan Kebangsaan & Kemerdekaan ke-70", holidays: { 31: "Hari Kebangsaan" } },
+      { index: 8, name: "September", days: 30, startDay: 3, focus: "Pecutan Akademik Tahun 6 & Sambutan Hari Malaysia", holidays: { 16: "Hari Malaysia" } },
+      { index: 9, name: "Oktober", days: 31, startDay: 5, focus: "Ujian Akhir Sesi Akademik (UASA) & Bulan Sukan Negara", holidays: { 28: "Hari Deepavali" } },
+      { index: 10, name: "November", days: 30, startDay: 1, focus: "Hari Anugerah Kecemerlangan & Majlis Apresiasi Tahun 6", holidays: {} },
+      { index: 11, name: "Disember", days: 31, startDay: 3, focus: "Pemulangan Buku Teks (SPBT), Pengurusan Fail & Takwim 2028", holidays: { 25: "Hari Krismas" } }
+    ];
+
+    const STORAGE_META_KEY = "planner_guru_sksc_2027_meta_v4_jba0010";
+    const SHARED_DB_KEY = "planner_guru_sksc_2027_shared_db_jba0010";
+
+    let embeddedDb = loadEmbeddedHtmlDb();
+    let metaState = loadMetaState();
+
+    function loadEmbeddedHtmlDb() {
+      let fromTag = {};
+      try {
+        const tag = document.getElementById("embedded-all-teachers-data");
+        if (tag && tag.textContent.trim()) {
+          fromTag = JSON.parse(tag.textContent.trim());
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      let fromStorage = {};
+      try {
+        const raw = localStorage.getItem(SHARED_DB_KEY);
+        if (raw) fromStorage = JSON.parse(raw);
+      } catch (e) {
+        console.error(e);
+      }
+
+      return { ...fromTag, ...fromStorage };
+    }
+
+    function syncEmbeddedHtmlTag() {
+      try {
+        const tag = document.getElementById("embedded-all-teachers-data");
+        if (tag) {
+          tag.textContent = JSON.stringify(embeddedDb);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      try {
+        localStorage.setItem(SHARED_DB_KEY, JSON.stringify(embeddedDb));
+      } catch (e) {
+        console.warn("Ruang storan pelayar penuh, data kekal disimpan dalam dokumen HTML:", e);
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toast-msg");
+        if (toast && toastMsg) {
+          toastMsg.textContent = "Disimpan dalam HTML (Sila klik 'Simpan & Kongsi HTML' untuk muat turun salinan)";
+          toast.classList.remove("translate-y-20", "opacity-0");
+        }
+      }
+    }
+
+    function loadMetaState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_META_KEY);
+        if (raw) {
+          return { activeUserName: "PN. NORIZAN BINTI MOHD YUSOF", locked: false, ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      return { activeUserName: "PN. NORIZAN BINTI MOHD YUSOF", locked: false };
+    }
+
+    function saveMetaState() {
+      try {
+        localStorage.setItem(STORAGE_META_KEY, JSON.stringify(metaState));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function getUserSlug(teacherName) {
+      return (teacherName || "default").trim().toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+    }
+
+    function buildDefaultUserState(teacherName) {
+      const clean = (teacherName || "").trim().toUpperCase();
+      const adminObj = SKSC_ADMINS.find(a => a.name.toUpperCase() === clean);
+      const teacherObj = SKSC_TEACHERS.find(t => t.name.toUpperCase() === clean);
+      const person = adminObj
+        ? { name: adminObj.name, role: adminObj.role, opsyen: "PENTADBIRAN" }
+        : (teacherObj || SKSC_TEACHERS[0]);
+
+      const myDuties = getTeacherDuties(person.name);
+      const classDuty = myDuties.find(d => d.title.startsWith("Guru Kelas") || d.title.startsWith("Guru Pra"));
+      const assignedClass = classDuty
+        ? classDuty.title.replace("Guru Kelas ", "").replace("Guru ", "")
+        : (person.role === "GURU PEMULIHAN" ? "Kelas Pemulihan Khas" : "Semua Kelas / Unit Khas");
+
+      const myClassRows = [];
+      if (classDuty) {
+        myClassRows.push({
+          kelas: `${assignedClass} (${classDuty.code})`,
+          subjek: person.opsyen || "",
+          bilMurid: "",
+          catatan: classDuty.title
+        });
+      }
+      const asstDuties = myDuties.filter(d => d.title.startsWith("Penolong Guru Kelas"));
+      asstDuties.forEach(ad => {
+        myClassRows.push({
+          kelas: `${ad.title.replace("Penolong Guru Kelas ", "")} (${ad.code})`,
+          subjek: person.opsyen || "",
+          bilMurid: "",
+          catatan: "Penolong Guru Kelas"
+        });
+      });
+      if (myClassRows.length === 0) {
+        myClassRows.push({ kelas: assignedClass, subjek: person.opsyen || "", bilMurid: "", catatan: "" });
+      }
+
+      const myTakwimRows = myDuties.slice(0, 4).map(d => ({
+        tarikh: "Sepanjang 2027",
+        program: `Pelaksanaan Tugas ${d.title} (${d.code})`,
+        unit: d.field,
+        status: "Dirancang"
+      }));
+      if (myTakwimRows.length === 0) {
+        myTakwimRows.push({ tarikh: "Januari 2027", program: "Pengurusan & Pemantauan Sekolah", unit: "Pentadbiran", status: "Dirancang" });
+      }
+
+      return {
+        currentMonth: 0,
+        currentWeek: 1,
+        rekodSub: "takwim",
+        profile: {
+          nama: person.name,
+          jawatan: person.role,
+          opsyen: person.opsyen || "",
+          gred: "",
+          telefon: "",
+          emel: "jba0010@moe.edu.my",
+          sekolah: "SK Seri Chantek (JBA0010)",
+          ppd: "PPD Batu Pahat, Johor",
+          kelas: assignedClass,
+          subjek: person.opsyen || "",
+          moto: "Mendidik Dengan Kasih Sayang, Membina Generasi Cemerlang"
+        },
+        checklist: { 0: true },
+        calendarNotes: {
+          "0-3": "Mesyuarat Guru Bil. 1 / 2027",
+          "0-4": "Hari Pertama Persekolahan 2027"
+        },
+        weeklyPlans: {},
+        rekod: {
+          takwim: myTakwimRows,
+          mesyuarat: [
+            { tarikh: "3 Jan 2027", tajuk: "Mesyuarat Pengurusan & Guru Bil. 1/2027", tempat: "Bilik Gerakan SKSC", pengerusi: "ZAINAL BIN MOHTAR (Guru Besar)", tindakan: "" },
+            { tarikh: "", tajuk: "", tempat: "", pengerusi: "", tindakan: "" }
+          ],
+          kelas: myClassRows
+        },
+        opr: {
+          tajuk: myDuties[0] ? `Program ${myDuties[0].title} 2027` : "Program Sekolah SK Seri Chantek 2027",
+          tarikh: "2027",
+          tempat: "SK Seri Chantek, Parit Sulong",
+          sasaran: "Murid SK Seri Chantek",
+          anjuran: myDuties[0] ? `${myDuties[0].field} (${myDuties[0].code})` : "SK Seri Chantek",
+          objektif: "1. Melaksanakan perancangan tahunan unit dengan berkesan.\n2. Meningkatkan penglibatan dan kecemerlangan murid.",
+          impak: "Program berjalan lancar dan mencapai objektif yang ditetapkan.",
+          prepName: person.name,
+          prepRole: `${person.role}, SK Seri Chantek`,
+          revName: "ROZITA BINTI KAMARI",
+          revRole: "GPK PENTADBIRAN, SK Seri Chantek",
+          appName: "ZAINAL BIN MOHTAR",
+          appRole: "GURU BESAR, SK Seri Chantek",
+          img1: "",
+          img2: ""
+        }
+      };
+    }
+
+    function loadUserState(teacherName) {
+      const slug = getUserSlug(teacherName);
+      if (embeddedDb && embeddedDb[slug]) {
+        const base = buildDefaultUserState(teacherName);
+        const merged = { ...base, ...embeddedDb[slug] };
+        if (merged.profile) {
+          if (merged.profile.sekolah === "SK Seri Chantek (JBA0039)") {
+            merged.profile.sekolah = "SK Seri Chantek (JBA0010)";
+          }
+          if (merged.profile.emel === "jba0039@moe.edu.my") {
+            merged.profile.emel = "jba0010@moe.edu.my";
+          }
+        }
+        return merged;
+      }
+      return buildDefaultUserState(teacherName);
+    }
+
+    let state = loadUserState(metaState.activeUserName);
+
+    let toastTimer;
+    function saveState(notify = false) {
+      try {
+        const slug = getUserSlug(metaState.activeUserName);
+        embeddedDb[slug] = JSON.parse(JSON.stringify(state));
+        syncEmbeddedHtmlTag();
+        if (notify) {
+          const toast = document.getElementById("toast");
+          document.getElementById("toast-msg").textContent = `Disimpan automatik dalam HTML (${state.profile.nama})`;
+          toast.classList.remove("translate-y-20", "opacity-0");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.add("translate-y-20", "opacity-0");
+          }, 2000);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function downloadUpdatedHtml() {
+      saveState(false);
+      syncEmbeddedHtmlTag();
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Planner_Guru_SK_Seri_Chantek_2027_Terkini.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = "Fail HTML mengandungi semua data guru telah dimuat turun!";
+      toast.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // 3. NAVIGASI TAB & PENUKARAN RUANG KERJA GURU
+    // =========================================================================
+    let activeTabId = "profil";
+
+    function switchTab(tabId) {
+      activeTabId = tabId;
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add("bg-sage-600", "text-white", "shadow-sm");
+          btn.classList.remove("text-stone-600", "hover:bg-stone-100");
+        } else {
+          btn.classList.remove("bg-sage-600", "text-white", "shadow-sm");
+          btn.classList.add("text-stone-600", "hover:bg-stone-100");
+        }
+      });
+    }
+
+    function applyDynamicPageOrientation(orientation) {
+      let styleTag = document.getElementById("dynamic-print-page-style");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "dynamic-print-page-style";
+        document.head.appendChild(styleTag);
+      }
+      styleTag.textContent = orientation === "landscape"
+        ? "@page { size: A4 landscape; margin: 8mm; }"
+        : "@page { size: A4 portrait; margin: 10mm; }";
+    }
+
+    function triggerBrowserPrint() {
+      try {
+        window.focus();
+        window.print();
+      } catch (e) {
+        console.warn("Cetakan terus disekat oleh pelayar:", e);
+      }
+    }
+
+    function exitPrintPreviewMode() {
+      document.body.classList.remove("print-all-mode");
+      const extraContainer = document.getElementById("print-all-rekod-extra");
+      if (extraContainer) extraContainer.innerHTML = "";
+      const banner = document.getElementById("print-preview-banner");
+      if (banner) banner.classList.add("hidden");
+      switchTab(activeTabId);
+    }
+
+    function printCurrentSection() {
+      saveState(false);
+      document.body.classList.remove("print-all-mode");
+      const extraContainer = document.getElementById("print-all-rekod-extra");
+      if (extraContainer) extraContainer.innerHTML = "";
+      applyDynamicPageOrientation(activeTabId === "kalendar" ? "landscape" : "portrait");
+
+      const banner = document.getElementById("print-preview-banner");
+      const bannerTitle = document.getElementById("print-preview-title");
+      if (banner && bannerTitle) {
+        bannerTitle.textContent = `Sedia Mencetak Halaman Semasa (${activeTabId === "kalendar" ? "A4 Landskap" : "A4 Potret"})`;
+        banner.classList.remove("hidden");
+      }
+
+      setTimeout(() => {
+        triggerBrowserPrint();
+      }, 120);
+    }
+
+    function printAllSections() {
+      saveState(false);
+      applyDynamicPageOrientation("portrait");
+
+      // Sediakan semua sub-rekod Modul 4 supaya kesemua 4 jadual turut dicetak dalam mod Cetak Semua Bahagian
+      const extraContainer = document.getElementById("print-all-rekod-extra");
+      const currentSub = state.rekodSub;
+      const allSubs = ["takwim", "mesyuarat", "kelas", "tugas"].filter(s => s !== currentSub);
+
+      extraContainer.innerHTML = allSubs.map(subKey => {
+        return `<div class="a4-portrait p-8 sm:p-11 border border-stone-200 space-y-6">${buildRekodSheetHtml(subKey, true)}</div>`;
+      }).join("");
+
+      document.body.classList.add("print-all-mode");
+
+      const banner = document.getElementById("print-preview-banner");
+      const bannerTitle = document.getElementById("print-preview-title");
+      if (banner && bannerTitle) {
+        bannerTitle.textContent = `Mod Pratonton Cetak Penuh Semua Bahagian (${state.profile.nama})`;
+        banner.classList.remove("hidden");
+      }
+
+      setTimeout(() => {
+        triggerBrowserPrint();
+      }, 150);
+    }
+
+    function populateTeacherSelector() {
+      const sel = document.getElementById("global-teacher-select");
+      if (!sel) return;
+      const all = [
+        ...SKSC_ADMINS.map(a => ({ name: a.name, role: a.role })),
+        ...SKSC_TEACHERS.map(t => ({ name: t.name, role: t.role }))
+      ];
+      sel.innerHTML = all.map(p =>
+        `<option value="${escapeHtml(p.name)}" ${p.name.toUpperCase() === metaState.activeUserName.toUpperCase() ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+      ).join("");
+      sel.disabled = !!metaState.locked;
+      updateLockButtonUI();
+    }
+
+    function toggleWorkspaceLock() {
+      metaState.locked = !metaState.locked;
+      saveMetaState();
+      const sel = document.getElementById("global-teacher-select");
+      if (sel) sel.disabled = !!metaState.locked;
+      updateLockButtonUI();
+    }
+
+    function updateLockButtonUI() {
+      const btn = document.getElementById("btn-lock-workspace");
+      if (!btn) return;
+      if (metaState.locked) {
+        btn.textContent = "🔒 Dikunci";
+        btn.className = "px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 border border-amber-300 text-amber-900";
+      } else {
+        btn.textContent = "🔓 Tukar";
+        btn.className = "px-2 py-0.5 rounded-lg text-[11px] font-bold bg-white border border-sage-300 text-sage-700 hover:bg-sage-100";
+      }
+    }
+
+    function switchActiveUser(teacherName) {
+      if (!teacherName || metaState.locked) return;
+      saveState(false);
+      metaState.activeUserName = teacherName;
+      saveMetaState();
+      state = loadUserState(teacherName);
+      refreshAllViews();
+      saveState(true);
+    }
+
+    function refreshAllViews() {
+      const titleEl = document.getElementById("active-workspace-title");
+      if (titleEl) {
+        titleEl.textContent = `Ruang Kerja Peribadi: ${state.profile.nama}`;
+      }
+      syncBoundInputs();
+      renderProfileDuties();
+      renderProfileAdmins();
+      renderChecklist();
+      renderMonthPills();
+      renderKalendar();
+      populateWeekSelect();
+      renderMingguan();
+      renderRekodSheet();
+      populateOprSigners();
+      restoreOprImages();
+    }
+
+    function restoreOprImages() {
+      const img1 = document.getElementById("opr-img-1");
+      const ph1 = document.getElementById("opr-ph-1");
+      if (img1 && ph1) {
+        if (state.opr.img1) {
+          img1.src = state.opr.img1;
+          img1.classList.remove("hidden");
+          ph1.classList.add("hidden");
+        } else {
+          img1.src = "";
+          img1.classList.add("hidden");
+          ph1.classList.remove("hidden");
+        }
+      }
+      const img2 = document.getElementById("opr-img-2");
+      const ph2 = document.getElementById("opr-ph-2");
+      if (img2 && ph2) {
+        if (state.opr.img2) {
+          img2.src = state.opr.img2;
+          img2.classList.remove("hidden");
+          ph2.classList.add("hidden");
+        } else {
+          img2.src = "";
+          img2.classList.add("hidden");
+          ph2.classList.remove("hidden");
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. TAB 1: PROFIL GURU & SENARAI SEMAK PERIBADI
+    // =========================================================================
+    function renderProfileDuties() {
+      const listBox = document.getElementById("profile-duties-list");
+      const badge = document.getElementById("profile-duty-points");
+      if (!listBox || !badge) return;
+
+      const myDuties = getTeacherDuties(state.profile.nama);
+      const totalWeight = myDuties.reduce((sum, d) => sum + (Number(d.weight) || 0), 0);
+      badge.textContent = `${myDuties.length} Tugas • ${totalWeight} Pemberat`;
+
+      if (myDuties.length === 0) {
+        listBox.innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-500 italic">Tiada rekod tugas khas khusus (Pentadbiran Sekolah).</div>`;
+        return;
+      }
+
+      listBox.innerHTML = myDuties.map(d => `
+        <div class="p-3 rounded-xl bg-white border border-sage-200/80 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-sage-100 text-sage-800">${escapeHtml(d.code)} • ${escapeHtml(d.field)}</span>
+            <span class="text-[10px] font-bold text-terra-600">Mata: ${d.weight}</span>
+          </div>
+          <p class="font-bold text-xs text-stone-900">${escapeHtml(d.title)}</p>
+          <p class="text-[11px] text-stone-600 leading-snug">${escapeHtml(d.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderProfileAdmins() {
+      const box = document.getElementById("profile-admins-cards");
+      if (!box) return;
+      box.innerHTML = SKSC_ADMINS.map(a => `
+        <div class="p-3 rounded-xl bg-cream border border-stone-200">
+          <p class="text-[10px] font-bold uppercase text-sage-700">${escapeHtml(a.role)}</p>
+          <p class="font-bold text-xs text-stone-900 mt-0.5 leading-snug">${escapeHtml(a.name)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderChecklist() {
+      const box = document.getElementById("teacher-checklist");
+      const subEl = document.getElementById("checklist-role-subtitle");
+      if (!box) return;
+
+      const items = getRoleSpecificChecklist(state.profile.nama, state.profile.jawatan);
+      if (subEl) {
+        subEl.textContent = `Disesuaikan khusus untuk jawatan: ${state.profile.jawatan} (${items.length} perkara utama)`;
+      }
+
+      let done = 0;
+      box.innerHTML = items.map((item, idx) => {
+        const checked = !!state.checklist[idx];
+        if (checked) done++;
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? "bg-sage-50 border-sage-300" : "bg-cream/60 border-stone-200"} cursor-pointer">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck(${idx})" class="mt-0.5 w-4 h-4 rounded text-sage-600" />
+            <span class="${checked ? "line-through text-stone-500" : "text-stone-800 font-medium"}">${escapeHtml(item)}</span>
+          </label>
+        `;
+      }).join("");
+      document.getElementById("checklist-badge").textContent = `${done}/${items.length} Selesai`;
+    }
+
+    function toggleCheck(idx) {
+      state.checklist[idx] = !state.checklist[idx];
+      saveState(true);
+      renderChecklist();
+    }
+
+    // =========================================================================
+    // 5. TAB 2: KALENDAR PETAK 2027 PERIBADI
+    // =========================================================================
+    function renderMonthPills() {
+      const box = document.getElementById("month-pills");
+      if (!box) return;
+      box.innerHTML = MONTHS_2027.map(m => {
+        const active = state.currentMonth === m.index;
+        return `
+          <button onclick="chooseMonth(${m.index})"
+            class="px-2 py-1.5 rounded-xl text-xs font-bold transition ${active ? "bg-sage-600 text-white shadow-sm" : "bg-cream text-stone-700 hover:bg-sage-50 border border-stone-200"}">
+            ${m.name.slice(0, 3)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function chooseMonth(idx) {
+      state.currentMonth = idx;
+      renderMonthPills();
+      renderKalendar();
+    }
+
+    function renderKalendar() {
+      const m = MONTHS_2027[state.currentMonth];
+      const dayNames = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+      const totalCells = (m.startDay + m.days > 35) ? 42 : 35;
+
+      let gridHtml = "";
+      for (let i = 0; i < totalCells; i++) {
+        const d = i - m.startDay + 1;
+        if (d < 1 || d > m.days) {
+          gridHtml += `<div class="bg-stone-50/70 border border-stone-200/70 rounded-lg p-1.5 min-h-[82px]"></div>`;
+        } else {
+          const key = `${m.index}-${d}`;
+          const note = state.calendarNotes[key] || "";
+          const hol = m.holidays[d];
+          const weekend = (i % 7 === 0 || i % 7 === 6);
+          gridHtml += `
+            <div class="border border-stone-200 rounded-lg p-1.5 min-h-[82px] flex flex-col justify-between ${hol ? "bg-terra-100/40" : weekend ? "bg-sage-50/40" : "bg-white"}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-extrabold ${hol ? "text-terra-600" : weekend ? "text-sage-700" : "text-stone-800"}">${d}</span>
+                ${hol ? `<span class="text-[9px] font-bold px-1.5 bg-terra-100 text-terra-600 rounded truncate max-w-[95px]">${hol}</span>` : ""}
+              </div>
+              <textarea rows="2" placeholder="Catatan..." onchange="updateCalNote('${key}', this.value)"
+                class="w-full bg-transparent text-[10px] leading-tight text-stone-700 resize-none focus:outline-none focus:bg-sage-50/60 rounded p-0.5 mt-1">${escapeHtml(note)}</textarea>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById("kalendar-sheet").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-sage-600 pb-3 mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-sage-600 text-white flex flex-col items-center justify-center leading-none">
+              <span class="text-[9px] uppercase">2027</span>
+              <span class="text-base font-extrabold">${String(m.index + 1).padStart(2, "0")}</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-extrabold text-stone-900 uppercase">${m.name} 2027</h3>
+              <p class="text-xs font-semibold text-terra-600">Fokus Takwim: ${m.focus}</p>
+            </div>
+          </div>
+          <div class="text-right text-xs text-stone-600">
+            <p class="font-bold text-stone-800">SK SERI CHANTEK (JBA0010)</p>
+            <p>${escapeHtml(state.profile.nama)}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 mb-1.5">
+          ${dayNames.map((dn, idx) => `
+            <div class="text-center py-1 rounded-lg text-xs font-bold uppercase ${idx === 0 || idx === 6 ? "bg-sage-100 text-sage-800" : "bg-stone-100 text-stone-700"}">${dn}</div>
+          `).join("")}
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 flex-1">
+          ${gridHtml}
+        </div>
+
+        <div class="mt-3 pt-2 border-t border-stone-200 flex items-center justify-between text-[11px] text-stone-500">
+          <span>Planner Peribadi: ${escapeHtml(state.profile.nama)} • SK Seri Chantek 2027</span>
+          <span>Muka Surat Kalendar ${m.index + 1} / 12</span>
+        </div>
+      `;
+    }
+
+    function updateCalNote(key, val) {
+      state.calendarNotes[key] = val;
+      saveState(true);
+    }
+
+    // =========================================================================
+    // 6. TAB 3: PERANCANGAN MINGGUAN (53 MINGGU) PERIBADI
+    // =========================================================================
+    function buildWeeks2027() {
+      const list = [];
+      let start = new Date(2026, 11, 28);
+      const shortM = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogos", "Sep", "Okt", "Nov", "Dis"];
+      for (let w = 1; w <= 53; w++) {
+        const days = [];
+        for (let d = 0; d < 7; d++) {
+          const cur = new Date(start);
+          cur.setDate(start.getDate() + d);
+          days.push(`${cur.getDate()} ${shortM[cur.getMonth()]}`);
+        }
+        list.push({
+          weekNum: w,
+          label: `Minggu ${w} (${days[0]} – ${days[4]} 2027)`,
+          range: `${days[0]} – ${days[6]} 2027`,
+          days
+        });
+        start.setDate(start.getDate() + 7);
+      }
+      return list;
+    }
+
+    const WEEKS_2027 = buildWeeks2027();
+
+    function populateWeekSelect() {
+      const sel = document.getElementById("week-select");
+      if (!sel) return;
+      sel.innerHTML = WEEKS_2027.map(w =>
+        `<option value="${w.weekNum}" ${w.weekNum === state.currentWeek ? "selected" : ""}>${w.label}</option>`
+      ).join("");
+    }
+
+    function pickWeek(val) {
+      state.currentWeek = parseInt(val, 10);
+      renderMingguan();
+    }
+
+    function stepWeek(delta) {
+      let next = state.currentWeek + delta;
+      if (next < 1) next = 53;
+      if (next > 53) next = 1;
+      state.currentWeek = next;
+      document.getElementById("week-select").value = next;
+      renderMingguan();
+    }
+
+    function getWeekData(wNum) {
+      if (!state.weeklyPlans[wNum]) {
+        state.weeklyPlans[wNum] = {
+          days: {
+            0: { pdpc: "", tugas: "", nota: "" },
+            1: { pdpc: "", tugas: "", nota: "" },
+            2: { pdpc: "", tugas: "", nota: "" },
+            3: { pdpc: "", tugas: "", nota: "" },
+            4: { pdpc: "", tugas: "", nota: "" }
+          },
+          todos: ["", "", "", ""],
+          refleksi: "",
+          verifierName: "ROZITA BINTI KAMARI",
+          verifierRole: "GPK PENTADBIRAN, SK Seri Chantek"
+        };
+      }
+      return state.weeklyPlans[wNum];
+    }
+
+    function renderMingguan() {
+      const wObj = WEEKS_2027[state.currentWeek - 1];
+      const wData = getWeekData(wObj.weekNum);
+      const dayLabels = ["ISNIN", "SELASA", "RABU", "KHAMIS", "JUMAAT"];
+
+      const adminOpts = SKSC_ADMINS.map(a =>
+        `<option value="${escapeHtml(a.name)}||${escapeHtml(a.role)}" ${wData.verifierName === a.name ? "selected" : ""}>${escapeHtml(a.name)} (${escapeHtml(a.role)})</option>`
+      ).join("");
+
+      const rowsHtml = dayLabels.map((lbl, idx) => {
+        const dCell = wData.days[idx] || { pdpc: "", tugas: "", nota: "" };
+        return `
+          <div class="grid grid-cols-12 border border-stone-200 rounded-xl overflow-hidden bg-white">
+            <div class="col-span-12 sm:col-span-2 bg-sage-50 p-3 flex sm:flex-col justify-between sm:justify-center items-center border-b sm:border-b-0 sm:border-r border-stone-200 text-center">
+              <span class="text-xs font-extrabold text-sage-800">${lbl}</span>
+              <span class="text-xs font-semibold text-stone-500">${wObj.days[idx]}</span>
+            </div>
+            <div class="col-span-12 sm:col-span-10 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
+              <div class="p-2.5">
+                <span class="text-[10px] font-bold uppercase text-sage-700 block mb-1">Fokus PdPc / Kelas</span>
+                <textarea rows="2" onchange="updateWeekCell(${wObj.weekNum}, ${idx}, 'pdpc', this.value)" placeholder="Subjek / topik..." class="w-full text-xs bg-transparent resize-none focus:outline-none focus:bg-cream rounded p-1">${escapeHtml(dCell.pdpc)}</textarea>
+              </div>
+              <div class="p-2.5">
+                <span class="text-[10px] font-bold uppercase text-terra-600 block mb-1">Tugas Khas / Unit / Panitia</span>
+                <textarea rows="2" onchange="updateWeekCell(${wObj.weekNum}, ${idx}, 'tugas', this.value)" placeholder="Program / mesyuarat..." class="w-full text-xs bg-transparent resize-none focus:outline-none focus:bg-cream rounded p-1">${escapeHtml(dCell.tugas)}</textarea>
+              </div>
+              <div class="p-2.5">
+                <span class="text-[10px] font-bold uppercase text-stone-500 block mb-1">Catatan / Tindakan</span>
+                <textarea rows="2" onchange="updateWeekCell(${wObj.weekNum}, ${idx}, 'nota', this.value)" placeholder="Catatan harian..." class="w-full text-xs bg-transparent resize-none focus:outline-none focus:bg-cream rounded p-1">${escapeHtml(dCell.nota)}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("mingguan-sheet").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between border-b-2 border-sage-600 pb-3 gap-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sage-600">SK Seri Chantek • Rekod Kerja Mingguan Peribadi</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900">MINGGU ${wObj.weekNum} <span class="text-base font-semibold text-stone-500">(${wObj.range})</span></h3>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-cream border border-stone-200 text-xs font-bold text-stone-700">Minggu ${wObj.weekNum} / 53</span>
+        </div>
+
+        <div class="space-y-2.5">${rowsHtml}</div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="p-4 rounded-2xl bg-cream border border-stone-200 space-y-2">
+            <h4 class="text-xs font-bold uppercase text-sage-800">Senarai Tugasan Utama Minggu Ini</h4>
+            ${[0, 1, 2, 3].map(i => `
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded border border-sage-500 inline-block shrink-0"></span>
+                <input type="text" value="${escapeHtml(wData.todos[i] || "")}" onchange="updateWeekTodo(${wObj.weekNum}, ${i}, this.value)" placeholder="Tugasan ${i + 1}..." class="sheet-input text-xs" />
+              </div>
+            `).join("")}
+          </div>
+          <div class="p-4 rounded-2xl bg-sage-50/60 border border-sage-200 space-y-2">
+            <h4 class="text-xs font-bold uppercase text-sage-900">Refleksi & Rumusan Mingguan</h4>
+            <textarea rows="5" onchange="updateWeekRefleksi(${wObj.weekNum}, this.value)" placeholder="Catatan pencapaian PdPc atau tugasan minggu ini..." class="sheet-textarea bg-white text-xs">${escapeHtml(wData.refleksi || "")}</textarea>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div>
+            <span class="text-stone-500">Disediakan oleh:</span>
+            <p class="font-bold text-stone-800">${escapeHtml(state.profile.nama)}</p>
+            <p class="text-[11px] text-stone-500">${escapeHtml(state.profile.jawatan)}, SK Seri Chantek</p>
+          </div>
+          <div class="text-right">
+            <div class="flex items-center justify-end gap-2">
+              <span class="text-stone-500">Disemak oleh:</span>
+              <select onchange="updateWeekVerifier(${wObj.weekNum}, this.value)" class="no-print text-[11px] bg-cream border border-stone-300 rounded-lg px-2 py-0.5 text-stone-700">${adminOpts}</select>
+            </div>
+            <p class="font-bold text-stone-800 mt-1">${escapeHtml(wData.verifierName)}</p>
+            <p class="text-[11px] text-stone-500">${escapeHtml(wData.verifierRole)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateWeekCell(wNum, dayIdx, field, val) {
+      getWeekData(wNum).days[dayIdx][field] = val;
+      saveState(true);
+    }
+
+    function updateWeekTodo(wNum, idx, val) {
+      getWeekData(wNum).todos[idx] = val;
+      saveState(true);
+    }
+
+    function updateWeekRefleksi(wNum, val) {
+      getWeekData(wNum).refleksi = val;
+      saveState(true);
+    }
+
+    function updateWeekVerifier(wNum, combined) {
+      const [name, role] = combined.split("||");
+      const wData = getWeekData(wNum);
+      wData.verifierName = name;
+      wData.verifierRole = `${role}, SK Seri Chantek`;
+      saveState(true);
+      renderMingguan();
+    }
+
+    // =========================================================================
+    // 7. TAB 4: REKOD KELAS, MESYUARAT, TAKWIM & PORTOFOLIO TUGAS GURU INI
+    // =========================================================================
+    function setRekodSub(sub) {
+      state.rekodSub = sub;
+      ["takwim", "mesyuarat", "kelas", "tugas"].forEach(k => {
+        const btn = document.getElementById(`btn-rekod-${k}`);
+        if (btn) {
+          btn.className = sub === k
+            ? "px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-600 text-white"
+            : "px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700";
+        }
+      });
+      renderRekodSheet();
+    }
+
+    function renderRekodSheet() {
+      document.getElementById("rekod-sheet").innerHTML = buildRekodSheetHtml(state.rekodSub, false);
+    }
+
+    function buildRekodSheetHtml(sub, isPrintAll = false) {
+      if (sub === "tugas") {
+        const myDuties = getTeacherDuties(state.profile.nama);
+        const totalWeight = myDuties.reduce((sum, d) => sum + (Number(d.weight) || 0), 0);
+        return `
+          <div class="flex flex-wrap items-center justify-between border-b-2 border-sage-600 pb-4 gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Portofolio Tugas Rasmi Peribadi • SK Seri Chantek (JBA0010)</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">${escapeHtml(state.profile.nama)}</h3>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-sage-600 text-white text-xs font-bold">${myDuties.length} Tugas • Jumlah Pemberat: ${totalWeight}</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-stone-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-sage-600 text-white">
+                  <th class="p-2.5 w-16">Kod</th>
+                  <th class="p-2.5">Jawatan & Huraian Bidang Tugas</th>
+                  <th class="p-2.5 w-40">Bidang & Pemberat</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white">
+                ${myDuties.length > 0 ? myDuties.map(d => `
+                  <tr class="hover:bg-cream/60 align-top">
+                    <td class="p-2.5 font-extrabold text-sage-700">${escapeHtml(d.code)}</td>
+                    <td class="p-2.5">
+                      <p class="font-bold text-stone-900">${escapeHtml(d.title)}</p>
+                      <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">${escapeHtml(d.desc)}</p>
+                    </td>
+                    <td class="p-2.5">
+                      <span class="inline-block px-2 py-0.5 rounded bg-sage-50 border border-sage-200 text-[10px] font-bold text-sage-800">${escapeHtml(d.field)}</span>
+                      <p class="text-[11px] font-bold text-terra-600 mt-1">Pemberat: ${d.weight} • Disahkan</p>
+                    </td>
+                  </tr>
+                `).join("") : `<tr><td colspan="3" class="p-4 text-center text-stone-500 italic">Tiada rekod tugas khas didaftarkan.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const cfgMap = {
+        takwim: {
+          title: `TAKWIM PROGRAM & TUGASAN (${state.profile.nama})`,
+          subtitle: "Perancangan Aktiviti Peribadi Guru 2027",
+          headers: ["Tarikh / Bulan", "Nama Program / Aktiviti", "Unit / Bidang", "Status"],
+          keys: ["tarikh", "program", "unit", "status"]
+        },
+        mesyuarat: {
+          title: `LOG MESYUARAT & MINIT CURAI (${state.profile.nama})`,
+          subtitle: "Rekod Kehadiran Taklimat, LDP & Mesyuarat Guru 2027",
+          headers: ["Tarikh", "Tajuk Mesyuarat / Taklimat", "Tempat", "Pengerusi / Penganjur", "Tindakan Susulan"],
+          keys: ["tarikh", "tajuk", "tempat", "pengerusi", "tindakan"]
+        },
+        kelas: {
+          title: `REKOD KELAS DIAJAR / KELAS ANGKAT (${state.profile.nama})`,
+          subtitle: "Pengurusan Murid & Mata Pelajaran 2027",
+          headers: ["Kelas", "Mata Pelajaran", "Bil. Murid", "Catatan / Sasaran"],
+          keys: ["kelas", "subjek", "bilMurid", "catatan"]
+        }
+      };
+
+      const cfg = cfgMap[sub];
+      const rows = state.rekod[sub] || [];
+
+      return `
+        <div class="flex items-center justify-between border-b-2 border-sage-600 pb-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sage-600">${cfg.subtitle}</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">${cfg.title}</h3>
+          </div>
+          ${isPrintAll ? "" : `<button onclick="addRekodRow('${sub}')" class="no-print px-3 py-1.5 rounded-xl bg-sage-50 border border-sage-200 text-sage-700 hover:bg-sage-100 text-xs font-bold">+ Tambah Baris</button>`}
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-stone-200">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-sage-600 text-white">
+                <th class="p-3 w-10 text-center">Bil</th>
+                ${cfg.headers.map(h => `<th class="p-3 font-bold uppercase tracking-wider">${h}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 bg-white">
+              ${rows.map((r, rIdx) => `
+                <tr class="hover:bg-cream/60">
+                  <td class="p-3 text-center font-bold text-stone-500">${rIdx + 1}</td>
+                  ${cfg.keys.map(k => `
+                    <td class="p-2.5">
+                      <input type="text" value="${escapeHtml(r[k] || "")}" onchange="updateRekodCell('${sub}', ${rIdx}, '${k}', this.value)"
+                        placeholder="Isi maklumat..." class="sheet-input text-xs text-stone-800" />
+                    </td>
+                  `).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateRekodCell(sub, rIdx, key, val) {
+      state.rekod[sub][rIdx][key] = val;
+      saveState(true);
+    }
+
+    function addRekodRow(sub) {
+      const sample = { ...state.rekod[sub][0] };
+      Object.keys(sample).forEach(k => sample[k] = "");
+      state.rekod[sub].push(sample);
+      saveState(true);
+      renderRekodSheet();
+    }
+
+    // =========================================================================
+    // 8. TAB 5: OPR & SIGNATORIES
+    // =========================================================================
+    function populateOprSigners() {
+      const adminOpts = `<option value="">-- Pilih Pentadbir SKSC --</option>` +
+        SKSC_ADMINS.map(a => `<option value="${escapeHtml(a.name)}||${escapeHtml(a.role)}">${escapeHtml(a.name)} (${escapeHtml(a.role)})</option>`).join("");
+
+      const prepEl = document.getElementById("opr-sel-prepared");
+      if (prepEl) {
+        prepEl.innerHTML = `<option value="${escapeHtml(state.profile.nama)}||${escapeHtml(state.profile.jawatan)}">${escapeHtml(state.profile.nama)} (Pemilik Akaun)</option>`;
+      }
+
+      ["reviewed", "approved"].forEach(type => {
+        const el = document.getElementById(`opr-sel-${type}`);
+        if (el) el.innerHTML = adminOpts;
+      });
+    }
+
+    function setOprSigner(type, combined) {
+      if (!combined) return;
+      const [name, role] = combined.split("||");
+      if (type === "prepared") {
+        state.opr.prepName = name;
+        state.opr.prepRole = `${role}, SK Seri Chantek`;
+      } else if (type === "reviewed") {
+        state.opr.revName = name;
+        state.opr.revRole = `${role}, SK Seri Chantek`;
+      } else if (type === "approved") {
+        state.opr.appName = name;
+        state.opr.appRole = `${role}, SK Seri Chantek`;
+      }
+      saveState(true);
+      syncBoundInputs();
+    }
+
+    function uploadOprImg(event, num) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const tempImg = new Image();
+        tempImg.onload = function() {
+          // Mampatkan saiz gambar supaya tidak melebihi had kuota localStorage (5MB)
+          const canvas = document.createElement("canvas");
+          const maxDim = 900;
+          let width = tempImg.width;
+          let height = tempImg.height;
+
+          if (width > height && width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(tempImg, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          const img = document.getElementById(`opr-img-${num}`);
+          const ph = document.getElementById(`opr-ph-${num}`);
+          img.src = compressedDataUrl;
+          img.classList.remove("hidden");
+          ph.classList.add("hidden");
+          state.opr[`img${num}`] = compressedDataUrl;
+          saveState(true);
+        };
+        tempImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // 9. DATA BINDING & INITIALIZATION
+    // =========================================================================
+    function bindInputs() {
+      document.querySelectorAll("[data-bind]").forEach(el => {
+        const path = el.dataset.bind.split(".");
+        let cur = state;
+        for (let i = 0; i < path.length; i++) cur = cur ? cur[path[i]] : "";
+        el.value = cur || "";
+
+        el.addEventListener("input", () => {
+          let target = state;
+          for (let i = 0; i < path.length - 1; i++) target = target[path[i]];
+          target[path[path.length - 1]] = el.value;
+          saveState(true);
+        });
+      });
+    }
+
+    function syncBoundInputs() {
+      document.querySelectorAll("[data-bind]").forEach(el => {
+        const path = el.dataset.bind.split(".");
+        let cur = state;
+        for (let i = 0; i < path.length; i++) cur = cur ? cur[path[i]] : "";
+        el.value = cur || "";
+      });
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === SHARED_DB_KEY) {
+        embeddedDb = loadEmbeddedHtmlDb();
+        state = loadUserState(metaState.activeUserName);
+        refreshAllViews();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      switchTab("profil");
+      populateTeacherSelector();
+      refreshAllViews();
+      bindInputs();
+      saveState(false);
+    });
+  </script>
+</body>
+</html>

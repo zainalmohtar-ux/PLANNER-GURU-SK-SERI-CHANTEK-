@@ -180,7 +180,7 @@
               🔓 Tukar
             </button>
           </div>
-          <button onclick="downloadUpdatedHtml()" title="Muat turun fail HTML dengan semua data terkini semua guru" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition flex items-center gap-1.5">
+          <button onclick="downloadUpdatedHtml()" title="Muat turun fail index.html dengan semua data terkini semua guru" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition flex items-center gap-1.5">
             💾 Simpan & Kongsi HTML
           </button>
           <button onclick="printCurrentSection()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-sage-600 text-white hover:bg-sage-700 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
@@ -190,6 +190,30 @@
           <button onclick="printAllSections()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-terra-600 text-white hover:bg-terra-500 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
             🖨️ Cetak Semua Bahagian
           </button>
+        </div>
+      </div>
+
+      <!-- Bar 3 Butang Pantas Pautan Rasmi Sekolah (Smart Takwim & Sistem KPM) -->
+      <div class="py-2 px-3 mb-2 rounded-2xl bg-cream border border-stone-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2" id="quick-links-bar">
+          <!-- Rendered by JS -->
+        </div>
+        <button onclick="toggleQuickLinksEditor()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition flex items-center gap-1">
+          ⚙️ Tetapkan Pautan
+        </button>
+      </div>
+
+      <!-- Panel Suntingan 3 Butang Pantas -->
+      <div id="quick-links-editor" class="hidden p-4 mb-2 rounded-2xl bg-sage-50 border border-sage-200 space-y-3 text-xs">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sage-900 uppercase tracking-wider">Tetapan 3 Butang Pantas Pautan Sekolah</p>
+            <p class="text-[11px] text-sage-700">Masukkan pautan sebenar (contohnya pautan GitHub Pages Smart Takwim SKSC / DELIMa / MOEIS). Perubahan disimpan automatik untuk semua guru.</p>
+          </div>
+          <button onclick="toggleQuickLinksEditor()" class="px-2.5 py-1 rounded-lg bg-white border border-sage-300 text-sage-800 font-bold hover:bg-sage-100">✕ Tutup</button>
+        </div>
+        <div id="quick-links-inputs" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Rendered by JS -->
         </div>
       </div>
 
@@ -693,7 +717,6 @@
       const duties = getTeacherDuties(teacherName);
       const items = [];
 
-      // 1. Item khusus berdasarkan Jawatan Hakiki
       if (cleanRole === "GURU BESAR") {
         items.push(
           "Menyemak & mengesahkan Takwim Induk Pengurusan SK Seri Chantek 2027",
@@ -758,7 +781,6 @@
           "Menyelaras pembahagian ahli & guru penasihat Rumah Sukan (T046)"
         );
       } else {
-        // Guru Akademik Biasa & Guru Pendidikan Islam
         items.push(
           "Mengemaskini Rancangan Pengajaran Tahunan (RPT) & DSKP mata pelajaran 2027",
           "Menyediakan Jadual Waktu Persendirian & pelan pengajaran minggu pertama"
@@ -799,7 +821,6 @@
         });
       }
 
-      // Pastikan sekurang-kurangnya 6 item kemas dipaparkan tanpa duplikasi
       const uniqueItems = [...new Set(items)];
       const fallbacks = [
         "Menghadiri Mesyuarat Pengurusan & Guru SK Seri Chantek Bil. 1 / 2027",
@@ -831,6 +852,12 @@
 
     const STORAGE_META_KEY = "planner_guru_sksc_2027_meta_v4_jba0010";
     const SHARED_DB_KEY = "planner_guru_sksc_2027_shared_db_jba0010";
+
+    const DEFAULT_QUICK_LINKS = [
+      { id: "ql1", label: "📅 Smart Takwim SKSC", url: "https://zainalmohtar-ux.github.io/" },
+      { id: "ql2", label: "💻 Portal DELIMa KPM", url: "https://d2.delima.edu.my/" },
+      { id: "ql3", label: "📊 Sistem MOEIS / IDME", url: "https://idme.moe.gov.my/" }
+    ];
 
     let embeddedDb = loadEmbeddedHtmlDb();
     let metaState = loadMetaState();
@@ -884,12 +911,22 @@
       try {
         const raw = localStorage.getItem(STORAGE_META_KEY);
         if (raw) {
-          return { activeUserName: "PN. NORIZAN BINTI MOHD YUSOF", locked: false, ...JSON.parse(raw) };
+          const parsed = JSON.parse(raw);
+          return {
+            activeUserName: "PN. NORIZAN BINTI MOHD YUSOF",
+            locked: false,
+            quickLinks: JSON.parse(JSON.stringify(DEFAULT_QUICK_LINKS)),
+            ...parsed
+          };
         }
       } catch (e) {
         console.error(e);
       }
-      return { activeUserName: "PN. NORIZAN BINTI MOHD YUSOF", locked: false };
+      return {
+        activeUserName: "PN. NORIZAN BINTI MOHD YUSOF",
+        locked: false,
+        quickLinks: JSON.parse(JSON.stringify(DEFAULT_QUICK_LINKS))
+      };
     }
 
     function saveMetaState() {
@@ -898,6 +935,71 @@
       } catch (e) {
         console.error(e);
       }
+    }
+
+    function renderQuickLinksBar() {
+      const bar = document.getElementById("quick-links-bar");
+      const inputsBox = document.getElementById("quick-links-inputs");
+      const links = (embeddedDb && embeddedDb.__quickLinks) ? embeddedDb.__quickLinks : (metaState.quickLinks || DEFAULT_QUICK_LINKS);
+
+      if (bar) {
+        const styles = [
+          "bg-sage-600 text-white hover:bg-sage-700 border-sage-600",
+          "bg-white text-sage-900 hover:bg-sage-50 border-sage-300",
+          "bg-white text-terra-600 hover:bg-terra-100/40 border-terra-400/50"
+        ];
+        bar.innerHTML = `<span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mr-1">Pautan Pantas:</span>` +
+          links.map((lk, idx) => `
+            <a href="${escapeHtml(lk.url || '#')}" target="_blank" rel="noopener noreferrer"
+              class="px-3.5 py-1.5 rounded-xl border text-xs font-bold shadow-xs transition flex items-center gap-1.5 ${styles[idx % styles.length]}">
+              <span>${escapeHtml(lk.label || `Pautan ${idx + 1}`)}</span>
+              <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          `).join("");
+      }
+
+      if (inputsBox) {
+        inputsBox.innerHTML = links.map((lk, idx) => `
+          <div class="p-3 rounded-xl bg-white border border-sage-200 space-y-2">
+            <span class="text-[10px] font-extrabold uppercase text-sage-700">Butang Pantas #${idx + 1}</span>
+            <div>
+              <label class="text-[10px] font-semibold text-stone-500">Nama Butang</label>
+              <input type="text" value="${escapeHtml(lk.label)}" onchange="updateQuickLink(${idx}, 'label', this.value)"
+                class="sheet-input font-bold text-xs text-stone-800" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-stone-500">Alamat Pautan (URL)</label>
+              <input type="url" value="${escapeHtml(lk.url)}" onchange="updateQuickLink(${idx}, 'url', this.value)"
+                placeholder="https://..." class="sheet-input text-xs text-blue-700" />
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function toggleQuickLinksEditor() {
+      const panel = document.getElementById("quick-links-editor");
+      if (panel) panel.classList.toggle("hidden");
+    }
+
+    function updateQuickLink(idx, field, val) {
+      const current = (embeddedDb && embeddedDb.__quickLinks)
+        ? JSON.parse(JSON.stringify(embeddedDb.__quickLinks))
+        : JSON.parse(JSON.stringify(metaState.quickLinks || DEFAULT_QUICK_LINKS));
+      current[idx][field] = val.trim();
+      metaState.quickLinks = current;
+      embeddedDb.__quickLinks = current;
+      saveMetaState();
+      syncEmbeddedHtmlTag();
+      renderQuickLinksBar();
+
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = "Pautan pantas dikemas kini untuk semua guru!";
+      toast.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2000);
     }
 
     function getUserSlug(teacherName) {
@@ -1049,14 +1151,14 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Planner_Guru_SK_Seri_Chantek_2027_Terkini.html";
+      a.download = "index.html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
       const toast = document.getElementById("toast");
-      document.getElementById("toast-msg").textContent = "Fail HTML mengandungi semua data guru telah dimuat turun!";
+      document.getElementById("toast-msg").textContent = "Fail index.html mengandungi semua data guru telah dimuat turun!";
       toast.classList.remove("translate-y-20", "opacity-0");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
@@ -1149,7 +1251,6 @@
       saveState(false);
       applyDynamicPageOrientation("portrait");
 
-      // Sediakan semua sub-rekod Modul 4 supaya kesemua 4 jadual turut dicetak dalam mod Cetak Semua Bahagian
       const extraContainer = document.getElementById("print-all-rekod-extra");
       const currentSub = state.rekodSub;
       const allSubs = ["takwim", "mesyuarat", "kelas", "tugas"].filter(s => s !== currentSub);
@@ -1772,7 +1873,6 @@
       reader.onload = function(e) {
         const tempImg = new Image();
         tempImg.onload = function() {
-          // Mampatkan saiz gambar supaya tidak melebihi had kuota localStorage (5MB)
           const canvas = document.createElement("canvas");
           const maxDim = 900;
           let width = tempImg.width;
@@ -1837,12 +1937,14 @@
       if (e.key === SHARED_DB_KEY) {
         embeddedDb = loadEmbeddedHtmlDb();
         state = loadUserState(metaState.activeUserName);
+        renderQuickLinksBar();
         refreshAllViews();
       }
     });
 
     window.addEventListener("DOMContentLoaded", () => {
       switchTab("profil");
+      renderQuickLinksBar();
       populateTeacherSelector();
       refreshAllViews();
       bindInputs();

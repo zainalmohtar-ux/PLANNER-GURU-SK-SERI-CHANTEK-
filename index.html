@@ -2,8 +2,21 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>PLANNER GURU SK SERI CHANTEK 2027 (JBA0010)</title>
+
+  <!-- PWA Meta Tags untuk Android, iOS & Desktop -->
+  <meta name="application-name" content="Planner SKSC 2027" />
+  <meta name="theme-color" content="#4A6B5D" />
+  <meta name="description" content="Aplikasi Planner Peribadi Guru SK Seri Chantek (JBA0010) 2027 — Portofolio Tugas, Kalendar Petak, Perancangan Mingguan & Pelaporan OPR." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Planner SKSC" />
+  <link id="pwa-manifest-link" rel="manifest" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" />
+  <link id="favicon-link" rel="icon" type="image/png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,6 +195,9 @@
           </div>
           <button onclick="downloadUpdatedHtml()" title="Muat turun fail index.html dengan semua data terkini semua guru" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition flex items-center gap-1.5">
             💾 Simpan & Kongsi HTML
+          </button>
+          <button id="btn-install-pwa" onclick="triggerPwaInstall()" title="Pasang aplikasi ke telefon Android, iOS atau komputer" class="px-3 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition flex items-center gap-1.5">
+            📲 Pasang Aplikasi
           </button>
           <button onclick="printCurrentSection()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-sage-600 text-white hover:bg-sage-700 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -591,7 +607,205 @@
   <!-- Simpanan Data Terbenam Dalam HTML (Dikongsi Untuk Semua Guru) -->
   <script id="embedded-all-teachers-data" type="application/json">{}</script>
 
+  <!-- Modal Panduan Pemasangan PWA (Android, iOS & Komputer) -->
+  <div id="pwa-install-modal" class="no-print hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-stone-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-sage-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
+            SKSC
+          </div>
+          <div>
+            <h3 class="font-extrabold text-stone-900 text-base">Pasang Planner SKSC 2027</h3>
+            <p class="text-xs text-stone-500">Akses terus dari skrin utama & sokongan luar talian</p>
+          </div>
+        </div>
+        <button onclick="closePwaModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs">✕</button>
+      </div>
+
+      <div id="pwa-modal-body" class="space-y-3 text-xs text-stone-700 leading-relaxed">
+        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200 space-y-1">
+          <p class="font-bold text-sage-900">📱 Pengguna iPhone / iPad (Safari iOS):</p>
+          <p>1. Tekan ikon <strong>Kongsi (Share)</strong> <span class="inline-block px-1.5 py-0.5 bg-white border border-stone-300 rounded font-mono">⍐</span> di bar bawah Safari.<br>2. Skrol ke bawah dan pilih <strong>"Add to Home Screen" (Tambah ke Skrin Utama)</strong>.<br>3. Tekan <strong>Add</strong> di penjuru atas kanan.</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-cream border border-stone-200 space-y-1">
+          <p class="font-bold text-stone-900">🤖 Pengguna Telefon Android (Chrome):</p>
+          <p>1. Tekan menu <strong>⋮ (Tiga Titik)</strong> di penjuru atas kanan pelayar Chrome.<br>2. Pilih <strong>"Install app"</strong> atau <strong>"Add to Home screen"</strong>.<br>3. Ikut arahan pemasangan sehingga ikon SKSC muncul di skrin.</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-cream border border-stone-200 space-y-1">
+          <p class="font-bold text-stone-900">💻 Pengguna Komputer (Chrome / Edge):</p>
+          <p>1. Klik ikon <strong>Install (Komputer dengan anak panah)</strong> di hujung kanan bar alamat URL pelayar, atau klik menu <strong>⋮ → Cast, save, and share → Install page as app</strong>.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button onclick="closePwaModal()" class="px-4 py-2 rounded-xl bg-sage-600 text-white text-xs font-bold hover:bg-sage-700">Faham & Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // =========================================================================
+    // 0. INISIALISASI PWA (IKON KANVAS, WEB APP MANIFEST & SERVICE WORKER)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function generatePwaIconDataUrl(size) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      // Latar belakang bulat / sudut melengkung warna Sage SKSC
+      const r = Math.round(size * 0.22);
+      ctx.fillStyle = "#4A6B5D";
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Garis bingkai dalam halus
+      const pad = Math.round(size * 0.07);
+      ctx.strokeStyle = "rgba(255,255,255,0.28)";
+      ctx.lineWidth = Math.max(2, Math.round(size * 0.015));
+      ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+
+      // Teks SKSC
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `800 ${Math.round(size * 0.27)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText("SKSC", size / 2, size * 0.42);
+
+      // Lencana tahun 2027
+      ctx.fillStyle = "#E3EBE6";
+      ctx.font = `700 ${Math.round(size * 0.14)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText("2027", size / 2, size * 0.68);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function initPwaSupport() {
+      try {
+        const icon192 = generatePwaIconDataUrl(192);
+        const icon512 = generatePwaIconDataUrl(512);
+
+        const appleIcon = document.getElementById("apple-touch-icon-link");
+        if (appleIcon) appleIcon.href = icon192;
+
+        const favIcon = document.getElementById("favicon-link");
+        if (favIcon) favIcon.href = icon192;
+
+        // Jana Web App Manifest secara dinamik dalam satu fail HTML
+        const manifestObj = {
+          name: "Planner Guru SK Seri Chantek 2027 (JBA0010)",
+          short_name: "Planner SKSC",
+          description: "Planner Peribadi Guru SK Seri Chantek 2027 — Tugas Rasmi, Kalendar Petak, Mingguan & OPR",
+          start_url: window.location.href.split("#")[0],
+          scope: "./",
+          display: "standalone",
+          orientation: "any",
+          background_color: "#FAF9F6",
+          theme_color: "#4A6B5D",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById("pwa-manifest-link");
+        if (manifestLink) manifestLink.href = manifestUrl;
+
+        // Daftar Service Worker Luar Talian (Offline Cache) jika disokong pelayar & HTTPS/localhost
+        if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+          const swCode = `
+            const CACHE_NAME = 'planner-sksc-2027-pwa-v1';
+            self.addEventListener('install', (event) => {
+              self.skipWaiting();
+              event.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => {
+                  return cache.addAll([self.registration.scope]).catch(() => {});
+                })
+              );
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                fetch(event.request)
+                  .then((response) => {
+                    const resClone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, resClone)).catch(() => {});
+                    return response;
+                  })
+                  .catch(() => caches.match(event.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (e) {
+        console.warn("Inisialisasi PWA:", e);
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("btn-install-pwa");
+      if (btn) {
+        btn.innerHTML = "📲 Pasang Sekarang";
+        btn.classList.add("animate-pulse");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("btn-install-pwa");
+      if (btn) {
+        btn.innerHTML = "✅ Telah Dipasang";
+        btn.classList.remove("animate-pulse");
+      }
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = "Aplikasi Planner SKSC 2027 berjaya dipasang ke peranti anda!";
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => toast.classList.add("translate-y-20", "opacity-0"), 3000);
+    });
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") {
+          deferredInstallPrompt = null;
+        }
+      } else {
+        const modal = document.getElementById("pwa-install-modal");
+        if (modal) modal.classList.remove("hidden");
+      }
+    }
+
+    function closePwaModal() {
+      const modal = document.getElementById("pwa-install-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
     // =========================================================================
     // 1. DATA SEDIA ADA SK SERI CHANTEK (JBA0010) - TANPA NOMBOR KP
     //    MERANGKUMI 79 REKOD AGIHAN TUGAS RASMI (T001 - T079)
@@ -1943,6 +2157,7 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
+      initPwaSupport();
       switchTab("profil");
       renderQuickLinksBar();
       populateTeacherSelector();

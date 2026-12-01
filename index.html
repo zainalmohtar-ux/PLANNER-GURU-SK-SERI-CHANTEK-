@@ -8,7 +8,7 @@
   <!-- PWA Meta Tags untuk Android, iOS & Desktop -->
   <meta name="application-name" content="Planner SKSC 2027" />
   <meta name="theme-color" content="#4A6B5D" />
-  <meta name="description" content="Aplikasi Planner Peribadi Guru SK Seri Chantek (JBA0010) 2027 — Portofolio Tugas, Kalendar Petak, Perancangan Mingguan & Pelaporan OPR." />
+  <meta name="description" content="Aplikasi Planner Peribadi Guru SK Seri Chantek (JBA0010) 2027 — Portofolio Tugas Terkini (T001–T100), Kalendar Petak, Perancangan Mingguan & Pelaporan OPR." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -178,26 +178,26 @@
               <h1 class="font-bold text-stone-900 tracking-tight text-base sm:text-lg">PLANNER GURU SK SERI CHANTEK 2027</h1>
               <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">JBA0010 • Parit Sulong</span>
             </div>
-            <p class="text-xs text-stone-500">Ruang Kerja Peribadi Guru • Portofolio Tugas (T001–T079), Takwim & OPR</p>
+            <p class="text-xs text-stone-500">Ruang Kerja Peribadi Guru • Perjawatan Terkini (T001–T100), Takwim & OPR</p>
           </div>
         </div>
 
-        <!-- Global Workspace Controls -->
+        <!-- Global Controls -->
         <div class="flex items-center gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 bg-sage-50 px-2.5 py-1 rounded-xl border border-sage-200">
             <span class="text-xs">👤</span>
-            <select id="global-teacher-select" onchange="switchActiveUser(this.value)" class="bg-transparent text-xs font-bold text-sage-900 focus:outline-none max-w-[200px] sm:max-w-[260px]">
+            <select id="global-teacher-select" onchange="switchActiveUser(this.value)" class="bg-transparent text-xs font-bold text-sage-900 focus:outline-none max-w-[200px] sm:max-w-[240px]">
               <!-- Populated by JS -->
             </select>
             <button onclick="toggleWorkspaceLock()" id="btn-lock-workspace" title="Kunci / Buka Pilihan Guru" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-white border border-sage-300 text-sage-700 hover:bg-sage-100">
               🔓 Tukar
             </button>
           </div>
-          <button onclick="downloadUpdatedHtml()" title="Muat turun fail index.html dengan semua data terkini semua guru" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition flex items-center gap-1.5">
-            💾 Simpan & Kongsi HTML
-          </button>
-          <button id="btn-install-pwa" onclick="triggerPwaInstall()" title="Pasang aplikasi ke telefon Android, iOS atau komputer" class="px-3 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition flex items-center gap-1.5">
+          <button onclick="triggerPwaInstall()" id="btn-install-pwa" class="px-3 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition flex items-center gap-1.5 cursor-pointer">
             📲 Pasang Aplikasi
+          </button>
+          <button onclick="downloadUpdatedHtml()" class="px-3 py-1.5 text-xs font-bold rounded-xl border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition flex items-center gap-1.5 cursor-pointer">
+            💾 Simpan & Kongsi HTML
           </button>
           <button onclick="printCurrentSection()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-sage-600 text-white hover:bg-sage-700 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -224,7 +224,7 @@
         <div class="flex items-center justify-between">
           <div>
             <p class="font-bold text-sage-900 uppercase tracking-wider">Tetapan 3 Butang Pantas Pautan Sekolah</p>
-            <p class="text-[11px] text-sage-700">Masukkan pautan sebenar (contohnya pautan GitHub Pages Smart Takwim SKSC / DELIMa / MOEIS). Perubahan disimpan automatik untuk semua guru.</p>
+            <p class="text-[11px] text-sage-700">Masukkan pautan sebenar (contohnya pautan Google Sites / GitHub Pages Smart Takwim SKSC). Perubahan disimpan automatik untuk semua guru.</p>
           </div>
           <button onclick="toggleQuickLinksEditor()" class="px-2.5 py-1 rounded-lg bg-white border border-sage-300 text-sage-800 font-bold hover:bg-sage-100">✕ Tutup</button>
         </div>
@@ -233,21 +233,21 @@
         </div>
       </div>
 
-      <!-- Bar Kawalan Pratonton Cetakan (Muncul apabila Mod Pratonton Cetak / Cetak Semua aktif) -->
+      <!-- Bar Kawalan Pratonton Cetakan -->
       <div id="print-preview-banner" class="hidden py-2.5 px-4 mb-2 rounded-xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 text-amber-900">
           <span class="text-base">🖨️</span>
           <div>
-            <p class="font-bold text-amber-950" id="print-preview-title">Mod Pratonton Cetakan A4 Aktif</p>
-            <p class="text-amber-800 text-[11px]">Jika tetingkap cetak tidak keluar secara automatik dalam pratonton ini, tekan <strong>Ctrl + P</strong> (Windows) atau <strong>Cmd + P</strong> (Mac), atau klik <em>Buka Tetingkap Cetak</em>.</p>
+            <p class="font-bold" id="print-preview-title">Mod Pratonton Cetakan A4 Aktif</p>
+            <p class="text-[11px] text-amber-800">Jika tetingkap cetakan pelayar tidak muncul dalam mod pratonton ini, tekan kekunci <strong>Ctrl + P</strong> (Windows) atau <strong>Cmd + P</strong> (Mac), atau klik butang Cetak Semula.</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="triggerBrowserPrint()" class="px-3 py-1.5 rounded-lg bg-sage-600 text-white font-bold hover:bg-sage-700">
-            🖨️ Buka Tetingkap Cetak
+          <button onclick="triggerBrowserPrint()" class="px-3 py-1.5 rounded-lg bg-sage-600 text-white font-bold hover:bg-sage-700 cursor-pointer">
+            🖨️ Cetak Semula (Ctrl+P)
           </button>
-          <button onclick="exitPrintPreviewMode()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 font-bold hover:bg-amber-100">
-            ✕ Keluar Pratonton Cetak
+          <button onclick="exitPrintPreviewMode()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 font-bold hover:bg-amber-100 cursor-pointer">
+            ✕ Tutup Pratonton Cetak
           </button>
         </div>
       </div>
@@ -283,11 +283,11 @@
       <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Ruang Kerja Peribadi Guru • SK Seri Chantek (JBA0010)</span>
-          <h2 id="active-workspace-title" class="text-lg font-bold text-stone-900">Ruang Kerja Peribadi Guru</h2>
+          <h2 id="active-workspace-title" class="text-lg font-bold text-stone-900">Planner Peribadi Guru</h2>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
-            ✅ Semua perubahan disimpan automatik dalam HTML & boleh dilihat oleh semua guru
+          <span class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-sage-50 border border-sage-200 text-sage-800">
+            🔄 Auto-disimpan dalam HTML & boleh dilihat oleh semua guru
           </span>
         </div>
       </div>
@@ -297,7 +297,7 @@
         <div class="flex items-center justify-between border-b-2 border-sage-600 pb-4">
           <div>
             <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Sekolah Kebangsaan Seri Chantek • JBA0010</p>
-            <h3 class="text-2xl font-extrabold text-stone-900 mt-0.5">PROFIL GURU & AGIHAN TUGAS 2027</h3>
+            <h3 class="text-2xl font-extrabold text-stone-900 mt-0.5">PROFIL GURU & PERJAWATAN TERKINI 2027</h3>
           </div>
           <span class="px-3 py-1 rounded-lg bg-sage-50 border border-sage-200 font-bold text-sage-800 text-xs">Parit Sulong, Johor</span>
         </div>
@@ -658,7 +658,6 @@
       canvas.height = size;
       const ctx = canvas.getContext("2d");
 
-      // Latar belakang bulat / sudut melengkung warna Sage SKSC
       const r = Math.round(size * 0.22);
       ctx.fillStyle = "#4A6B5D";
       ctx.beginPath();
@@ -674,20 +673,17 @@
       ctx.closePath();
       ctx.fill();
 
-      // Garis bingkai dalam halus
       const pad = Math.round(size * 0.07);
       ctx.strokeStyle = "rgba(255,255,255,0.28)";
       ctx.lineWidth = Math.max(2, Math.round(size * 0.015));
       ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
 
-      // Teks SKSC
       ctx.fillStyle = "#FFFFFF";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.font = `800 ${Math.round(size * 0.27)}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillText("SKSC", size / 2, size * 0.42);
 
-      // Lencana tahun 2027
       ctx.fillStyle = "#E3EBE6";
       ctx.font = `700 ${Math.round(size * 0.14)}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillText("2027", size / 2, size * 0.68);
@@ -706,11 +702,10 @@
         const favIcon = document.getElementById("favicon-link");
         if (favIcon) favIcon.href = icon192;
 
-        // Jana Web App Manifest secara dinamik dalam satu fail HTML
         const manifestObj = {
           name: "Planner Guru SK Seri Chantek 2027 (JBA0010)",
           short_name: "Planner SKSC",
-          description: "Planner Peribadi Guru SK Seri Chantek 2027 — Tugas Rasmi, Kalendar Petak, Mingguan & OPR",
+          description: "Planner Peribadi Guru SK Seri Chantek 2027 — Perjawatan Terkini, Kalendar Petak, Mingguan & OPR",
           start_url: window.location.href.split("#")[0],
           scope: "./",
           display: "standalone",
@@ -728,10 +723,9 @@
         const manifestLink = document.getElementById("pwa-manifest-link");
         if (manifestLink) manifestLink.href = manifestUrl;
 
-        // Daftar Service Worker Luar Talian (Offline Cache) jika disokong pelayar & HTTPS/localhost
         if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
           const swCode = `
-            const CACHE_NAME = 'planner-sksc-2027-pwa-v1';
+            const CACHE_NAME = 'planner-sksc-2027-pwa-v2';
             self.addEventListener('install', (event) => {
               self.skipWaiting();
               event.waitUntil(
@@ -808,7 +802,7 @@
 
     // =========================================================================
     // 1. DATA SEDIA ADA SK SERI CHANTEK (JBA0010) - TANPA NOMBOR KP
-    //    MERANGKUMI 79 REKOD AGIHAN TUGAS RASMI (T001 - T079)
+    //    MERANGKUMI 100 REKOD PERJAWATAN & AGIHAN TUGAS TERKINI (T001 - T100)
     // =========================================================================
     const SKSC_ADMINS = [
       { role: "GURU BESAR", name: "ZAINAL BIN MOHTAR" },
@@ -852,7 +846,7 @@
       { code: "T010", title: "Penyelaras EMIS / SK@S / SSQS", desc: "Mengemas kini data asas sekolah dalam sistem EMIS Online, menyelaras penilaian kendiri Standard Kualiti Pendidikan (SK@S) dan penarafan pembestarian SSQS.", field: "Data dan Maklumat", weight: 3, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
       { code: "T011", title: "Penyelaras e-SPLG / SPLKPM", desc: "Merekod dan memantau pencapaian hari berkursus (CPD) serta latihan dalam perkhidmatan semua guru dan AKP dalam sistem SPLKPM.", field: "Pembangunan Profesional", weight: 5, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
       { code: "T012", title: "Setiausaha Unit Kurikulum", desc: "Mengurus mesyuarat Jawatankuasa Kurikulum Sekolah, menyediakan minit mesyuarat, menyelaras jadual waktu induk dan pelaporan akademik sekolah.", field: "Kurikulum", weight: 9, teacher: "PN. PUSPAWATI BINTI PARNI", option: "BAHASA INGGERIS" },
-      { code: "T013", title: "Penyelaras Dialog Prestasi", desc: "Menyediakan analisis data pencapaian murid dan menyelaras sesi Dialog Prestasi Kurikulum bersama pentadbir serta ketua panitia.", field: "Kurikulum", weight: 4, teacher: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", option: "BAHASA INGGERIS" },
+      { code: "T013", title: "Penyelaras Dialog Prestasi", desc: "Menyediakan analisis data pencapaian murid dan menyelaras sesi Dialog Prestasi Kurikulum bersama pentadbir serta ketua panitia.", field: "Kurikulum", weight: 4, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
       { code: "T014", title: "Penyelaras Pencerapan dan Semakan Hasil Kerja", desc: "Menyediakan jadual pencerapan PdPc guru (SK@S Standard 4) dan jadual semakan buku latihan murid serta mengumpul rumusan pelaporan.", field: "Kurikulum", weight: 5, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
       { code: "T015", title: "Penyelaras JDT FC", desc: "Menyelaras program kerjasama pembangunan bola sepak akar umbi JDT FC peringkat sekolah termasuk pemilihan pemain dan jadual latihan.", field: "Kurikulum", weight: 6, teacher: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", option: "BAHASA INGGERIS" },
       { code: "T016", title: "Penyelaras SEGAK", desc: "Menyelaras pelaksanaan ujian kecergasan fizikal SEGAK dan BMI bagi murid Tahap 2 sebanyak dua kali setahun serta merekod data dalam sistem PAJSK.", field: "Kokurikulum", weight: 6, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
@@ -860,20 +854,20 @@
       { code: "T018", title: "Ketua Panitia Bahasa Arab", desc: "Memimpin perancangan PdPc Bahasa Arab, menyelaras aktiviti pengukuhan kosa kata serta mengurus bahan bantu mengajar dan peruntukan panitia.", field: "Kurikulum", weight: 8, teacher: "PN. KAMALIAH BINTI SAABAN", option: "BAHASA ARAB" },
       { code: "T019", title: "Setiausaha PBD dan UASA", desc: "Menyelaras Pentaksiran Bilik Darjah (PBD) dan Ujian Akhir Sesi Akademik (UASA), mengurus jadual peperiksaan serta pengisian pelaporan dalam sistem IDME.", field: "Peperiksaan dan Pentaksiran", weight: 9, teacher: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", option: "BAHASA ARAB" },
       { code: "T020", title: "Setiausaha Pentaksiran Psikometrik", desc: "Menyelaras pelaksanaan Inventori Kecerdasan Pelbagai (IKeP) bagi murid Tahun 6 serta menganalisis profil kecenderungan murid.", field: "Peperiksaan dan Pentaksiran", weight: 6, teacher: "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", option: "PENDIDIKAN" },
-      { code: "T021", title: "Ketua Panitia Bahasa Melayu", desc: "Mempengerusikan panitia Bahasa Melayu, merancang program intervensi literasi dan pemulihan bahasa serta mengurus perolehan bahan panitia.", field: "Kurikulum", weight: 8, teacher: "PN. NORIZAN BINTI MOHD YUSOF", option: "BAHASA MELAYU" },
+      { code: "T021", title: "Ketua Panitia Bahasa Melayu", desc: "Mempengerusikan panitia Bahasa Melayu, merancang program intervensi literasi dan pemulihan bahasa serta mengurus perolehan bahan panitia.", field: "Kurikulum", weight: 8, teacher: "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", option: "PENDIDIKAN" },
       { code: "T022", title: "Ketua Panitia Bahasa Inggeris", desc: "Memimpin pelaksanaan program HIP (Highly Immersive Programme), menyelaras penjajaran CEFR serta merancang aktiviti penguasaan Bahasa Inggeris.", field: "Kurikulum", weight: 8, teacher: "CIK NUR MUIEZAH BINTI MUHYDIN", option: "SENI VISUAL" },
       { code: "T023", title: "Ketua Panitia Pendidikan Islam", desc: "Menyelaras kurikulum Pendidikan Islam, pelaksanaan Kem Bestari Solat, Kem Cemerlang Jawi serta program penghayatan syiar Islam sekolah.", field: "Kurikulum", weight: 8, teacher: "PN. SALBIAH BINTI BUANG", option: "SEJARAH / BAHASA MELAYU" },
       { code: "T024", title: "Ketua Panitia Sejarah", desc: "Merancang pelaksanaan kurikulum Sejarah Tahap 2, menyelaras Kajian Kes Sejarah murid serta aktiviti patriotisme dan Bulan Kebangsaan.", field: "Kurikulum", weight: 8, teacher: "PN. PUSPAWATI BINTI PARNI", option: "BAHASA INGGERIS" },
       { code: "T025", title: "Ketua Panitia Pendidikan Jasmani", desc: "Menyelaras RPT Pendidikan Jasmani dan Kesihatan, mengurus stor sukan serta memastikan keselamatan peralatan pendidikan jasmani.", field: "Kurikulum", weight: 8, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
-      { code: "T026", title: "Ketua Panitia Pendidikan Seni Visual", desc: "Menyelaras aktiviti Pendidikan Seni Visual, mengurus keperluan bahan seni murid serta pameran hasil karya kreatif peringkat sekolah.", field: "Kurikulum", weight: 8, teacher: "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", option: "PENDIDIKAN" },
+      { code: "T026", title: "Ketua Panitia Pendidikan Seni Visual", desc: "Menyelaras aktiviti Pendidikan Seni Visual, mengurus keperluan bahan seni murid serta pameran hasil karya kreatif peringkat sekolah.", field: "Kurikulum", weight: 8, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
       { code: "T027", title: "Setiausaha Unit HEM", desc: "Mengurus mesyuarat Jawatankuasa Hal Ehwal Murid, menyediakan minit mesyuarat, menyelaras takwim HEM dan laporan kebajikan serta sahsiah murid.", field: "Hal Ehwal Murid", weight: 9, teacher: "PN. KAMALIAH BINTI SAABAN", option: "BAHASA ARAB" },
       { code: "T028", title: "Penyelaras APDM dan Pendaftaran Murid", desc: "Mengurus pendaftaran murid baharu Tahun 1, pertukaran masuk/keluar murid, serta memastikan data induk dan kehadiran murid dalam APDM/MOEIS dikemas kini.", field: "Data dan Maklumat", weight: 3, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
       { code: "T029", title: "Penyelaras Bimbingan dan Kaunseling", desc: "Merancang dan melaksanakan sesi bimbingan individu/kelompok, program motivasi sahsiah serta intervensi kehadiran murid.", field: "Hal Ehwal Murid", weight: 7, teacher: "PN. SALBIAH BINTI BUANG", option: "SEJARAH / BAHASA MELAYU" },
       { code: "T030", title: "Penyelaras SPBT", desc: "Mengurus penerimaan, agihan, pemulangan dan pelupusan buku teks Skim Pinjaman Buku Teks (SPBT) serta mengurus bilik operasi BOSS.", field: "Hal Ehwal Murid", weight: 7, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
       { code: "T031", title: "Penyelaras Kantin", desc: "Memantau kebersihan, kualiti makanan, pematuhan harga dan perjanjian pengusaha kantin sekolah melalui laporan kendiri harian.", field: "Hal Ehwal Murid", weight: 7, teacher: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", option: "BAHASA ARAB" },
       { code: "T032", title: "Penyelaras KWAMP dan Bantuan Murid", desc: "Mengurus permohonan, pengesahan dan agihan bantuan Kumpulan Wang Amanah Pelajar Miskin (KWAMP), BAP serta bantuan kebajikan murid.", field: "Hal Ehwal Murid", weight: 6, teacher: "PN. NORIZAN BINTI MOHD YUSOF", option: "BAHASA MELAYU" },
-      { code: "T033", title: "Penyelaras Disiplin SSDM dan Pengawas", desc: "Mengurus pelantikan dan tugas Badan Pengawas Sekolah, memantau pematuhan peraturan sekolah serta merekod amalan baik dan salah laku dalam sistem SSDM.", field: "Hal Ehwal Murid", weight: 9, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
-      { code: "T034", title: "Penyelaras Kesihatan Murid", desc: "Menyelaras lawatan pasukan kesihatan dan pergigian sekolah, mengurus bilik rawatan/kesihatan serta rekod kesihatan murid.", field: "Hal Ehwal Murid", weight: 6, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T033", title: "Penyelaras Pengawas", desc: "Mengurus pelantikan, kursus kepimpinan dan jadual bertugas Badan Pengawas Sekolah bagi membantu kawalan disiplin murid.", field: "Hal Ehwal Murid", weight: 6, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
+      { code: "T034", title: "Penyelaras Kesihatan Murid", desc: "Menyelaras lawatan pasukan kesihatan dan pergigian sekolah, mengurus bilik rawatan/kesihatan serta rekod kesihatan murid.", field: "Hal Ehwal Murid", weight: 6, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
       { code: "T035", title: "Penyelaras Kebersihan Sekolah", desc: "Menyelaras program 3K (Kebersihan, Kesihatan & Keselamatan), pertandingan keceriaan kelas serta memantau kebersihan persekitaran dan tandas sekolah.", field: "Keceriaan dan Keselamatan", weight: 6, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
       { code: "T036", title: "Penyelaras Keselamatan Sekolah", desc: "Mengurus pelan laluan kecemasan, latihan kebakaran (fire drill), pemeriksaan alat pemadam api serta keselamatan trafik murid.", field: "Keceriaan dan Keselamatan", weight: 4, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
       { code: "T037", title: "Penyelaras PPDa", desc: "Merancang dan melaksanakan program Pendidikan Pencegahan Dadah (PPDa), sudut info anti-rokok/vape serta minggu kesedaran PPDa.", field: "Hal Ehwal Murid", weight: 5, teacher: "PN. PUSPAWATI BINTI PARNI", option: "BAHASA INGGERIS" },
@@ -918,7 +912,28 @@
       { code: "T076", title: "Penyelaras Smart Centre Sekolah", desc: "Mengurus jadual penggunaan bilik Smart Centre / bilik tayangan digital serta memastikan peralatan audio visual berfungsi dengan baik.", field: "Pentadbiran", weight: 4, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
       { code: "T077", title: "Guru Pra Sekolah", desc: "Merancang dan melaksanakan PdP, menyediakan bahan bantu mengajar, mengurus murid, memastikan keselamatan dan kebajikan, menilai perkembangan murid, menjaga kebersihan kelas serta mengurus rekod dan dokumentasi.", field: "Pengurusan Kelas", weight: 8, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
       { code: "T078", title: "Setiausaha PIBG", desc: "Perlaksanaan tugas Setiausaha PIBG dalam program, mesyuarat agung dan aktiviti pemuafakatan sekolah.", field: "Pentadbiran", weight: 5, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
-      { code: "T079", title: "Bendahari PIBG", desc: "Pengurusan kewangan, penyata akaun dan rekod sumbangan PIBG sekolah.", field: "Pentadbiran", weight: 4, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" }
+      { code: "T079", title: "Bendahari PIBG", desc: "Pengurusan kewangan, penyata akaun dan rekod sumbangan PIBG sekolah.", field: "Pentadbiran", weight: 4, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T080", title: "Penyelaras Disiplin SSDM", desc: "Melaksanakan pemantauan pematuhan peraturan sekolah, mengurus rekod amalan baik serta salah laku murid dalam sistem SSDM.", field: "Hal Ehwal Murid", weight: 6, teacher: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", option: "BAHASA INGGERIS" },
+      { code: "T081", title: "Penyelaras PLAN", desc: "Melaksanakan Program Literasi dan Numerasi (PLaN) Tahun 2 & 3 serta menyelaras intervensi penguasaan asas murid.", field: "Kurikulum", weight: 5, teacher: "PN. NORIZAN BINTI MOHD YUSOF", option: "BAHASA MELAYU" },
+      { code: "T082", title: "Guru Pemulihan", desc: "Melaksanakan sesi PdP Pemulihan Khas, menjalankan ujian saringan literasi dan numerasi serta merekod perkembangan murid pemulihan.", field: "Kurikulum", weight: 8, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
+      { code: "T083", title: "Penyelaras STEM", desc: "Melaksanakan program pembudayaan Sains, Teknologi, Kejuruteraan dan Matematik (STEM) serta pertandingan inovasi murid.", field: "Kokurikulum", weight: 5, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
+      { code: "T084", title: "Penyelaras RTO (j-QAF)", desc: "Menyelaras pelaksanaan program j-QAF, Kem Bestari Solat, Kem Cemerlang Jawi serta pelaporan e-Pelaporan Pendidikan Islam.", field: "Kurikulum", weight: 5, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T085", title: "Penyelaras Bantuan MAIJ", desc: "Mengurus permohonan, pengesahan dan agihan bantuan persekolahan Majlis Agama Islam Negeri Johor (MAIJ) bagi murid layak.", field: "Hal Ehwal Murid", weight: 4, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T086", title: "Penyelaras BAP", desc: "Menyelaras pengurusan permohonan, semakan kelayakan dan agihan Bantuan Awal Persekolahan (BAP) kepada semua murid warganegara.", field: "Hal Ehwal Murid", weight: 5, teacher: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", option: "BAHASA ARAB" },
+      { code: "T087", title: "Penyelaras Bantuan Asnaf & Anak Yatim", desc: "Mengenal pasti dan mengurus kebajikan, sumbangan serta bantuan khusus untuk murid golongan asnaf dan anak yatim sekolah.", field: "Hal Ehwal Murid", weight: 4, teacher: "PN. SALBIAH BINTI BUANG", option: "SEJARAH / BAHASA MELAYU" },
+      { code: "T088", title: "Penyelaras Tahun 1", desc: "Menyelaras Program Transisi Tahun 1, minggu orientasi dan penyesuaian murid baharu Tahun 1 bersama guru mata pelajaran.", field: "Hal Ehwal Murid", weight: 5, teacher: "PN. SITI NADIRA BINTI ABU SAMAH", option: "PENDIDIKAN ISLAM" },
+      { code: "T089", title: "Penyelaras TKRS", desc: "Merancang, menyelaras dan melaksanakan aktiviti mingguan serta latihan kawad pasukan Tunas Kadet Remaja Sekolah (TKRS).", field: "Kokurikulum", weight: 4, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
+      { code: "T090", title: "Penyelaras PPIM", desc: "Menyelaras aktiviti mingguan, kerohanian dan kemahiran pasukan Pergerakan Puteri Islam Malaysia (PPIM) peringkat sekolah.", field: "Kokurikulum", weight: 4, teacher: "PN. SALBIAH BINTI BUANG", option: "SEJARAH / BAHASA MELAYU" },
+      { code: "T091", title: "Penyelaras Pengakap", desc: "Mengurus daftar keahlian, ujian lencana dan aktiviti perkhemahan pasukan Persekutuan Pengakap Malaysia sekolah.", field: "Kokurikulum", weight: 4, teacher: "CIK NUR MUIEZAH BINTI MUHYDIN", option: "SENI VISUAL" },
+      { code: "T092", title: "Penyelaras Kelab Rukun Negara", desc: "Merancang dan melaksanakan aktiviti penghayatan prinsip Rukun Negara, patriotisme dan perpaduan dalam kalangan murid.", field: "Kokurikulum", weight: 3, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
+      { code: "T093", title: "Penyelaras Kelab Doktor Muda", desc: "Menyelaras aktiviti pendidikan kesihatan rakan sebaya, kempen kebersihan diri dan amalan gaya hidup sihat Kelab Doktor Muda.", field: "Kokurikulum", weight: 3, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
+      { code: "T094", title: "Penyelaras Kelab Kebudayaan", desc: "Merancang latihan seni persembahan, tarian tradisional, muzik dan kebudayaan bagi acara rasmi serta pertandingan kesenian.", field: "Kokurikulum", weight: 3, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
+      { code: "T095", title: "Penyelaras Kelab Alam Sekitar", desc: "Merancang aktiviti kelestarian alam, kitar semula dan keceriaan taman sekolah di bawah Kelab Pencinta Alam Sekitar.", field: "Kokurikulum", weight: 3, teacher: "PN. SITI NADIRA BINTI ABU SAMAH", option: "PENDIDIKAN ISLAM" },
+      { code: "T096", title: "Penyelaras Bola Sepak", desc: "Merancang latihan kemahiran asas, pemilihan pemain dan penyertaan pasukan bola sepak sekolah dalam kejohanan MSSD.", field: "Kokurikulum", weight: 3, teacher: "EN. NAIM SIDDIQI BIN MUHD SUHIMI", option: "BAHASA ARAB" },
+      { code: "T097", title: "Penyelaras Bola Baling", desc: "Mengurus latihan mingguan, taktikal permainan dan penyertaan pasukan bola baling sekolah dalam kejohanan MSSD.", field: "Kokurikulum", weight: 3, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
+      { code: "T098", title: "Penyelaras Memanah", desc: "Merancang latihan asas memanah, penjagaan peralatan dan penyertaan murid dalam kejohanan memanah peringkat daerah.", field: "Kokurikulum", weight: 3, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T099", title: "Penyelaras Dodgeball", desc: "Menyelaras aktiviti mingguan, peraturan permainan dan pemilihan pasukan kelab sukan Dodgeball sekolah.", field: "Kokurikulum", weight: 3, teacher: "EN. HASBUN NAZLI BIN KOMAR", option: "PENDIDIKAN JASMANI" },
+      { code: "T100", title: "Penyelaras Ragbi", desc: "Merancang latihan asas ragbi sentuh, kecergasan pemain dan pembangunan bakat sukan ragbi peringkat sekolah.", field: "Kokurikulum", weight: 3, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" }
     ];
 
     function getTeacherDuties(teacherName) {
@@ -935,7 +950,7 @@
         items.push(
           "Menyemak & mengesahkan Takwim Induk Pengurusan SK Seri Chantek 2027",
           "Mempengerusikan Mesyuarat Pengurusan & Guru Bil. 1 / 2027",
-          "Menyemak agihan tugas rasmi guru (T001–T079) & jadual waktu induk",
+          "Menyemak agihan tugas rasmi guru (T001–T100) & jadual waktu induk",
           "Memantau kesiapsiagaan fizikal, keselamatan & keceriaan kawasan sekolah",
           "Menyemak perancangan perbelanjaan PCG & kewangan sekolah awal tahun",
           "Menyelaras program hari pertama persekolahan & pemuafakatan PIBG"
@@ -953,7 +968,7 @@
         items.push(
           "Menyelaras pendaftaran murid baharu Tahun 1 & pengesahan data APDM",
           "Mempengerusikan Mesyuarat Jawatankuasa Hal Ehwal Murid (HEM) Bil. 1",
-          "Menyelaras agihan bantuan awal persekolahan (BAP, KWAMP, RMT & Susu)",
+          "Menyelaras agihan bantuan awal persekolahan (BAP, KWAMP, MAIJ, RMT & Susu)",
           "Memastikan agihan buku teks SPBT selesai sebelum sesi persekolahan bermula",
           "Menyelaras Program Amalan Guru Penyayang & minggu pertama persekolahan",
           "Memantau tahap kebersihan kantin, tandas & pelan keselamatan (3K)"
@@ -961,7 +976,7 @@
       } else if (cleanRole === "GPK KOKURIKULUM") {
         items.push(
           "Menyediakan Takwim Induk Kokurikulum, Sukan & Permainan 2027",
-          "Menyelaras pendaftaran ahli Badan Beruniform, Kelab/Persatuan & 1M1S",
+          "Menyelaras pendaftaran ahli Badan Beruniform (TKRS/PPIM/Pengakap), Kelab & 1M1S",
           "Mengagihkan murid & guru penasihat mengikut Rumah Sukan sekolah",
           "Memeriksa keselamatan peralatan stor sukan & penyelenggaraan padang",
           "Menyelaras jadual latihan merentas desa & kejohanan olahraga tahunan",
@@ -969,10 +984,10 @@
         );
       } else if (cleanRole === "GURU PERPUSTAKAAN DAN MEDIA") {
         items.push(
-          "Mengemaskini pelan operasi, carta organisasi & jadual penggunaan PSS 2027",
+          "Mengemaskini pelan operasi, carta organisasi & jadual penggunaan PSS 2027 (T072)",
           "Menyusun bahan bacaan, sudut NILAM & pelantikan Pengawas Pusat Sumber",
           "Menyelaras Mesyuarat JPMS & semakan kesahihan data sekolah (T007)",
-          "Mempengerusikan Mesyuarat Panitia Bahasa Melayu Bil. 1 / 2027 (T021)",
+          "Menyelaras Program Literasi dan Numerasi (PLaN) Tahun 2 & 3 (T081)",
           "Mengemaskini rekod murid layak bantuan KWAMP & kebajikan (T032)",
           "Menyediakan RPT & Jadual Waktu Persendirian sesi persekolahan 2027"
         );
@@ -987,12 +1002,12 @@
         );
       } else if (cleanRole === "GURU PEMULIHAN") {
         items.push(
-          "Mengemaskini data murid pemulihan khas & jadual waktu kelas pemulihan",
+          "Mengemaskini data murid pemulihan khas & jadual waktu kelas pemulihan (T082)",
           "Menyediakan bahan bantu mengajar literasi & numerasi serta sudut intervensi",
           "Menyelaras pencapaian hari berkursus guru dalam sistem SPLKPM (T011)",
           "Menyemak stok & agihan buku teks di Bilik Operasi SPBT / BOSS (T030)",
           "Membantu pengurusan kehadiran & keceriaan Kelas 1 Cerdik & 1 Bijak (T058/T059)",
-          "Menyelaras pembahagian ahli & guru penasihat Rumah Sukan (T046)"
+          "Menyelaras pembahagian ahli Rumah Sukan & Kelab Rukun Negara (T046/T092)"
         );
       } else {
         items.push(
@@ -1064,8 +1079,8 @@
       { index: 11, name: "Disember", days: 31, startDay: 3, focus: "Pemulangan Buku Teks (SPBT), Pengurusan Fail & Takwim 2028", holidays: { 25: "Hari Krismas" } }
     ];
 
-    const STORAGE_META_KEY = "planner_guru_sksc_2027_meta_v4_jba0010";
-    const SHARED_DB_KEY = "planner_guru_sksc_2027_shared_db_jba0010";
+    const STORAGE_META_KEY = "planner_guru_sksc_2027_meta_v5_jba0010";
+    const SHARED_DB_KEY = "planner_guru_sksc_2027_shared_db_v5_jba0010";
 
     const DEFAULT_QUICK_LINKS = [
       { id: "ql1", label: "📅 Smart Takwim SKSC", url: "https://zainalmohtar-ux.github.io/" },
@@ -1256,7 +1271,7 @@
         myClassRows.push({ kelas: assignedClass, subjek: person.opsyen || "", bilMurid: "", catatan: "" });
       }
 
-      const myTakwimRows = myDuties.slice(0, 4).map(d => ({
+      const myTakwimRows = myDuties.slice(0, 5).map(d => ({
         tarikh: "Sepanjang 2027",
         program: `Pelaksanaan Tugas ${d.title} (${d.code})`,
         unit: d.field,

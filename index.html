@@ -8,7 +8,7 @@
   <!-- PWA Meta Tags untuk Android, iOS & Desktop -->
   <meta name="application-name" content="Planner SKSC 2027" />
   <meta name="theme-color" content="#4A6B5D" />
-  <meta name="description" content="Aplikasi Planner Peribadi Guru SK Seri Chantek (JBA0010) 2027 — Portofolio Tugas Terkini (T001–T100), Kalendar Petak, Perancangan Mingguan & Pelaporan OPR." />
+  <meta name="description" content="Aplikasi Planner Peribadi Guru SK Seri Chantek (JBA0010) 2027 — Perjawatan Terkini (T001–T100), Kalendar Petak, Perancangan Mingguan, OPR & RPS 2027 (PDCA)." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -40,6 +40,7 @@
             },
             terra: {
               100: '#F8ECE8',
+              400: '#D9947E',
               500: '#C87D65',
               600: '#B0654D',
             }
@@ -176,9 +177,9 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="font-bold text-stone-900 tracking-tight text-base sm:text-lg">PLANNER GURU SK SERI CHANTEK 2027</h1>
-              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">JBA0010 • Parit Sulong</span>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">JBA0010 • Hidup Berbakti</span>
             </div>
-            <p class="text-xs text-stone-500">Ruang Kerja Peribadi Guru • Perjawatan Terkini (T001–T100), Takwim & OPR</p>
+            <p class="text-xs text-stone-500">Ruang Kerja Peribadi Guru • Perjawatan (T001–T100), RPS 2027 (PDCA) & OPR</p>
           </div>
         </div>
 
@@ -268,6 +269,9 @@
         </button>
         <button onclick="switchTab('opr')" data-tab="opr" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
           <span>📸</span> 5. Pelaporan OPR Saya
+        </button>
+        <button onclick="switchTab('rps')" data-tab="rps" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>🎯</span> 6. RPS 2027 & PDCA
         </button>
       </nav>
     </div>
@@ -602,6 +606,27 @@
       </div>
     </section>
 
+    <!-- ===================================================================== -->
+    <!-- TAB 6: RANCANGAN PEMAJUAN SEKOLAH (RPS) 2027 & PELAN OPERASI PDCA     -->
+    <!-- ===================================================================== -->
+    <section id="tab-rps" class="tab-section hidden space-y-6">
+      <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 6 • Rancangan Pemajuan Sekolah (RPS) 2027 • JBA0010</span>
+          <h2 class="text-lg font-bold text-stone-900">Penjajaran RPM 2026–2035, KPI Wajib Capai & Pelan Operasi PDCA</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setRpsSub('teras')" id="btn-rps-teras" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-600 text-white">1. Hala Tuju & 7 Teras RPM</button>
+          <button onclick="setRpsSub('kpi')" id="btn-rps-kpi" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">2. KPI Wajib Capai & SWOT</button>
+          <button onclick="setRpsSub('pdca')" id="btn-rps-pdca" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">3. 11 Pelan Operasi (PDCA)</button>
+        </div>
+      </div>
+
+      <div id="rps-sheet" class="a4-portrait p-8 sm:p-11 border border-stone-200 space-y-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
   </main>
 
   <!-- Simpanan Data Terbenam Dalam HTML (Dikongsi Untuk Semua Guru) -->
@@ -705,7 +730,7 @@
         const manifestObj = {
           name: "Planner Guru SK Seri Chantek 2027 (JBA0010)",
           short_name: "Planner SKSC",
-          description: "Planner Peribadi Guru SK Seri Chantek 2027 — Perjawatan Terkini, Kalendar Petak, Mingguan & OPR",
+          description: "Planner Peribadi Guru SK Seri Chantek 2027 — Perjawatan Terkini, RPS 2027 (PDCA), Kalendar Petak, Mingguan & OPR",
           start_url: window.location.href.split("#")[0],
           scope: "./",
           display: "standalone",
@@ -725,7 +750,7 @@
 
         if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
           const swCode = `
-            const CACHE_NAME = 'planner-sksc-2027-pwa-v2';
+            const CACHE_NAME = 'planner-sksc-2027-pwa-v3';
             self.addEventListener('install', (event) => {
               self.skipWaiting();
               event.waitUntil(
@@ -936,6 +961,173 @@
       { code: "T100", title: "Penyelaras Ragbi", desc: "Merancang latihan asas ragbi sentuh, kecergasan pemain dan pembangunan bakat sukan ragbi peringkat sekolah.", field: "Kokurikulum", weight: 3, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" }
     ];
 
+    // =========================================================================
+    // DATA RANCANGAN PEMAJUAN SEKOLAH (RPS) 2027 SK SERI CHANTEK (JBA0010)
+    // =========================================================================
+    const RPS_7_TERAS = [
+      { teras: "Teras Strategik 1", tajuk: "Sistem Pendidikan Inklusif, Dinamik & Relevan", penyelaras: "PN. PUSPAWATI BINTI PARNI (SU Kurikulum) / EN. NAIM SIDDIQI BIN MUHD SUHIMI (SU PBD & UASA)", wc: "WC1, WC5, WC8", operasi: "Fokus Min C, GPS, PBD & UASA; Program Peningkatan Sains & Klinik Pemulihan Matematik; Perkasa Penjaminan Kualiti PBS (4P)." },
+      { teras: "Teras Strategik 2", tajuk: "Mengoptimumkan Potensi Setiap Murid (Warganegara Global)", penyelaras: "PN. KAMALIAH BINTI SAABAN (SU HEM) / EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN (SU Kokurikulum)", wc: "WC2, WC3, WC4, WC7, WC9, WC10", operasi: "Memperkasa PIT1 dan PLaN; Celik Digital (DCS); Jom Sihat & Cergas (SEGAK/BMI); Jom Sekolah, Jawi & Khatam Quran; PGB Berkarya & Pencarian Bakat (PAJSK)." },
+      { teras: "Teras Strategik 3", tajuk: "Mentransformasikan Pendidik Berkeupayaan Tinggi", penyelaras: "PN. MAHYUN BINTI MA’AROF (Penyelaras e-SPLG / SPLKPM)", wc: "Sokongan WC1–WC12", operasi: "Pemantapan PLC dan Bimbingan Guru S4 (BGS4); Pelaporan latihan melalui e-SPLG / SPLKPM; Pasukan Jauhari Pendidikan Digital." },
+      { teras: "Teras Strategik 4", tajuk: "Memantapkan Infrastruktur & Infostruktur Fizikal/Digital", penyelaras: "PN. NORAZILAH BINTI SAMIJAN (Pegawai Aset) / PN. SITI NADIRA BINTI ABU SAMAH (ICT) / EN. MOHD HARITH BIN ABDUL RAHIM (Smart Centre)", wc: "WC11, WC12", operasi: "Pengurusan Aset Alih & penyelenggaraan berkala; Penembusan jalur lebar, makmal komputer & Smart Centre Sekolah; Tadbir urus data EMIS, SK@S & SSQS." },
+      { teras: "Teras Strategik 5", tajuk: "Mempergiat Sinergi Pihak Berkepentingan (PIBG & Komuniti)", penyelaras: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM (Penyelaras Sarana & PIBK / SU PIBG)", wc: "Sokongan Komuniti", operasi: "Sarana Ibu Bapa & Pemuafakatan PIBG; Ziarah Cakna dan kerjasama agensi luar / NGO." },
+      { teras: "Teras Strategik 6", tajuk: "Membudayakan Kemampanan dalam Ekosistem Pendidikan", penyelaras: "PN. SITI NADIRA BINTI ABU SAMAH (Kelab Alam Sekitar) / EN. GHOZAHAR BIN GHOZI (Kebersihan Sekolah)", wc: "WC6", operasi: "Projek Ikon Lestari: Anugerah Sekolah Lestari Alam Sekitar (ASLAS); Aktiviti Kelab Alam Sekitar & keceriaan sekolah." },
+      { teras: "Teras Strategik 7", tajuk: "Meningkatkan Kecekapan Tadbir Urus & Sistem Penyampaian", penyelaras: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN (EMIS/SK@S/SSQS) / EN. GHOZAHAR BIN GHOZI (Dialog Prestasi)", wc: "Kecekapan Penyampaian", operasi: "Pelaksanaan Dialog Prestasi berfokus; Pemantauan kemajuan program melalui OPPM; Pengurusan kewangan & audit dalaman berintegriti." }
+    ];
+
+    const RPS_KPI_TARGETS = [
+      { kod: "WC1", fokus: "Min C (Tahap 2 Keseluruhan)", tov: "90.55%", etr: "91.60%" },
+      { kod: "WC1 (BM)", fokus: "Min C Bahasa Melayu", tov: "100%", etr: "100%" },
+      { kod: "WC1 (BI)", fokus: "Min C Bahasa Inggeris", tov: "76.33%", etr: "78.96%" },
+      { kod: "WC1 (MT)", fokus: "Min C Matematik", tov: "85.78%", etr: "87.36%" },
+      { kod: "WC1 (SJ)", fokus: "Min C Sejarah", tov: "100%", etr: "100%" },
+      { kod: "WC2 (HEM)", fokus: "Peratus Kehadiran Murid", tov: "98.38%", etr: "98.56%" },
+      { kod: "WC2 (KOKO)", fokus: "Gred Purata Sekolah (GPS) PAJSK", tov: "1.85", etr: "1.80" },
+      { kod: "WC3", fokus: "DCS Digital Competency (Tahap 2)", tov: "3.65", etr: "3.80" },
+      { kod: "WC4", fokus: "Tahap Kecergasan SEGAK (Tahun 4–6)", tov: "50.03%", etr: "55.30%" },
+      { kod: "WC5", fokus: "Dwibahasa (MTM PBD BM & BI)", tov: "76.50%", etr: "79.50%" },
+      { kod: "WC6", fokus: "Ikon Lestari / Pencalonan ASLAS", tov: "1 Projek", etr: "1 Projek" },
+      { kod: "WC8", fokus: "Penjaminan Kualiti PBS (4P)", tov: "Skor 4", etr: "Skor 4" },
+      { kod: "WC9", fokus: "Kemahiran Berfikir Kritis & Kreatif (KBKK UASA)", tov: "66.80%", etr: "71.00%" },
+      { kod: "WC10", fokus: "Murid Belum Menguasai Literasi & Numerasi (Tahap 1)", tov: "0 murid", etr: "0 (100% Kuasai)" },
+      { kod: "WC11", fokus: "Kemudahan Prasarana Asas Lengkap", tov: "100%", etr: "100%" },
+      { kod: "WC12", fokus: "Infostruktur Digital & Internet Berkelajuan Tinggi", tov: "100%", etr: "100%" }
+    ];
+
+    const RPS_OPERATIONS_PDCA = [
+      {
+        id: "PO1", wc: "WC1", teras: "Teras Strategik 1",
+        tajuk: "Program Peningkatan Sains dan Klinik Pemulihan Matematik",
+        sasaran: "Murid Tahun 1–6 • ETR 91.60% Min C (Mac – Nov 2027)",
+        kos: "Peruntukan PCG Panitia",
+        owners: ["ZAINAL BIN MOHTAR", "ROZITA BINTI KAMARI", "PN. NOR HAZLILA BINTI BASIRAN", "PN. NORAZILAH BINTI SAMIJAN", "EN. GHOZAHAR BIN GHOZI", "PN. SALBIAH BINTI BUANG"],
+        picText: "En. Zainal (GB), Pn. Hjh. Rozita (GPK1), Pn. Nor Hazlila (KP Sains/STEM), Pn. Norazilah (KP Matematik), En. Ghozahar (Dialog Prestasi), Pn. Salbiah (B&K)",
+        plan: "Analisis data UASA & Psikometrik IMK; kenal pasti punca kekangan sumber/makmal; rangka program STEM A, pemantapan PdPc & Klinik Pemulihan Matematik.",
+        doStep: "PdPc Bermakna (IBSE, PBL, PBS & Digital Learning in STEM); pelaksanaan Bulan STEM; kelas bimbingan pengukuhan & Klinik Pemulihan Matematik.",
+        check: "Post-mortem UASA pertengahan & akhir tahun; analisis kehadiran aktiviti STEM; pembentangan dalam Dialog Prestasi Sains & Matematik.",
+        action: "Penambahbaikan pendekatan PdPc & perkongsian amalan terbaik dalam PLC; intervensi susulan berfokus kepada murid belum capai target."
+      },
+      {
+        id: "PO2", wc: "WC1 (Teras 2)", teras: "Teras Strategik 2",
+        tajuk: "Meningkatkan Kualiti Pencapaian Subjek Teras (PROSTAR & BGS4)",
+        sasaran: "Murid Tahun 1–6 (Fokus Tahap 2) • ETR 91.60% Min C • Kos: RM500.00",
+        kos: "RM500.00",
+        owners: ["ZAINAL BIN MOHTAR", "ROZITA BINTI KAMARI", "PN. PUSPAWATI BINTI PARNI", "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", "EN. GHOZAHAR BIN GHOZI", "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", "CIK NUR MUIEZAH BINTI MUHYDIN", "PN. NORAZILAH BINTI SAMIJAN", "PN. NOR HAZLILA BINTI BASIRAN"],
+        picText: "En. Zainal (GB), Pn. Hjh. Rozita (GPK1), Pn. Puspawati (SU Kurikulum & KP Sejarah), Cik Hjh. Farah Wahida (Pencerapan), En. Ghozahar (Dialog Prestasi), Ketua Panitia Teras",
+        plan: "Analisis TOV UASA 2026 mengikut topik & pengelompokan headcount murid; bengkel pedagogi berimpak tinggi dan analisis item.",
+        doStep: "Mastery Learning & PROSTAR (kelas bimbingan TuKA, pembelajaran terbeza & Modul Fokus BM, BI, MT, SJ); Bimbing Guru S4 (BGS4), Learning Walk & semakan e-RPH.",
+        check: "Pemantauan SKPM Kualiti@Sekolah (Standard 4), semakan modul intervensi & perbandingan pra/pasca UASA dalam Dialog Prestasi.",
+        action: "Bimbingan individu/kumpulan kecil dan bimbingan Pembimbing Rakan Sebaya (PRS); kemas kini SOP intervensi akademik sekolah."
+      },
+      {
+        id: "PO3", wc: "WC2 (HEM)", teras: "Teras Strategik 2",
+        tajuk: "Program Jom Sekolah (Sahsiah, Disiplin & Kehadiran)",
+        sasaran: "Semua Murid SK Seri Chantek • ETR Kehadiran 98.56% • Kos: RM720.00",
+        kos: "RM720.00",
+        owners: ["MOHD HANIFF BIN KADIS", "PN. KAMALIAH BINTI SAABAN", "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", "PN. SALBIAH BINTI BUANG", "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN"],
+        picText: "En. Mohd Haniff (GPK HEM), Pn. Kamaliah (SU HEM), Cik Nur Mahira (Guru Penyayang), Pn. Salbiah (B&K), En. Ahmad Hariz Aiman (Disiplin/SSDM)",
+        plan: "Penyediaan kertas kerja Program Jom Sekolah 2027 & Mesyuarat Jawatankuasa Induk HEM bagi penyelarasan takwim kehadiran dan sahsiah.",
+        doStep: "Taklimat guru dan murid; pelaksanaan Amalan Guru Penyayang di pintu pagar, Ziarah Cakna ke rumah murid berisiko ponteng & pengiktirafan kehadiran penuh.",
+        check: "Pemantauan bulanan peratus kehadiran APDM/MOEIS dan analisis peningkatan rekod amalan baik dalam sistem SSDM.",
+        action: "Sesi kaunseling berfokus bagi murid kerap tidak hadir serta hebahan poster digital pemuafakatan bersama ibu bapa."
+      },
+      {
+        id: "PO4", wc: "WC2 (KOKO)", teras: "Teras Strategik 2",
+        tajuk: "Program PGB Berkarya & Pencarian Bakat Murid (Kokurikulum)",
+        sasaran: "Semua Murid • ETR GPS PAJSK 1.80 • Kos: RM720.00 & RM200.00",
+        kos: "RM920.00",
+        owners: ["SHAHRUN RAZI BIN TAWFEK AHMAD", "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", "EN. HASBUN NAZLI BIN KOMAR", "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", "PN. SITI NADIRA BINTI ABU SAMAH"],
+        picText: "En. Shahrun Razi (GPK Koko), En. Ahmad Hariz Aiman (SU Koko), En. Hasbun Nazli (SU Sukan), En. Azzrul Ariff (Unit Beruniform), Cik Hjh. Farah Wahida (Kelab), Pn. Siti Nadira (SU PAJSK)",
+        plan: "Penyediaan kertas kerja PGB Berkarya & Pencarian Bakat Murid 2027 serta mesyuarat penyelarasan bersama semua penyelaras unit.",
+        doStep: "Pemilihan bakat murid, latihan berfokus pasukan sekolah, bengkel karya kreatif dan penyertaan pertandingan peringkat Daerah/Negeri/Kebangsaan.",
+        check: "Semakan kehadiran aktiviti mingguan kokurikulum dan penilaian pencapaian murid oleh guru penasihat.",
+        action: "Perekodan markah penglibatan dan pencapaian dalam sistem PAJSK serta pengiktirafan bakat cemerlang sekolah."
+      },
+      {
+        id: "PO5", wc: "WC3", teras: "Teras Strategik 2",
+        tajuk: "Celik Digital (Memperkasa Kompetensi Digital Murid — DCS)",
+        sasaran: "Murid Tahap 2 (Tahun 4–6) • ETR Skor DCS 3.80+ (Mac – Nov 2027)",
+        kos: "Peruntukan ICT / PSS",
+        owners: ["ZAINAL BIN MOHTAR", "ROZITA BINTI KAMARI", "PN. SITI NADIRA BINTI ABU SAMAH", "EN. MOHD HARITH BIN ABDUL RAHIM", "PN. NORIZAN BINTI MOHD YUSOF"],
+        picText: "En. Zainal (GB), Pn. Hjh. Rozita (GPK1), Pn. Siti Nadira (Penyelaras ICT), En. Mohd Harith (Smart Centre), Pn. Norizan (PSS/Media)",
+        plan: "Analisis tahap literasi digital Tahap 2; perancangan modul ICT asas, AI, keselamatan siber serta jadual penggunaan Makmal Komputer & Smart Centre.",
+        doStep: "Integrasi teknologi dalam PdPc harian (DELIMa), bengkel Pasukan Jauhari Digital, kem siber & pendidikan etika keselamatan siber.",
+        check: "Pentaksiran formatif/sumatif melalui evidens digital, semakan log penggunaan Smart Centre dan pelaksanaan Ujian DCS.",
+        action: "Intervensi khusus bagi murid belum mencapai tahap intermediate serta dokumentasi amalan terbaik PdPc digital dalam PLC."
+      },
+      {
+        id: "PO6", wc: "WC4", teras: "Teras Strategik 2",
+        tajuk: "Jom Sihat dan Cergas (Memperkasa Ujian SEGAK & BMI)",
+        sasaran: "Murid Tahun 4–6 • ETR 55.30%+ Tahap Cergas (Mac – Nov 2027)",
+        kos: "Peruntukan PJPK / Sukan",
+        owners: ["ZAINAL BIN MOHTAR", "ROZITA BINTI KAMARI", "SHAHRUN RAZI BIN TAWFEK AHMAD", "EN. MOHD HARITH BIN ABDUL RAHIM", "EN. GHOZAHAR BIN GHOZI"],
+        picText: "En. Zainal (GB), Pn. Hjh. Rozita (GPK1), En. Shahrun Razi (GPK Koko), En. Mohd Harith (KP PJPK & Penyelaras SEGAK), En. Ghozahar (Penyelaras Kesihatan)",
+        plan: "Meneliti data SEGAK 2026 bagi mengenal pasti murid berisiko rendah kecergasan; penyediaan takwim Pra-SEGAK, peralatan dan saringan kesihatan asas.",
+        doStep: "Pengukuran BMI dan pelaksanaan 4 bateri ujian SEGAK mengikut SOP keselamatan; perekodan skor dalam sistem PAJSK.",
+        check: "Analisis perbandingan data Pra & Pasca SEGAK serta pembentangan laporan tahap kecergasan murid kepada jawatankuasa kurikulum/kokurikulum.",
+        action: "Program kecergasan khas bagi murid berisiko obesiti/kurang cergas serta senamrobik berkala warga sekolah."
+      },
+      {
+        id: "PO7", wc: "WC5", teras: "Teras Strategik 1",
+        tajuk: "Memperkasakan Bahasa Melayu dan Bahasa Inggeris (MBMMBI)",
+        sasaran: "Semua Murid Tahun 1–6 • ETR MTM 79.50% & UASA BI 78.96% • Kos: RM500.00",
+        kos: "RM500.00",
+        owners: ["ZAINAL BIN MOHTAR", "ROZITA BINTI KAMARI", "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", "CIK NUR MUIEZAH BINTI MUHYDIN", "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", "PN. MAHYUN BINTI MA’AROF"],
+        picText: "En. Zainal (GB), Pn. Hjh. Rozita (GPK1), Cik Nur Mahira (KP BM), Cik Nur Muiezah (KP BI), Cik Hjh. Farah Wahida (Kelab & Persatuan), Pn. Mahyun (Pemulihan)",
+        plan: "Analisis jurang literasi dan kefasihan dwibahasa BM & BI; perancangan Klinik Bahasa, Minggu Bahasa, debat, pidato dan public speaking.",
+        doStep: "PdPc berfokus dwibahasa (HIP), kelas pemulihan & pengayaan BM/BI, aktiviti koakademik bahasa serta kewujudan Sudut/Lorong Bahasa.",
+        check: "Pencerapan PdPc dan analisis data PBD, ujian pengesanan serta pentaksiran lisan dan penulisan pra/pasca intervensi.",
+        action: "Pengubahsuaian kaedah PdPc berdasarkan dapatan semakan dan perkongsian amalan terbaik dalam PLC MBMMBI."
+      },
+      {
+        id: "PO8", wc: "WC6", teras: "Teras Strategik 6",
+        tajuk: "Projek Ikon Lestari — Anugerah Sekolah Lestari Alam Sekitar (ASLAS)",
+        sasaran: "Semua Warga Sekolah & Murid • 1 Projek Ikon Lestari • Kos: RM5,000.00",
+        kos: "RM5,000.00 (PIBG & Luar)",
+        owners: ["ZAINAL BIN MOHTAR", "SHAHRUN RAZI BIN TAWFEK AHMAD", "PN. SITI NADIRA BINTI ABU SAMAH", "EN. GHOZAHAR BIN GHOZI", "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", "PN. SITI FATIMAH BINTI AHMAD", "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN"],
+        picText: "En. Zainal (GB), En. Shahrun Razi (GPK Koko), Pn. Siti Nadira (Kelab Alam Sekitar), En. Ghozahar (Kebersihan), Cik Hjh. Farah Wahida (SU PIBG), Pn. Siti Fatimah (Bendahari PIBG)",
+        plan: "Penyediaan kertas kerja Projek Ikon Lestari (ASLAS) 2027 dan mesyuarat penyelarasan bersama Jawatankuasa Kelestarian & PIBG.",
+        doStep: "Taklimat pembudayaan amalan hijau; pelaksanaan pengurusan hijau, kitar semula, taman lestari dan integrasi kelestarian dalam kurikulum & kokurikulum.",
+        check: "Pelaksanaan audit hijau kendiri peringkat sekolah bagi menilai pematuhan kriteria ASLAS.",
+        action: "Penambahbaikan kawasan lestari dan penghantaran dokumentasi rasmi pencalonan Anugerah Sekolah Lestari Alam Sekitar (ASLAS)."
+      },
+      {
+        id: "PO9", wc: "WC8", teras: "Teras Strategik 1",
+        tajuk: "Memperkasa Penjaminan Kualiti PBS Secara Holistik (4P)",
+        sasaran: "Semua Guru & Murid • ETR Skor 4 (Tahap Cemerlang)",
+        kos: "Peruntukan Kurikulum",
+        owners: ["ZAINAL BIN MOHTAR", "ROZITA BINTI KAMARI", "MOHD HANIFF BIN KADIS", "SHAHRUN RAZI BIN TAWFEK AHMAD", "EN. NAIM SIDDIQI BIN MUHD SUHIMI", "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", "PN. SITI NADIRA BINTI ABU SAMAH", "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", "PN. SALBIAH BINTI BUANG"],
+        picText: "En. Zainal (GB) & Semua GPK, En. Naim Siddiqi (SU PBD/UASA), Cik Nur Mahira (Psikometrik), Pn. Siti Nadira (PAJSK), En. Ahmad Hariz Aiman (SSDM), Pn. Salbiah (B&K)",
+        plan: "Penubuhan Jawatankuasa Penjaminan Kualiti PBS; penetapan standard kesahan/kebolehpercayaan serta takwim 4P (Pementoran, Pemantauan, Penyelarasan, Pengesanan).",
+        doStep: "Pelaksanaan PBD formatif & UASA selaras DSKP; pentadbiran Psikometrik, PAJSK dan rekod sahsiah SSDM secara sistematik serta moderasi dalaman.",
+        check: "Audit dalaman PBS berpandukan Panduan Pengurusan PBS KPM dan analisis jurang kualiti antara PBD, UASA, PAJSK & Psikometrik.",
+        action: "Pementoran berterusan kepada guru melalui PLC dan pengemaskinian takwim PBS bagi kitaran PDCA berikutnya."
+      },
+      {
+        id: "PO10", wc: "WC9", teras: "Teras Strategik 2",
+        tajuk: "Memperkukuhkan Keterampilan Berbahasa (Dwibahasa & KBKK)",
+        sasaran: "Semua Murid Tahun 1–6 • ETR 71.00% Sasaran KBKK UASA",
+        kos: "Peruntukan Panitia BM & BI",
+        owners: ["ZAINAL BIN MOHTAR", "ROZITA BINTI KAMARI", "CIK NUR MAHIRA BINTI MOHAMAD ROBANI", "CIK NUR MUIEZAH BINTI MUHYDIN", "PN. MAHYUN BINTI MA’AROF", "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", "EN. NAIM SIDDIQI BIN MUHD SUHIMI"],
+        picText: "En. Zainal (GB) & Semua GPK, Cik Nur Mahira (KP BM), Cik Nur Muiezah (KP BI), Pn. Mahyun (Pemulihan), Cik Hjh. Farah Wahida (Kelab), En. Naim Siddiqi (NILAM)",
+        plan: "Analisis tahap penguasaan bahasa dan KBKK sedia ada berpandukan dasar MBMMBI dan Kurikulum Persekolahan 2027.",
+        doStep: "PdPc berfokus kemahiran mendengar, bertutur, membaca & menulis secara autentik; integrasi PBL/inkuiri, program NILAM dwibahasa & mentor-mentee.",
+        check: "Pencerapan bilik darjah (Standard 4) dan penilaian aktiviti koakademik bahasa menggunakan rubrik KBKK.",
+        action: "Intervensi pengayaan dan pemulihan berfokus mengikut tahap murid serta latihan pedagogi komunikatif guru."
+      },
+      {
+        id: "PO11", wc: "WC10", teras: "Teras Strategik 2",
+        tajuk: "Memperkasa PIT1 dan PLaN (Literasi dan Numerasi Tahap 1)",
+        sasaran: "100% Murid Tahap 1 Menguasai Literasi & Numerasi (Mac – Okt 2027)",
+        kos: "Peruntukan Kurikulum / Pemulihan",
+        owners: ["ZAINAL BIN MOHTAR", "ROZITA BINTI KAMARI", "PN. NORIZAN BINTI MOHD YUSOF", "PN. SITI NADIRA BINTI ABU SAMAH", "PN. MAHYUN BINTI MA’AROF"],
+        picText: "En. Zainal (GB), Pn. Hjh. Rozita (GPK1), Pn. Norizan (Penyelaras PLaN), Pn. Siti Nadira (Penyelaras Tahun 1), Pn. Mahyun (Guru Pemulihan)",
+        plan: "Mengumpul data saringan diagnostik literasi & numerasi awal tahun; penyediaan jadual intervensi Tahun 1 (PIT1) dan PLaN.",
+        doStep: "PdP berfokus tahap keupayaan (Belum Celik 3M, Belum Kuasai 3M, Belum Fasih 3M) secara hands-on, kelas pemulihan berfokus & penglibatan ibu bapa di rumah.",
+        check: "PBD formatif, ujian diagnostik pertengahan tahun, ujian pelepasan pasca intervensi serta semakan buku latihan murid.",
+        action: "Pengubahsuaian strategi PdPc dan bimbingan lanjutan di Tahun 4 bagi murid belum menguasai sebagai persediaan Ujian Matrik Pembelajaran Tahun 4 (MPT4)."
+      }
+    ];
+
     function getTeacherDuties(teacherName) {
       const clean = (teacherName || "").trim().toUpperCase();
       return SKSC_DUTIES.filter(d => d.teacher.toUpperCase() === clean);
@@ -950,7 +1142,7 @@
         items.push(
           "Menyemak & mengesahkan Takwim Induk Pengurusan SK Seri Chantek 2027",
           "Mempengerusikan Mesyuarat Pengurusan & Guru Bil. 1 / 2027",
-          "Menyemak agihan tugas rasmi guru (T001–T100) & jadual waktu induk",
+          "Menyemak agihan tugas rasmi guru (T001–T100) & Rancangan Pemajuan Sekolah (RPS)",
           "Memantau kesiapsiagaan fizikal, keselamatan & keceriaan kawasan sekolah",
           "Menyemak perancangan perbelanjaan PCG & kewangan sekolah awal tahun",
           "Menyelaras program hari pertama persekolahan & pemuafakatan PIBG"
@@ -970,7 +1162,7 @@
           "Mempengerusikan Mesyuarat Jawatankuasa Hal Ehwal Murid (HEM) Bil. 1",
           "Menyelaras agihan bantuan awal persekolahan (BAP, KWAMP, MAIJ, RMT & Susu)",
           "Memastikan agihan buku teks SPBT selesai sebelum sesi persekolahan bermula",
-          "Menyelaras Program Amalan Guru Penyayang & minggu pertama persekolahan",
+          "Menyelaras Program Jom Sekolah, Amalan Guru Penyayang & Ziarah Cakna",
           "Memantau tahap kebersihan kantin, tandas & pelan keselamatan (3K)"
         );
       } else if (cleanRole === "GPK KOKURIKULUM") {
@@ -979,7 +1171,7 @@
           "Menyelaras pendaftaran ahli Badan Beruniform (TKRS/PPIM/Pengakap), Kelab & 1M1S",
           "Mengagihkan murid & guru penasihat mengikut Rumah Sukan sekolah",
           "Memeriksa keselamatan peralatan stor sukan & penyelenggaraan padang",
-          "Menyelaras jadual latihan merentas desa & kejohanan olahraga tahunan",
+          "Menyelaras Projek Ikon Lestari (ASLAS) & PGB Berkarya 2027",
           "Menyusun takwim pentaksiran PAJSK & ujian kecergasan SEGAK Tahap 2"
         );
       } else if (cleanRole === "GURU PERPUSTAKAAN DAN MEDIA") {
@@ -1079,8 +1271,8 @@
       { index: 11, name: "Disember", days: 31, startDay: 3, focus: "Pemulangan Buku Teks (SPBT), Pengurusan Fail & Takwim 2028", holidays: { 25: "Hari Krismas" } }
     ];
 
-    const STORAGE_META_KEY = "planner_guru_sksc_2027_meta_v5_jba0010";
-    const SHARED_DB_KEY = "planner_guru_sksc_2027_shared_db_v5_jba0010";
+    const STORAGE_META_KEY = "planner_guru_sksc_2027_meta_v6_jba0010";
+    const SHARED_DB_KEY = "planner_guru_sksc_2027_shared_db_v6_jba0010";
 
     const DEFAULT_QUICK_LINKS = [
       { id: "ql1", label: "📅 Smart Takwim SKSC", url: "https://zainalmohtar-ux.github.io/" },
@@ -1285,6 +1477,9 @@
         currentMonth: 0,
         currentWeek: 1,
         rekodSub: "takwim",
+        rpsSub: "teras",
+        rpsPdcaFilterMine: true,
+        rpsPdcaStatus: {},
         profile: {
           nama: person.name,
           jawatan: person.role,
@@ -1296,7 +1491,7 @@
           ppd: "PPD Batu Pahat, Johor",
           kelas: assignedClass,
           subjek: person.opsyen || "",
-          moto: "Mendidik Dengan Kasih Sayang, Membina Generasi Cemerlang"
+          moto: "Hidup Berbakti • Mendidik Dengan Kasih Sayang"
         },
         checklist: { 0: true },
         calendarNotes: {
@@ -1560,6 +1755,7 @@
       populateWeekSelect();
       renderMingguan();
       renderRekodSheet();
+      renderRpsSheet();
       populateOprSigners();
       restoreOprImages();
     }
@@ -2058,6 +2254,279 @@
       state.rekod[sub].push(sample);
       saveState(true);
       renderRekodSheet();
+    }
+
+    // =========================================================================
+    // 7B. TAB 6: RANCANGAN PEMAJUAN SEKOLAH (RPS) 2027 & PELAN OPERASI PDCA
+    // =========================================================================
+    function setRpsSub(sub) {
+      state.rpsSub = sub;
+      ["teras", "kpi", "pdca"].forEach(k => {
+        const btn = document.getElementById(`btn-rps-${k}`);
+        if (btn) {
+          btn.className = sub === k
+            ? "px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-600 text-white"
+            : "px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700";
+        }
+      });
+      renderRpsSheet();
+    }
+
+    function toggleRpsPdcaFilter() {
+      state.rpsPdcaFilterMine = !state.rpsPdcaFilterMine;
+      renderRpsSheet();
+    }
+
+    function updateRpsPdcaStep(poId, stepKey) {
+      if (!state.rpsPdcaStatus) state.rpsPdcaStatus = {};
+      if (!state.rpsPdcaStatus[poId]) state.rpsPdcaStatus[poId] = {};
+      state.rpsPdcaStatus[poId][stepKey] = !state.rpsPdcaStatus[poId][stepKey];
+      saveState(true);
+      renderRpsSheet();
+    }
+
+    function updateRpsPdcaNote(poId, val) {
+      if (!state.rpsPdcaStatus) state.rpsPdcaStatus = {};
+      if (!state.rpsPdcaStatus[poId]) state.rpsPdcaStatus[poId] = {};
+      state.rpsPdcaStatus[poId].note = val;
+      saveState(true);
+    }
+
+    function renderRpsSheet() {
+      const sheet = document.getElementById("rps-sheet");
+      if (!sheet) return;
+      const sub = state.rpsSub || "teras";
+
+      if (sub === "teras") {
+        sheet.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between border-b-2 border-sage-600 pb-4 gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Rancangan Pemajuan Sekolah (RPS) 2027 • SK Seri Chantek (JBA0010)</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">HALA TUJU, LIMA CIRI MURID & 7 TERAS STRATEGIK RPM</h3>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-sage-50 border border-sage-200 font-bold text-sage-800 text-xs">Cogan Kata: Hidup Berbakti</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-cream border border-stone-200 space-y-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-sage-700">Visi Kementerian Pendidikan Malaysia</span>
+              <p class="font-extrabold text-sm text-stone-900 leading-snug">PENDIDIKAN BERKUALITI, INSAN TERDIDIK, NEGARA SEJAHTERA</p>
+              <p class="text-[11px] text-stone-600">Berteraskan Ilmu, Akhlak, Kemahiran, Disiplin, Tanggungjawab dan Patriotisme.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sage-50/70 border border-sage-200 space-y-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-terra-600">Misi Kementerian Pendidikan Malaysia</span>
+              <p class="font-extrabold text-sm text-stone-900 leading-snug">MELESTARIKAN SISTEM PENDIDIKAN YANG BERKUALITI UNTUK MEMBANGUNKAN POTENSI INDIVIDU BAGI MEMENUHI ASPIRASI NEGARA</p>
+              <p class="text-[11px] text-stone-600">Nilai Teras: Keimanan, Kemanusiaan, Ketanggungjawaban, Keadilan & Keterbukaan.</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-800">Matlamat RPM 2026–2035 & Lima Ciri Murid SK Seri Chantek</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-stone-200">
+                <p class="font-extrabold text-sage-700">i. Beradab</p>
+                <p class="text-[11px] text-stone-600 mt-1 leading-snug">Sopan, menghormati orang lain, beretika & berakhlak mulia.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-stone-200">
+                <p class="font-extrabold text-terra-600">ii. Berilmu</p>
+                <p class="text-[11px] text-stone-600 mt-1 leading-snug">Berfikrah kritis & kreatif serta mengaplikasi ilmu dalam kehidupan.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-stone-200">
+                <p class="font-extrabold text-sage-700">iii. Berkemahiran</p>
+                <p class="text-[11px] text-stone-600 mt-1 leading-snug">Kemahiran praktikal, digital, kolaboratif & insaniah abad ke-21.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-stone-200">
+                <p class="font-extrabold text-terra-600">iv. Berdaya Tahan</p>
+                <p class="text-[11px] text-stone-600 mt-1 leading-snug">Cekal mental & emosi serta positif menghadapi cabaran.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-stone-200 col-span-2 sm:col-span-1">
+                <p class="font-extrabold text-sage-700">v. Berkeyakinan</p>
+                <p class="text-[11px] text-stone-600 mt-1 leading-snug">Yakin potensi diri, berani berkomunikasi & berteraskan Rukun Negara.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-800">Penyelaras Tujuh Teras Strategik RPM & Operasi SK Seri Chantek 2027</h4>
+            <div class="overflow-x-auto rounded-2xl border border-stone-200">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-sage-600 text-white">
+                    <th class="p-2.5 w-36">Teras Strategik</th>
+                    <th class="p-2.5 w-48">Penyelaras SKSC</th>
+                    <th class="p-2.5">Wajib Capai & Operasi Utama 2027</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 bg-white">
+                  ${RPS_7_TERAS.map(t => `
+                    <tr class="hover:bg-cream/60 align-top">
+                      <td class="p-2.5">
+                        <span class="font-extrabold text-sage-800 block">${escapeHtml(t.teras)}</span>
+                        <span class="text-[11px] text-stone-600 leading-snug block mt-0.5">${escapeHtml(t.tajuk)}</span>
+                      </td>
+                      <td class="p-2.5 font-semibold text-[11px] text-stone-800">${escapeHtml(t.penyelaras)}</td>
+                      <td class="p-2.5">
+                        <span class="inline-block px-2 py-0.5 rounded bg-terra-100 text-terra-600 font-bold text-[10px] mb-1">${escapeHtml(t.wc)}</span>
+                        <p class="text-[11px] text-stone-700 leading-snug">${escapeHtml(t.operasi)}</p>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (sub === "kpi") {
+        sheet.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between border-b-2 border-sage-600 pb-4 gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Bahagian 6 & 8 RPS 2027 • SK Seri Chantek (JBA0010)</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">SASARAN KPI WAJIB CAPAI (WC1–WC12) & ANALISIS SWOT</h3>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-terra-100 font-bold text-terra-600 text-xs">TOV 2026 → ETR 2027</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-stone-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-sage-600 text-white">
+                  <th class="p-2.5 w-24">Kod WC</th>
+                  <th class="p-2.5">Fokus / Indikator Utama SK Seri Chantek</th>
+                  <th class="p-2.5 w-28 text-center">TOV (2026)</th>
+                  <th class="p-2.5 w-32 text-center">ETR (2027)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 bg-white">
+                ${RPS_KPI_TARGETS.map(k => `
+                  <tr class="hover:bg-cream/60">
+                    <td class="p-2.5 font-extrabold text-sage-700">${escapeHtml(k.kod)}</td>
+                    <td class="p-2.5 font-medium text-stone-800">${escapeHtml(k.fokus)}</td>
+                    <td class="p-2.5 text-center font-semibold text-stone-600">${escapeHtml(k.tov)}</td>
+                    <td class="p-2.5 text-center font-extrabold text-terra-600 bg-terra-100/25">${escapeHtml(k.etr)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+            <div class="p-4 rounded-2xl bg-sage-50/70 border border-sage-200 space-y-1.5">
+              <h4 class="font-extrabold text-sage-900 uppercase">Kekuatan (Strengths — S01–S09)</h4>
+              <ul class="list-disc pl-4 space-y-1 text-[11px] text-stone-700">
+                <li>Guru Besar berkelayakan kepimpinan (NPQEL) & barisan GPK berpengalaman.</li>
+                <li>Pengurusan kewangan, aset dan data (JPMS, EMIS, JPKA) terancang.</li>
+                <li>Kemudahan ICT, Smart Centre Sekolah, BBM/ABM & talian internet berfungsi.</li>
+                <li>80% murid mencapai Tahap Penguasaan Minimum (MTM).</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream border border-stone-200 space-y-1.5">
+              <h4 class="font-extrabold text-terra-600 uppercase">Kelemahan (Weaknesses — W01–W10)</h4>
+              <ul class="list-disc pl-4 space-y-1 text-[11px] text-stone-700">
+                <li>Kepimpinan pertengahan & bimbingan berfokus perlu diperkukuh.</li>
+                <li>Beban tugas & keletihan guru apabila banyak program berjalan serentak.</li>
+                <li>Kestabilan internet di beberapa blok bilik darjah & projektor LCD terhad.</li>
+                <li>Masih terdapat &lt;10% murid belum mencapai MTM & 5% kurang aktif kokurikulum.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-1.5">
+              <h4 class="font-extrabold text-sage-800 uppercase">Peluang (Opportunities — O01–O04)</h4>
+              <ul class="list-disc pl-4 space-y-1 text-[11px] text-stone-700">
+                <li>Bimbingan berterusan daripada PPD Batu Pahat, JPNJ dan KPM.</li>
+                <li>Sokongan padu komuniti setempat, PIBG, Sarana Ibu Bapa, NGO & GO.</li>
+                <li>Jaringan kerjasama erat bersama sekolah-sekolah berdekatan.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-1.5">
+              <h4 class="font-extrabold text-rose-700 uppercase">Ancaman (Threats — T01–T03)</h4>
+              <ul class="list-disc pl-4 space-y-1 text-[11px] text-stone-700">
+                <li>Kesedaran sebahagian masyarakat masih tertumpu kepada subjek teras sahaja.</li>
+                <li>Penglibatan sebilangan ibu bapa dalam program kecemerlangan masih terhad.</li>
+                <li>Latar belakang sosioekonomi murid kebanyakannya golongan B40 (70%).</li>
+              </ul>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Sub 3: 11 Pelan Operasi Kitaran PDCA
+      const activeUpper = (state.profile.nama || "").trim().toUpperCase();
+      const filterMine = state.rpsPdcaFilterMine !== false;
+      const list = filterMine
+        ? RPS_OPERATIONS_PDCA.filter(po => po.owners.some(o => o.toUpperCase() === activeUpper))
+        : RPS_OPERATIONS_PDCA;
+
+      sheet.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between border-b-2 border-sage-600 pb-4 gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Bahagian 10 RPS 2027 • Kitaran PDCA SK Seri Chantek</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">PELAN OPERASI SEKOLAH (PDCA) 2027</h3>
+          </div>
+          <div class="no-print flex items-center gap-2">
+            <button onclick="toggleRpsPdcaFilter()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${filterMine ? "bg-sage-600 text-white border-sage-600" : "bg-cream text-stone-700 border-stone-300"}">
+              ${filterMine ? `👤 Pelan Operasi Saya (${list.length})` : `📋 Semua Pelan Operasi (${RPS_OPERATIONS_PDCA.length})`}
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          ${list.length > 0 ? list.map(po => {
+            const st = (state.rpsPdcaStatus && state.rpsPdcaStatus[po.id]) || {};
+            const steps = [
+              { key: "p", label: "1. PLAN", text: po.plan, color: "bg-sage-50 border-sage-200 text-sage-900" },
+              { key: "d", label: "2. DO", text: po.doStep, color: "bg-cream border-stone-200 text-stone-900" },
+              { key: "c", label: "3. CHECK", text: po.check, color: "bg-amber-50/60 border-amber-200 text-amber-900" },
+              { key: "a", label: "4. ACTION", text: po.action, color: "bg-terra-100/40 border-terra-400/30 text-stone-900" }
+            ];
+            return `
+              <div class="p-4 rounded-2xl border border-stone-200 bg-white space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2 border-b border-stone-100 pb-2.5">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-sage-600 text-white">${escapeHtml(po.id)} • ${escapeHtml(po.wc)}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sage-50 border border-sage-200 text-sage-800">${escapeHtml(po.teras)}</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-stone-900 mt-1">${escapeHtml(po.tajuk)}</h4>
+                    <p class="text-[11px] font-semibold text-terra-600 mt-0.5">Sasaran: ${escapeHtml(po.sasaran)}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${steps.map(s => `
+                      <label class="cursor-pointer flex items-center gap-1 px-2 py-1 rounded-lg border text-[10px] font-bold ${st[s.key] ? "bg-emerald-50 border-emerald-300 text-emerald-800" : "bg-stone-50 border-stone-200 text-stone-500"}">
+                        <input type="checkbox" ${st[s.key] ? "checked" : ""} onchange="updateRpsPdcaStep('${po.id}', '${s.key}')" class="w-3 h-3 rounded text-sage-600" />
+                        <span>${s.label.split(". ")[1]}</span>
+                      </label>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-stone-600"><strong>Tanggungjawab:</strong> ${escapeHtml(po.picText)}</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+                  ${steps.map(s => `
+                    <div class="p-2.5 rounded-xl border ${s.color}">
+                      <span class="font-extrabold uppercase block mb-0.5">${s.label}</span>
+                      <p class="leading-snug text-stone-700">${escapeHtml(s.text)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+
+                <div>
+                  <input type="text" value="${escapeHtml(st.note || "")}" onchange="updateRpsPdcaNote('${po.id}', this.value)"
+                    placeholder="Catatan kemajuan / evidens pelaksanaan PDCA anda bagi ${po.id}..." class="sheet-input text-xs text-stone-800" />
+                </div>
+              </div>
+            `;
+          }).join("") : `
+            <div class="p-6 rounded-2xl bg-cream border border-stone-200 text-center space-y-2">
+              <p class="text-xs text-stone-600">Tiada Pelan Operasi khusus disenaraikan secara terus di bawah nama <strong>${escapeHtml(state.profile.nama)}</strong>, namun anda terlibat sebagai guru pelaksana mata pelajaran dan guru kelas.</p>
+              <button onclick="toggleRpsPdcaFilter()" class="px-3.5 py-1.5 rounded-xl bg-sage-600 text-white text-xs font-bold">Lihat Semua 11 Pelan Operasi Sekolah</button>
+            </div>
+          `}
+        </div>
+      `;
     }
 
     // =========================================================================

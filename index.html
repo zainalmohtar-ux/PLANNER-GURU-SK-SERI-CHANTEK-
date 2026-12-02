@@ -8,7 +8,7 @@
   <!-- PWA Meta Tags untuk Android, iOS & Desktop -->
   <meta name="application-name" content="Planner SKSC 2027" />
   <meta name="theme-color" content="#4A6B5D" />
-  <meta name="description" content="Aplikasi Planner Peribadi Guru SK Seri Chantek (JBA0010) 2027 — Perjawatan Terkini (T001–T100), Kalendar Petak, Perancangan Mingguan, OPR & RPS 2027 (PDCA)." />
+  <meta name="description" content="Aplikasi Planner Peribadi Pentadbir & Guru SK Seri Chantek (JBA0010) 2027 — Tugas Pentadbir (GB/PK1/HEM/KOKO), Perjawatan Guru (T001–T100), Kalendar Petak, Perancangan Mingguan, OPR & RPS 2027 (PDCA)." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -179,7 +179,7 @@
               <h1 class="font-bold text-stone-900 tracking-tight text-base sm:text-lg">PLANNER GURU SK SERI CHANTEK 2027</h1>
               <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">JBA0010 • Hidup Berbakti</span>
             </div>
-            <p class="text-xs text-stone-500">Ruang Kerja Peribadi Guru • Perjawatan (T001–T100), RPS 2027 (PDCA) & OPR</p>
+            <p class="text-xs text-stone-500">Ruang Kerja Peribadi Pentadbir & Guru • Tugas Pentadbir, Perjawatan (T001–T100), RPS 2027 & OPR</p>
           </div>
         </div>
 
@@ -286,7 +286,7 @@
     <section id="tab-profil" class="tab-section space-y-6">
       <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Ruang Kerja Peribadi Guru • SK Seri Chantek (JBA0010)</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Ruang Kerja Peribadi Pentadbir & Guru • SK Seri Chantek (JBA0010)</span>
           <h2 id="active-workspace-title" class="text-lg font-bold text-stone-900">Planner Peribadi Guru</h2>
         </div>
         <div class="flex items-center gap-2">
@@ -301,7 +301,7 @@
         <div class="flex items-center justify-between border-b-2 border-sage-600 pb-4">
           <div>
             <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Sekolah Kebangsaan Seri Chantek • JBA0010</p>
-            <h3 class="text-2xl font-extrabold text-stone-900 mt-0.5">PROFIL GURU & PERJAWATAN TERKINI 2027</h3>
+            <h3 class="text-2xl font-extrabold text-stone-900 mt-0.5">PROFIL & PERJAWATAN TERKINI 2027</h3>
           </div>
           <span class="px-3 py-1 rounded-lg bg-sage-50 border border-sage-200 font-bold text-sage-800 text-xs">Parit Sulong, Johor</span>
         </div>
@@ -309,10 +309,10 @@
         <!-- Maklumat Guru & Sekolah -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="p-5 rounded-2xl bg-cream border border-stone-200 space-y-3">
-            <h4 class="font-bold text-sage-800 text-xs uppercase tracking-wider border-b border-stone-200 pb-2">A. Maklumat Peribadi Guru</h4>
+            <h4 class="font-bold text-sage-800 text-xs uppercase tracking-wider border-b border-stone-200 pb-2">A. Maklumat Peribadi Pegawai / Guru</h4>
             <div class="space-y-2.5 text-xs sm:text-sm">
               <div>
-                <label class="text-[11px] font-semibold text-stone-500 uppercase">Nama Penuh Guru</label>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Nama Penuh Pegawai / Guru</label>
                 <input type="text" data-bind="profile.nama" readonly class="sheet-input font-bold text-stone-900 bg-stone-100/60 rounded px-2" />
               </div>
               <div class="grid grid-cols-2 gap-3">
@@ -321,7 +321,7 @@
                   <input type="text" data-bind="profile.jawatan" class="sheet-input text-stone-800" />
                 </div>
                 <div>
-                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Opsyen Utama</label>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Opsyen / Bidang Utama</label>
                   <input type="text" data-bind="profile.opsyen" class="sheet-input font-semibold text-sage-800" />
                 </div>
               </div>
@@ -355,12 +355,12 @@
                   <input type="text" data-bind="profile.ppd" class="sheet-input text-stone-800" />
                 </div>
                 <div>
-                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Kelas Diajar / Kelas Angkat</label>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Kelas Diajar / Skop Tugas</label>
                   <input type="text" data-bind="profile.kelas" placeholder="Cth: 5 Cerdik" class="sheet-input text-stone-800" />
                 </div>
               </div>
               <div>
-                <label class="text-[11px] font-semibold text-stone-500 uppercase">Mata Pelajaran Utama</label>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Mata Pelajaran / Fokus Utama</label>
                 <input type="text" data-bind="profile.subjek" placeholder="Cth: Bahasa Melayu / Matematik" class="sheet-input text-stone-800" />
               </div>
               <div>
@@ -371,12 +371,12 @@
           </div>
         </div>
 
-        <!-- Portofolio Tugas Rasmi Guru Ini Sahaja -->
+        <!-- Portofolio Tugas Rasmi Pegawai/Guru Ini Sahaja -->
         <div class="p-5 rounded-2xl border border-sage-200 bg-sage-50/50 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="font-bold text-sage-900 text-xs uppercase tracking-wider">C. Senarai Jawatan & Agihan Tugas Rasmi Saya</h4>
-              <p class="text-[11px] text-sage-700">Hanya tugas rasmi yang dilantik kepada guru ini dipaparkan</p>
+              <p class="text-[11px] text-sage-700">Hanya tugas rasmi yang dilantik kepada pegawai / guru ini dipaparkan</p>
             </div>
             <span id="profile-duty-points" class="text-xs font-bold px-3 py-1 rounded-full bg-sage-600 text-white shadow-sm">0 Tugas • 0 Pemberat</span>
           </div>
@@ -398,7 +398,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wider">E. Senarai Semak Persediaan Awal Tahun 2027 (Mengikut Jawatan)</h4>
-              <p id="checklist-role-subtitle" class="text-[11px] text-stone-500">Disesuaikan mengikut jawatan hakiki & agihan tugas rasmi guru</p>
+              <p id="checklist-role-subtitle" class="text-[11px] text-stone-500">Disesuaikan mengikut jawatan hakiki & agihan tugas rasmi</p>
             </div>
             <span id="checklist-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-800">0/6 Selesai</span>
           </div>
@@ -417,7 +417,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 2 • Takwim & Catatan Harian Peribadi</span>
-            <h2 class="text-lg font-bold text-stone-900">Kalendar Petak Guru 2027 (Susun Atur Landskap A4)</h2>
+            <h2 class="text-lg font-bold text-stone-900">Kalendar Petak 2027 (Susun Atur Landskap A4)</h2>
           </div>
           <span class="text-xs text-stone-500">Klik mana-mana petak tarikh untuk menaip catatan peribadi anda</span>
         </div>
@@ -438,7 +438,7 @@
       <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 3 • Log Tugasan & Fokus Mingguan Peribadi</span>
-          <h2 class="text-lg font-bold text-stone-900">Perancangan Kerja Mingguan Guru 2027</h2>
+          <h2 class="text-lg font-bold text-stone-900">Perancangan Kerja Mingguan 2027</h2>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="stepWeek(-1)" class="p-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-stone-700">◀</button>
@@ -460,13 +460,13 @@
     <section id="tab-rekod" class="tab-section hidden space-y-6">
       <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 4 • Buku Log Peribadi Guru</span>
-          <h2 class="text-lg font-bold text-stone-900">Rekod Takwim, Minit Curai Mesyuarat, Kelas & Tugas Rasmi Saya</h2>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 4 • Buku Log Peribadi</span>
+          <h2 class="text-lg font-bold text-stone-900">Rekod Takwim, Minit Curai Mesyuarat, Kelas & Portofolio Tugas Saya</h2>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="setRekodSub('takwim')" id="btn-rekod-takwim" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-600 text-white">Takwim Program Saya</button>
           <button onclick="setRekodSub('mesyuarat')" id="btn-rekod-mesyuarat" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">Log Mesyuarat / Taklimat</button>
-          <button onclick="setRekodSub('kelas')" id="btn-rekod-kelas" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">Rekod Kelas Diajar</button>
+          <button onclick="setRekodSub('kelas')" id="btn-rekod-kelas" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">Rekod Kelas / Skop Tugas</button>
           <button onclick="setRekodSub('tugas')" id="btn-rekod-tugas" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700">Portofolio Tugas Saya</button>
         </div>
       </div>
@@ -475,7 +475,7 @@
         <!-- Rendered by JS -->
       </div>
 
-      <!-- Kontena Khas Cetakan Penuh Semua Sub-Log (Takwim, Mesyuarat, Kelas & Portofolio Tugas) -->
+      <!-- Kontena Khas Cetakan Penuh Semua Sub-Log -->
       <div id="print-all-rekod-extra" class="hidden space-y-6"></div>
     </section>
 
@@ -488,7 +488,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 5 • Dokumentasi Bergambar Peribadi</span>
           <h2 class="text-lg font-bold text-stone-900">Laporan Program / Aktiviti One-Page (OPR) SK Seri Chantek</h2>
         </div>
-        <span class="text-xs text-stone-500">Disediakan khusus atas nama pemilik akaun guru ini</span>
+        <span class="text-xs text-stone-500">Disediakan khusus atas nama pemilik akaun ini</span>
       </div>
 
       <div class="a4-portrait p-8 sm:p-11 border border-stone-200 space-y-5">
@@ -730,7 +730,7 @@
         const manifestObj = {
           name: "Planner Guru SK Seri Chantek 2027 (JBA0010)",
           short_name: "Planner SKSC",
-          description: "Planner Peribadi Guru SK Seri Chantek 2027 — Perjawatan Terkini, RPS 2027 (PDCA), Kalendar Petak, Mingguan & OPR",
+          description: "Planner Peribadi Pentadbir & Guru SK Seri Chantek 2027 — Tugas Pentadbir, Perjawatan Terkini, RPS 2027 (PDCA), Kalendar Petak, Mingguan & OPR",
           start_url: window.location.href.split("#")[0],
           scope: "./",
           display: "standalone",
@@ -750,7 +750,7 @@
 
         if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
           const swCode = `
-            const CACHE_NAME = 'planner-sksc-2027-pwa-v3';
+            const CACHE_NAME = 'planner-sksc-2027-pwa-v4';
             self.addEventListener('install', (event) => {
               self.skipWaiting();
               event.waitUntil(
@@ -827,13 +827,99 @@
 
     // =========================================================================
     // 1. DATA SEDIA ADA SK SERI CHANTEK (JBA0010) - TANPA NOMBOR KP
-    //    MERANGKUMI 100 REKOD PERJAWATAN & AGIHAN TUGAS TERKINI (T001 - T100)
+    //    MERANGKUMI 55 TUGAS PENTADBIR (GB01–GB10, PK101–PK115, HEM01–HEM15, KOKO01–KOKO15)
+    //    DAN 100 REKOD PERJAWATAN & AGIHAN TUGAS GURU (T001 - T100)
     // =========================================================================
     const SKSC_ADMINS = [
-      { role: "GURU BESAR", name: "ZAINAL BIN MOHTAR" },
-      { role: "GPK PENTADBIRAN", name: "ROZITA BINTI KAMARI" },
-      { role: "GPK HEM", name: "MOHD HANIFF BIN KADIS" },
-      { role: "GPK KOKURIKULUM", name: "SHAHRUN RAZI BIN TAWFEK AHMAD" }
+      {
+        role: "GURU BESAR",
+        name: "ZAINAL BIN MOHTAR",
+        tagline: "Ketua Organisasi dan Peneraju Kepimpinan Sekolah",
+        summary: "Bertanggungjawab terhadap keseluruhan pengurusan, pentadbiran, kepimpinan instruksional dan kecemerlangan sekolah."
+      },
+      {
+        role: "GPK PENTADBIRAN",
+        name: "ROZITA BINTI KAMARI",
+        tagline: "Peneraju Pengurusan Kurikulum dan Pentadbiran",
+        summary: "Membantu Guru Besar mengurus pentadbiran sekolah dengan fokus kepada kurikulum, akademik dan pengurusan guru."
+      },
+      {
+        role: "GPK HEM",
+        name: "MOHD HANIFF BIN KADIS",
+        tagline: "Peneraju Pengurusan Kebajikan dan Kemenjadian Murid",
+        summary: "Membantu Guru Besar mengurus hal ehwal murid, disiplin, keselamatan, kebajikan dan pembentukan sahsiah."
+      },
+      {
+        role: "GPK KOKURIKULUM",
+        name: "SHAHRUN RAZI BIN TAWFEK AHMAD",
+        tagline: "Peneraju Pembangunan Bakat dan Potensi Murid",
+        summary: "Membantu Guru Besar merancang, menyelaras dan memantau aktiviti kokurikulum, sukan serta pembangunan bakat murid."
+      }
+    ];
+
+    const SKSC_ADMIN_DUTIES = [
+      // 1. Guru Besar (GB01 - GB10)
+      { code: "GB01", title: "Pengurusan dan Pentadbiran Sekolah", desc: "Mengetuai keseluruhan pengurusan dan pentadbiran sekolah serta memastikan operasi berjalan lancar.", field: "Kepimpinan & Pentadbiran", weight: 10, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB02", title: "Kepimpinan Instruksional", desc: "Memimpin pelaksanaan kurikulum, PdPc dan peningkatan kualiti pengajaran serta pembelajaran.", field: "Kepimpinan Instruksional", weight: 10, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB03", title: "Pengurusan Sumber Manusia", desc: "Mengurus penempatan, agihan tugas, prestasi, pembangunan profesional dan kebajikan guru serta AKP.", field: "Sumber Manusia", weight: 9, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB04", title: "Pengurusan Kewangan Sekolah", desc: "Memastikan pengurusan kewangan, peruntukan dan perbelanjaan mematuhi peraturan kewangan.", field: "Kewangan", weight: 9, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB05", title: "Pengurusan Aset dan Infrastruktur", desc: "Memantau pengurusan aset, inventori, penyelenggaraan bangunan dan kemudahan sekolah.", field: "Aset & Infrastruktur", weight: 8, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB06", title: "Pengurusan Kurikulum", desc: "Memastikan pelaksanaan kurikulum dan pencapaian akademik murid mencapai sasaran.", field: "Kurikulum", weight: 9, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB07", title: "Pengurusan HEM", desc: "Memastikan kebajikan, disiplin, keselamatan dan kesejahteraan murid terpelihara.", field: "Hal Ehwal Murid", weight: 9, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB08", title: "Pengurusan Kokurikulum", desc: "Memastikan pelaksanaan aktiviti kokurikulum dan pembangunan bakat murid.", field: "Kokurikulum", weight: 8, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB09", title: "Hubungan Strategik dan Komuniti", desc: "Menjalin kerjasama dengan PIBG, komuniti, agensi kerajaan dan pihak luar.", field: "Hubungan Komuniti", weight: 8, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+      { code: "GB10", title: "Pengurusan Kualiti dan SKPM", desc: "Memastikan pelaksanaan SKPM Kualiti@Sekolah, pemantauan dan penambahbaikan berterusan.", field: "Kualiti & SKPM", weight: 9, teacher: "ZAINAL BIN MOHTAR", option: "PENTADBIRAN" },
+
+      // 2. Penolong Kanan Pentadbiran (PK101 - PK115)
+      { code: "PK101", title: "Pengurusan Kurikulum", desc: "Menyelaras perancangan, pelaksanaan dan pemantauan kurikulum sekolah.", field: "Kurikulum & Pentadbiran", weight: 9, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK102", title: "Pengurusan Jadual Waktu", desc: "Menyediakan dan menyelaras jadual waktu persekolahan serta jadual guru.", field: "Kurikulum & Pentadbiran", weight: 8, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK103", title: "Pengurusan Guru Ganti", desc: "Menyelaras pengagihan guru ganti bagi memastikan PdPc berjalan lancar.", field: "Kurikulum & Pentadbiran", weight: 7, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK104", title: "Pengurusan Panitia Mata Pelajaran", desc: "Menyelaras perancangan dan pelaksanaan program panitia serta peningkatan prestasi akademik.", field: "Kurikulum", weight: 8, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK105", title: "Pengurusan PBD", desc: "Memantau pelaksanaan Pentaksiran Bilik Darjah dan pelaporan tahap penguasaan murid.", field: "Pentaksiran", weight: 8, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK106", title: "Pengurusan Peperiksaan dan Pentaksiran", desc: "Menyelaras ujian, pentaksiran sumatif dan UASA mengikut ketetapan semasa.", field: "Pentaksiran", weight: 8, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK107", title: "Pengurusan Data Akademik", desc: "Menganalisis pencapaian akademik dan menyediakan pelaporan prestasi murid.", field: "Data Akademik", weight: 8, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK108", title: "Pengurusan Pencerapan PdPc", desc: "Menyelaras pencerapan guru dan tindakan penambahbaikan pengajaran.", field: "Kualiti PdPc", weight: 8, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK109", title: "Pengurusan PLC", desc: "Merancang dan menyelaras pelaksanaan Professional Learning Community.", field: "Pembangunan Profesional", weight: 7, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK110", title: "Pengurusan RMT Akademik", desc: "Menyelaras program peningkatan akademik dan intervensi murid.", field: "Intervensi Akademik", weight: 7, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK111", title: "Pengurusan Pusat Sumber Sekolah", desc: "Memantau pengurusan PSS, NILAM dan galakan budaya membaca.", field: "Sumber Pendidikan", weight: 7, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK112", title: "Pengurusan ICT dan Digital", desc: "Menyelaras penggunaan DELIMa, teknologi digital dan sumber pembelajaran digital.", field: "ICT & Digital", weight: 7, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK113", title: "Pengurusan Perkembangan Staf", desc: "Menyelaras latihan, kursus, LADAP dan pembangunan profesional guru.", field: "Pembangunan Staf", weight: 7, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK114", title: "Pengurusan Takwim Akademik", desc: "Menyelaras takwim aktiviti kurikulum dan mesyuarat akademik.", field: "Kurikulum & Pentadbiran", weight: 8, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+      { code: "PK115", title: "Pengurusan SKPM Standard 4", desc: "Memantau kualiti PdPc guru dan keberkesanan pembelajaran murid.", field: "Kualiti & SKPM", weight: 9, teacher: "ROZITA BINTI KAMARI", option: "PENTADBIRAN" },
+
+      // 3. Penolong Kanan Hal Ehwal Murid (HEM01 - HEM15)
+      { code: "HEM01", title: "Pengurusan Disiplin Murid", desc: "Menyelaras pengurusan disiplin, salah laku dan pembentukan sahsiah murid.", field: "Hal Ehwal Murid", weight: 9, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM02", title: "Pengurusan Kehadiran Murid", desc: "Memantau kehadiran dan melaksanakan intervensi bagi mengurangkan ketidakhadiran.", field: "Hal Ehwal Murid", weight: 9, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM03", title: "Pengurusan Pendaftaran Murid", desc: "Menyelaras pendaftaran, kemasukan, pertukaran dan penempatan murid.", field: "Data & Pendaftaran", weight: 8, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM04", title: "Pengurusan Kebajikan Murid", desc: "Menyelaras bantuan dan kebajikan murid yang memerlukan.", field: "Kebajikan Murid", weight: 8, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM05", title: "Pengurusan RMT", desc: "Menyelaras pelaksanaan Rancangan Makanan Tambahan.", field: "Kebajikan & Bantuan", weight: 7, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM06", title: "Pengurusan SPBT", desc: "Memantau pengurusan, pengagihan dan pemulangan buku teks.", field: "Kebajikan & Bantuan", weight: 7, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM07", title: "Pengurusan Bantuan Persekolahan", desc: "Menyelaras BAP, bantuan MAIJ, bantuan asnaf dan bantuan berkaitan.", field: "Kebajikan & Bantuan", weight: 8, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM08", title: "Pengurusan Kesihatan Murid", desc: "Menyelaras pemeriksaan kesihatan, imunisasi dan program kesihatan.", field: "3K (Kesihatan)", weight: 7, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM09", title: "Pengurusan Keselamatan Sekolah", desc: "Memastikan keselamatan murid, pelan kecemasan dan prosedur keselamatan dipatuhi.", field: "3K (Keselamatan)", weight: 8, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM10", title: "Pengurusan Bimbingan dan Kaunseling", desc: "Menyelaras program pembangunan sahsiah, motivasi dan kesejahteraan emosi murid.", field: "Bimbingan & Sahsiah", weight: 8, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM11", title: "Pengurusan Kantin Sekolah", desc: "Memantau kebersihan, keselamatan makanan dan pengurusan kantin.", field: "Kebajikan & Kantin", weight: 7, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM12", title: "Pengurusan Kebersihan dan Keceriaan", desc: "Memastikan persekitaran sekolah, kelas dan tandas sentiasa bersih serta ceria.", field: "3K (Kebersihan)", weight: 7, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM13", title: "Pengurusan Murid Berkeperluan Pendidikan Khas", desc: "Menyelaras keperluan dan sokongan murid berkeperluan pendidikan khas mengikut konteks sekolah.", field: "Pendidikan Inklusif", weight: 7, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM14", title: "Pengurusan Aduan dan Salah Laku", desc: "Mengurus aduan berkaitan murid serta tindakan susulan mengikut prosedur.", field: "Disiplin & Aduan", weight: 8, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+      { code: "HEM15", title: "Pengurusan SKPM Standard 3", desc: "Memantau keberkesanan pengurusan hal ehwal murid dan pembangunan sahsiah.", field: "Kualiti & SKPM", weight: 9, teacher: "MOHD HANIFF BIN KADIS", option: "PENTADBIRAN" },
+
+      // 4. Penolong Kanan Kokurikulum (KOKO01 - KOKO15)
+      { code: "KOKO01", title: "Pengurusan Kokurikulum", desc: "Merancang dan menyelaras keseluruhan aktiviti kokurikulum sekolah.", field: "Kokurikulum", weight: 9, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO02", title: "Pengurusan Unit Beruniform", desc: "Menyelaras aktiviti TKRS, Pengakap, PPIM dan unit beruniform lain.", field: "Unit Beruniform", weight: 8, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO03", title: "Pengurusan Kelab dan Persatuan", desc: "Menyelaras pelaksanaan aktiviti kelab dan persatuan akademik serta bukan akademik.", field: "Kelab & Persatuan", weight: 8, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO04", title: "Pengurusan Sukan dan Permainan", desc: "Menyelaras aktiviti sukan dan permainan di peringkat sekolah.", field: "Sukan & Permainan", weight: 8, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO05", title: "Pengurusan Rumah Sukan", desc: "Menyelaras pengurusan rumah sukan dan aktiviti antara rumah.", field: "Sukan Sekolah", weight: 7, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO06", title: "Pengurusan Kejohanan Sukan", desc: "Merancang dan melaksanakan kejohanan olahraga tahunan sekolah.", field: "Sukan Sekolah", weight: 8, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO07", title: "Pengurusan PAJSK", desc: "Memastikan rekod dan penilaian aktiviti kokurikulum murid dikemas kini.", field: "Pentaksiran PAJSK", weight: 8, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO08", title: "Pengurusan SEGAK", desc: "Menyelaras pelaksanaan ujian kecergasan fizikal murid.", field: "Kecergasan SEGAK", weight: 7, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO09", title: "Pengurusan Penyertaan Pertandingan", desc: "Menyelaras penyertaan murid dalam pertandingan dan kejohanan luar.", field: "Pembangunan Bakat", weight: 8, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO10", title: "Pengurusan Perkhemahan", desc: "Merancang dan menyelaras aktiviti perkhemahan serta kepimpinan murid.", field: "Kepimpinan & Perkhemahan", weight: 7, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO11", title: "Pengurusan Jadual Aktiviti Kokurikulum", desc: "Menyediakan jadual perjumpaan dan aktiviti mingguan kokurikulum.", field: "Kokurikulum", weight: 7, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO12", title: "Pengurusan Bakat dan Potensi Murid", desc: "Mengenal pasti dan mengembangkan bakat, kepimpinan serta potensi murid.", field: "Pembangunan Bakat", weight: 8, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO13", title: "Pengurusan Peralatan Sukan", desc: "Memantau inventori, penyelenggaraan dan keselamatan peralatan sukan.", field: "Aset & Stor Sukan", weight: 7, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO14", title: "Pengurusan Dokumentasi Kokurikulum", desc: "Menyelaras laporan, rekod kehadiran, minit mesyuarat dan dokumentasi aktiviti.", field: "Dokumentasi", weight: 7, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" },
+      { code: "KOKO15", title: "Pengurusan SKPM Standard 3", desc: "Memantau keberkesanan pengurusan kokurikulum dan pembangunan potensi murid.", field: "Kualiti & SKPM", weight: 9, teacher: "SHAHRUN RAZI BIN TAWFEK AHMAD", option: "PENTADBIRAN" }
     ];
 
     const SKSC_TEACHERS = [
@@ -1130,7 +1216,9 @@
 
     function getTeacherDuties(teacherName) {
       const clean = (teacherName || "").trim().toUpperCase();
-      return SKSC_DUTIES.filter(d => d.teacher.toUpperCase() === clean);
+      const adminDuties = SKSC_ADMIN_DUTIES.filter(d => d.teacher.toUpperCase() === clean);
+      const teacherDuties = SKSC_DUTIES.filter(d => d.teacher.toUpperCase() === clean);
+      return [...adminDuties, ...teacherDuties];
     }
 
     function getRoleSpecificChecklist(teacherName, roleName) {
@@ -1140,39 +1228,39 @@
 
       if (cleanRole === "GURU BESAR") {
         items.push(
-          "Menyemak & mengesahkan Takwim Induk Pengurusan SK Seri Chantek 2027",
-          "Mempengerusikan Mesyuarat Pengurusan & Guru Bil. 1 / 2027",
-          "Menyemak agihan tugas rasmi guru (T001–T100) & Rancangan Pemajuan Sekolah (RPS)",
-          "Memantau kesiapsiagaan fizikal, keselamatan & keceriaan kawasan sekolah",
-          "Menyemak perancangan perbelanjaan PCG & kewangan sekolah awal tahun",
-          "Menyelaras program hari pertama persekolahan & pemuafakatan PIBG"
+          "Menyemak & mengesahkan Takwim Induk Pengurusan SK Seri Chantek 2027 (GB01)",
+          "Mempengerusikan Mesyuarat Pengurusan & Guru Bil. 1 / 2027 (GB01 / GB03)",
+          "Menyemak agihan tugas rasmi guru (T001–T100) & Rancangan Pemajuan Sekolah (GB02 / GB10)",
+          "Memantau kesiapsiagaan fizikal, aset, keselamatan & keceriaan sekolah (GB05)",
+          "Menyemak perancangan perbelanjaan PCG & kewangan sekolah awal tahun (GB04)",
+          "Menyelaras program hari pertama persekolahan & pemuafakatan PIBG (GB07 / GB09)"
         );
       } else if (cleanRole === "GPK PENTADBIRAN") {
         items.push(
-          "Menyediakan & menyelaras Jadual Waktu Induk Guru serta Jadual Kelas 2027",
-          "Menyelaras Mesyuarat Jawatankuasa Kurikulum Sekolah Bil. 1 / 2027",
-          "Memastikan RPT, DSKP & Fail Panitia Mata Pelajaran dikemaskini",
-          "Menyusun takwim pencerapan PdPc (SK@S Standard 4) & semakan buku",
-          "Menyelaras pengurusan data operasi sekolah (EMIS / JPMS / SK@S)",
-          "Menyemak rekod latihan dalam perkhidmatan (SPLKPM) semua guru"
+          "Menyediakan & menyelaras Jadual Waktu Induk Guru serta Jadual Kelas 2027 (PK102)",
+          "Menyelaras Mesyuarat Jawatankuasa Kurikulum Sekolah Bil. 1 / 2027 (PK101 / PK114)",
+          "Memastikan RPT, DSKP & Fail Panitia Mata Pelajaran dikemaskini (PK104)",
+          "Menyusun takwim pencerapan PdPc (SK@S Standard 4) & semakan buku (PK108 / PK115)",
+          "Menyelaras pengurusan data akademik, PBD, UASA & ICT/DELIMa (PK105–PK107 / PK112)",
+          "Menyemak rekod latihan dalam perkhidmatan (LADAP/SPLKPM) & PLC guru (PK109 / PK113)"
         );
       } else if (cleanRole === "GPK HEM") {
         items.push(
-          "Menyelaras pendaftaran murid baharu Tahun 1 & pengesahan data APDM",
-          "Mempengerusikan Mesyuarat Jawatankuasa Hal Ehwal Murid (HEM) Bil. 1",
-          "Menyelaras agihan bantuan awal persekolahan (BAP, KWAMP, MAIJ, RMT & Susu)",
-          "Memastikan agihan buku teks SPBT selesai sebelum sesi persekolahan bermula",
-          "Menyelaras Program Jom Sekolah, Amalan Guru Penyayang & Ziarah Cakna",
-          "Memantau tahap kebersihan kantin, tandas & pelan keselamatan (3K)"
+          "Menyelaras pendaftaran murid baharu Tahun 1 & pengesahan data APDM (HEM03)",
+          "Mempengerusikan Mesyuarat Jawatankuasa Hal Ehwal Murid (HEM) Bil. 1 (HEM15)",
+          "Menyelaras agihan bantuan persekolahan (BAP, KWAMP, MAIJ, RMT & Susu) (HEM04 / HEM05 / HEM07)",
+          "Memastikan agihan buku teks SPBT selesai sebelum sesi persekolahan bermula (HEM06)",
+          "Menyelaras Program Jom Sekolah, Amalan Guru Penyayang & kehadiran murid (HEM01 / HEM02 / HEM10)",
+          "Memantau tahap kebersihan kantin, tandas, kesihatan & pelan keselamatan 3K (HEM08 / HEM09 / HEM11 / HEM12)"
         );
       } else if (cleanRole === "GPK KOKURIKULUM") {
         items.push(
-          "Menyediakan Takwim Induk Kokurikulum, Sukan & Permainan 2027",
-          "Menyelaras pendaftaran ahli Badan Beruniform (TKRS/PPIM/Pengakap), Kelab & 1M1S",
-          "Mengagihkan murid & guru penasihat mengikut Rumah Sukan sekolah",
-          "Memeriksa keselamatan peralatan stor sukan & penyelenggaraan padang",
-          "Menyelaras Projek Ikon Lestari (ASLAS) & PGB Berkarya 2027",
-          "Menyusun takwim pentaksiran PAJSK & ujian kecergasan SEGAK Tahap 2"
+          "Menyediakan Takwim & Jadual Aktiviti Mingguan Kokurikulum 2027 (KOKO01 / KOKO11)",
+          "Menyelaras pendaftaran ahli Unit Beruniform (TKRS/PPIM/Pengakap), Kelab & Sukan (KOKO02–KOKO04)",
+          "Mengagihkan murid & guru penasihat mengikut Rumah Sukan sekolah (KOKO05)",
+          "Memeriksa keselamatan peralatan stor sukan & penyelenggaraan padang (KOKO13)",
+          "Menyelaras Projek Ikon Lestari (ASLAS), PGB Berkarya & perkhemahan (KOKO09 / KOKO10 / KOKO12)",
+          "Menyusun takwim pentaksiran PAJSK & ujian kecergasan SEGAK Tahap 2 (KOKO07 / KOKO08)"
         );
       } else if (cleanRole === "GURU PERPUSTAKAAN DAN MEDIA") {
         items.push(
@@ -1271,8 +1359,8 @@
       { index: 11, name: "Disember", days: 31, startDay: 3, focus: "Pemulangan Buku Teks (SPBT), Pengurusan Fail & Takwim 2028", holidays: { 25: "Hari Krismas" } }
     ];
 
-    const STORAGE_META_KEY = "planner_guru_sksc_2027_meta_v6_jba0010";
-    const SHARED_DB_KEY = "planner_guru_sksc_2027_shared_db_v6_jba0010";
+    const STORAGE_META_KEY = "planner_guru_sksc_2027_meta_v7_jba0010";
+    const SHARED_DB_KEY = "planner_guru_sksc_2027_shared_db_v7_jba0010";
 
     const DEFAULT_QUICK_LINKS = [
       { id: "ql1", label: "📅 Smart Takwim SKSC", url: "https://zainalmohtar-ux.github.io/" },
@@ -1432,40 +1520,51 @@
       const adminObj = SKSC_ADMINS.find(a => a.name.toUpperCase() === clean);
       const teacherObj = SKSC_TEACHERS.find(t => t.name.toUpperCase() === clean);
       const person = adminObj
-        ? { name: adminObj.name, role: adminObj.role, opsyen: "PENTADBIRAN" }
+        ? { name: adminObj.name, role: adminObj.role, opsyen: "PENTADBIRAN & KEPIMPINAN" }
         : (teacherObj || SKSC_TEACHERS[0]);
 
       const myDuties = getTeacherDuties(person.name);
       const classDuty = myDuties.find(d => d.title.startsWith("Guru Kelas") || d.title.startsWith("Guru Pra"));
-      const assignedClass = classDuty
-        ? classDuty.title.replace("Guru Kelas ", "").replace("Guru ", "")
-        : (person.role === "GURU PEMULIHAN" ? "Kelas Pemulihan Khas" : "Semua Kelas / Unit Khas");
+      const assignedClass = adminObj
+        ? adminObj.tagline
+        : classDuty
+          ? classDuty.title.replace("Guru Kelas ", "").replace("Guru ", "")
+          : (person.role === "GURU PEMULIHAN" ? "Kelas Pemulihan Khas" : "Semua Kelas / Unit Khas");
 
       const myClassRows = [];
-      if (classDuty) {
+      if (adminObj) {
         myClassRows.push({
-          kelas: `${assignedClass} (${classDuty.code})`,
-          subjek: person.opsyen || "",
-          bilMurid: "",
-          catatan: classDuty.title
+          kelas: "Semua Kelas (Prasekolah – Tahun 6)",
+          subjek: adminObj.tagline,
+          bilMurid: "11 Kelas",
+          catatan: adminObj.summary
         });
-      }
-      const asstDuties = myDuties.filter(d => d.title.startsWith("Penolong Guru Kelas"));
-      asstDuties.forEach(ad => {
-        myClassRows.push({
-          kelas: `${ad.title.replace("Penolong Guru Kelas ", "")} (${ad.code})`,
-          subjek: person.opsyen || "",
-          bilMurid: "",
-          catatan: "Penolong Guru Kelas"
+      } else {
+        if (classDuty) {
+          myClassRows.push({
+            kelas: `${assignedClass} (${classDuty.code})`,
+            subjek: person.opsyen || "",
+            bilMurid: "",
+            catatan: classDuty.title
+          });
+        }
+        const asstDuties = myDuties.filter(d => d.title.startsWith("Penolong Guru Kelas"));
+        asstDuties.forEach(ad => {
+          myClassRows.push({
+            kelas: `${ad.title.replace("Penolong Guru Kelas ", "")} (${ad.code})`,
+            subjek: person.opsyen || "",
+            bilMurid: "",
+            catatan: "Penolong Guru Kelas"
+          });
         });
-      });
-      if (myClassRows.length === 0) {
-        myClassRows.push({ kelas: assignedClass, subjek: person.opsyen || "", bilMurid: "", catatan: "" });
+        if (myClassRows.length === 0) {
+          myClassRows.push({ kelas: assignedClass, subjek: person.opsyen || "", bilMurid: "", catatan: "" });
+        }
       }
 
-      const myTakwimRows = myDuties.slice(0, 5).map(d => ({
+      const myTakwimRows = myDuties.slice(0, 6).map(d => ({
         tarikh: "Sepanjang 2027",
-        program: `Pelaksanaan Tugas ${d.title} (${d.code})`,
+        program: `Pelaksanaan ${d.title} (${d.code})`,
         unit: d.field,
         status: "Dirancang"
       }));
@@ -1705,7 +1804,7 @@
         ...SKSC_TEACHERS.map(t => ({ name: t.name, role: t.role }))
       ];
       sel.innerHTML = all.map(p =>
-        `<option value="${escapeHtml(p.name)}" ${p.name.toUpperCase() === metaState.activeUserName.toUpperCase() ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+        `<option value="${escapeHtml(p.name)}" ${p.name.toUpperCase() === metaState.activeUserName.toUpperCase() ? "selected" : ""}>${escapeHtml(p.name)} (${escapeHtml(p.role)})</option>`
       ).join("");
       sel.disabled = !!metaState.locked;
       updateLockButtonUI();
@@ -1744,7 +1843,7 @@
     function refreshAllViews() {
       const titleEl = document.getElementById("active-workspace-title");
       if (titleEl) {
-        titleEl.textContent = `Ruang Kerja Peribadi: ${state.profile.nama}`;
+        titleEl.textContent = `Ruang Kerja Peribadi: ${state.profile.nama} (${state.profile.jawatan})`;
       }
       syncBoundInputs();
       renderProfileDuties();
@@ -1797,16 +1896,29 @@
       const badge = document.getElementById("profile-duty-points");
       if (!listBox || !badge) return;
 
+      const cleanName = (state.profile.nama || "").trim().toUpperCase();
+      const adminProfile = SKSC_ADMINS.find(a => a.name.toUpperCase() === cleanName);
       const myDuties = getTeacherDuties(state.profile.nama);
       const totalWeight = myDuties.reduce((sum, d) => sum + (Number(d.weight) || 0), 0);
       badge.textContent = `${myDuties.length} Tugas • ${totalWeight} Pemberat`;
 
       if (myDuties.length === 0) {
-        listBox.innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-500 italic">Tiada rekod tugas khas khusus (Pentadbiran Sekolah).</div>`;
+        listBox.innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-500 italic">Tiada rekod tugas khas didaftarkan.</div>`;
         return;
       }
 
-      listBox.innerHTML = myDuties.map(d => `
+      const adminHeaderHtml = adminProfile ? `
+        <div class="col-span-1 sm:col-span-2 p-3.5 rounded-xl bg-sage-600 text-white space-y-1 shadow-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-white/15">${escapeHtml(adminProfile.role)}</span>
+            <span class="text-[10px] font-bold text-sage-100">Bidang Kuasa Pentadbir Sekolah</span>
+          </div>
+          <p class="font-extrabold text-xs sm:text-sm">${escapeHtml(adminProfile.tagline)}</p>
+          <p class="text-[11px] text-sage-100 leading-snug">${escapeHtml(adminProfile.summary)}</p>
+        </div>
+      ` : "";
+
+      listBox.innerHTML = adminHeaderHtml + myDuties.map(d => `
         <div class="p-3 rounded-xl bg-white border border-sage-200/80 space-y-1">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-sage-100 text-sage-800">${escapeHtml(d.code)} • ${escapeHtml(d.field)}</span>
@@ -2037,8 +2149,8 @@
             </div>
             <div class="col-span-12 sm:col-span-10 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
               <div class="p-2.5">
-                <span class="text-[10px] font-bold uppercase text-sage-700 block mb-1">Fokus PdPc / Kelas</span>
-                <textarea rows="2" onchange="updateWeekCell(${wObj.weekNum}, ${idx}, 'pdpc', this.value)" placeholder="Subjek / topik..." class="w-full text-xs bg-transparent resize-none focus:outline-none focus:bg-cream rounded p-1">${escapeHtml(dCell.pdpc)}</textarea>
+                <span class="text-[10px] font-bold uppercase text-sage-700 block mb-1">Fokus PdPc / Pengurusan</span>
+                <textarea rows="2" onchange="updateWeekCell(${wObj.weekNum}, ${idx}, 'pdpc', this.value)" placeholder="Subjek / topik / urusan..." class="w-full text-xs bg-transparent resize-none focus:outline-none focus:bg-cream rounded p-1">${escapeHtml(dCell.pdpc)}</textarea>
               </div>
               <div class="p-2.5">
                 <span class="text-[10px] font-bold uppercase text-terra-600 block mb-1">Tugas Khas / Unit / Panitia</span>
@@ -2159,7 +2271,7 @@
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="bg-sage-600 text-white">
-                  <th class="p-2.5 w-16">Kod</th>
+                  <th class="p-2.5 w-20">Kod</th>
                   <th class="p-2.5">Jawatan & Huraian Bidang Tugas</th>
                   <th class="p-2.5 w-40">Bidang & Pemberat</th>
                 </tr>
@@ -2187,20 +2299,20 @@
       const cfgMap = {
         takwim: {
           title: `TAKWIM PROGRAM & TUGASAN (${state.profile.nama})`,
-          subtitle: "Perancangan Aktiviti Peribadi Guru 2027",
+          subtitle: "Perancangan Aktiviti Peribadi 2027",
           headers: ["Tarikh / Bulan", "Nama Program / Aktiviti", "Unit / Bidang", "Status"],
           keys: ["tarikh", "program", "unit", "status"]
         },
         mesyuarat: {
           title: `LOG MESYUARAT & MINIT CURAI (${state.profile.nama})`,
-          subtitle: "Rekod Kehadiran Taklimat, LDP & Mesyuarat Guru 2027",
+          subtitle: "Rekod Kehadiran Taklimat, LDP & Mesyuarat 2027",
           headers: ["Tarikh", "Tajuk Mesyuarat / Taklimat", "Tempat", "Pengerusi / Penganjur", "Tindakan Susulan"],
           keys: ["tarikh", "tajuk", "tempat", "pengerusi", "tindakan"]
         },
         kelas: {
-          title: `REKOD KELAS DIAJAR / KELAS ANGKAT (${state.profile.nama})`,
-          subtitle: "Pengurusan Murid & Mata Pelajaran 2027",
-          headers: ["Kelas", "Mata Pelajaran", "Bil. Murid", "Catatan / Sasaran"],
+          title: `REKOD KELAS DIAJAR / SKOP TUGAS (${state.profile.nama})`,
+          subtitle: "Pengurusan Murid, Mata Pelajaran & Pemantauan 2027",
+          headers: ["Kelas / Unit", "Mata Pelajaran / Fokus", "Bil. Murid", "Catatan / Sasaran"],
           keys: ["kelas", "subjek", "bilMurid", "catatan"]
         }
       };

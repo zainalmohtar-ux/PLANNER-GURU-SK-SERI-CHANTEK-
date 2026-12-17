@@ -192,58 +192,68 @@
   <!-- Top Header -->
   <header class="no-print sticky top-0 z-40 glass-header border-b border-stone-200/90 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-2.5">
         <!-- Brand -->
-        <div class="flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-700 to-sage-900 text-white flex flex-col items-center justify-center shadow-md ring-2 ring-sage-100 leading-none">
-            <span class="font-extrabold text-xs tracking-wider">SKSC</span>
-            <span class="text-[9px] font-semibold text-sage-200 mt-0.5">2027</span>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-blue-900 via-sage-800 to-sage-900 text-white flex flex-col items-center justify-center shadow-md ring-2 ring-sage-100 leading-none">
+            <span class="font-extrabold text-[11px] sm:text-xs tracking-wider">SKSC</span>
+            <span class="text-[8px] sm:text-[9px] font-semibold text-amber-200 mt-0.5">2027</span>
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="font-extrabold text-stone-900 tracking-tight text-base sm:text-lg">PLANNER DIGITAL SK SERI CHANTEK</h1>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage-900 text-amber-200 shadow-2xs">
-                ★ JBA0010 • Hidup Berbakti
+              <h1 class="font-extrabold text-stone-900 tracking-tight text-sm sm:text-lg">Planner <span class="text-amber-600">SKSC</span> 2027</h1>
+              <span id="header-progress-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                ✅ 0%
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs text-stone-500 font-medium mt-0.5">Sistem Perancangan Bersepadu Pentadbir & Guru • RPS 2027, Perjawatan, Takwim & OPR</p>
+            <p class="text-[11px] sm:text-xs text-stone-500 font-medium">SK Seri Chantek (JBA0010) • Kumpulan B</p>
           </div>
         </div>
 
         <!-- Global Controls -->
         <div class="flex items-center gap-2 flex-wrap">
-          <div class="flex items-center gap-1.5 bg-sage-50/90 px-3 py-1.5 rounded-xl border border-sage-200 shadow-2xs">
+          <div class="flex items-center gap-1.5 bg-sage-50/90 px-2.5 py-1.5 rounded-xl border border-sage-200 shadow-2xs">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <select id="global-teacher-select" onchange="switchActiveUser(this.value)" class="bg-transparent text-xs font-extrabold text-sage-900 focus:outline-none max-w-[195px] sm:max-w-[245px] cursor-pointer">
+            <select id="global-teacher-select" onchange="switchActiveUser(this.value)" class="bg-transparent text-xs font-extrabold text-sage-900 focus:outline-none max-w-[175px] sm:max-w-[240px] cursor-pointer">
               <!-- Populated by JS -->
             </select>
-            <button onclick="toggleWorkspaceLock()" id="btn-lock-workspace" title="Kunci / Buka Pilihan Guru" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-white border border-sage-300 text-sage-700 hover:bg-sage-100 transition">
+            <button onclick="toggleWorkspaceLock()" id="btn-lock-workspace" title="Kunci / Buka Pilihan Guru" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white border border-sage-300 text-sage-700 hover:bg-sage-100 transition">
               🔓 Tukar
             </button>
           </div>
-          <button onclick="triggerPwaInstall()" id="btn-install-pwa" class="px-3 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition flex items-center gap-1.5 cursor-pointer shadow-2xs">
-            📲 Pasang App
+          <button onclick="triggerPwaInstall()" id="btn-install-pwa" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition flex items-center gap-1 cursor-pointer shadow-2xs">
+            📲 <span class="hidden sm:inline">Pasang App</span>
           </button>
-          <button onclick="downloadUpdatedHtml()" class="px-3 py-1.5 text-xs font-bold rounded-xl border border-sage-300 bg-white text-sage-800 hover:bg-sage-50 transition flex items-center gap-1.5 cursor-pointer shadow-2xs">
-            💾 Simpan HTML
+          <div class="flex items-center gap-1 bg-amber-50 px-2 py-1 rounded-xl border border-amber-300 shadow-2xs">
+            <button onclick="toggleBgMusic()" id="btn-bg-music" title="Kawal Muzik Latar" class="text-xs font-bold text-amber-900 hover:text-amber-700 transition flex items-center gap-1 cursor-pointer">
+              🔊 <span class="hidden sm:inline">Muzik</span>
+            </button>
+            <select id="bg-music-theme" onchange="changeBgMusicTheme(this.value)" title="Pilih Gaya Lagu Latar" class="bg-transparent text-[11px] font-bold text-amber-900 focus:outline-none cursor-pointer border-l border-amber-300 pl-1.5">
+              <option value="inspirasi">🎹 Piano Inspirasi</option>
+              <option value="lofi">🌿 Lofi Santai</option>
+              <option value="gamelan">✨ Harmoni Tradisi</option>
+            </select>
+          </div>
+          <button onclick="downloadUpdatedHtml()" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border border-sage-300 bg-white text-sage-800 hover:bg-sage-50 transition flex items-center gap-1 cursor-pointer shadow-2xs">
+            💾 <span class="hidden sm:inline">Simpan HTML</span>
           </button>
-          <button onclick="printCurrentSection()" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-sage-700 text-white hover:bg-sage-900 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            Cetak Halaman
+          <button onclick="exportJsonBackup()" title="Muat Turun Sandaran Data (.json)" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition flex items-center gap-1 cursor-pointer shadow-2xs">
+            📤 <span class="hidden sm:inline">Eksport JSON</span>
           </button>
-          <button onclick="printAllSections()" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-terra-600 text-white hover:bg-terra-500 shadow-sm flex items-center gap-1.5 transition cursor-pointer">
-            🖨️ Cetak Semua
-          </button>
+          <label title="Pulihkan Data dari Fail Sandaran (.json)" class="px-2.5 py-1.5 text-xs font-bold rounded-xl border border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100 transition flex items-center gap-1 cursor-pointer shadow-2xs">
+            📥 <span class="hidden sm:inline">Import JSON</span>
+            <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
+          </label>
         </div>
       </div>
 
       <!-- Bar 3 Butang Pantas Pautan Rasmi Sekolah -->
-      <div class="py-2 px-3.5 mb-2.5 rounded-2xl bg-gradient-to-r from-cream via-white to-sage-50/70 border border-stone-200/90 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2" id="quick-links-bar">
+      <div class="py-1.5 px-3 mb-2 rounded-2xl bg-gradient-to-r from-cream via-white to-sage-50/70 border border-stone-200/90 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="quick-links-bar">
           <!-- Rendered by JS -->
         </div>
         <button onclick="toggleQuickLinksEditor()" class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition flex items-center gap-1 cursor-pointer">
-          ⚙️ Tetapkan Pautan
+          ⚙️ <span class="hidden sm:inline">Tetapkan Pautan</span>
         </button>
       </div>
 
@@ -280,32 +290,69 @@
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
-      <nav class="flex space-x-1.5 overflow-x-auto pb-3 pt-0.5" id="main-nav">
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex space-x-1.5 overflow-x-auto pb-3 pt-0.5" id="main-nav">
         <button onclick="switchTab('profil')" data-tab="profil" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
-          <span>👤</span> 1. Profil & Tugas Saya
+          <span>👤</span> 1. Profil & Tugas
         </button>
         <button onclick="switchTab('kalendar')" data-tab="kalendar" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
-          <span>🗓️</span> 2. Kalendar Petak 2027
+          <span>🗓️</span> 2. Takwim & Kalendar 2027
         </button>
         <button onclick="switchTab('mingguan')" data-tab="mingguan" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
-          <span>⏳</span> 3. Perancangan Mingguan
+          <span>⏳</span> 3. Mingguan
         </button>
         <button onclick="switchTab('rekod')" data-tab="rekod" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
-          <span>📚</span> 4. Log Tugas, Kelas & Mesyuarat
+          <span>📚</span> 4. Log & Mesyuarat
         </button>
         <button onclick="switchTab('opr')" data-tab="opr" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
-          <span>📸</span> 5. Pelaporan OPR Saya
+          <span>📸</span> 5. Pelaporan OPR
         </button>
         <button onclick="switchTab('rps')" data-tab="rps" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
-          <span>🎯</span> 6. RPS 2027 & PDCA
+          <span>🎯</span> 6. RPS & PDCA
         </button>
       </nav>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="print-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="print-container max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 md:pb-8 space-y-5">
+
+    <!-- Mobile / App Style Action Control Hub (4 Primary Action Buttons + Context Bar) -->
+    <section class="no-print bg-white rounded-3xl border border-stone-200/90 p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="switchTab('profil')" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs flex items-center gap-1 transition cursor-pointer">
+          ‹ Utama
+        </button>
+        <div class="text-right">
+          <h2 id="mobile-module-heading" class="font-extrabold text-stone-900 text-sm sm:text-base">1. Profil & Perjawatan 2027</h2>
+          <p id="mobile-module-sub" class="text-[11px] text-stone-500">Agihan tugas rasmi, senarai semak & maklumat pegawai</p>
+        </div>
+      </div>
+
+      <!-- Grid 4 Butang Utama Seperti Contoh Paparan -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button onclick="exportCurrentToWord()" class="py-3 px-4 rounded-2xl bg-[#1E3A8A] hover:bg-blue-950 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>⬇️</span> Word (.doc)
+        </button>
+        <button onclick="printCurrentSection()" class="py-3 px-4 rounded-2xl bg-[#D97706] hover:bg-amber-700 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>🖨️</span> Cetak A4
+        </button>
+        <button onclick="focusFirstEditableField()" class="py-3 px-4 rounded-2xl bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>✏️</span> Sunting teks
+        </button>
+        <button onclick="printAllSections()" class="py-3 px-4 rounded-2xl bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 font-extrabold text-xs sm:text-sm shadow-2xs flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>📚</span> Fail Penuh
+        </button>
+      </div>
+
+      <!-- Info Banner Dinamik -->
+      <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-200/90 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-700">
+        <span id="context-banner-text">🗓️ Tarikh mesyuarat diambil dari tab Log & Mesyuarat; cuti ikut Kumpulan B (Sesi 4 Jan – 3 Dis 2027).</span>
+        <button onclick="switchTab('rekod'); setRekodSub('mesyuarat');" class="px-3 py-1 rounded-xl bg-blue-100/80 hover:bg-blue-200 text-blue-900 font-extrabold text-xs transition cursor-pointer">
+          Buka Mesyuarat
+        </button>
+      </div>
+    </section>
 
     <!-- Executive Workspace Summary Strip (No-Print) -->
     <section id="executive-workspace-card" class="no-print bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-sm">
@@ -313,168 +360,160 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: PROFIL GURU & AGIHAN TUGAS                                     -->
+    <!-- TAB 1: PROFIL GURU / PENTADBIR & AGIHAN TUGAS RASMI                   -->
     <!-- ===================================================================== -->
     <section id="tab-profil" class="tab-section space-y-6">
-      <div class="a4-portrait border border-stone-200">
-        <!-- Executive A4 Top Accent Bar -->
-        <div class="h-2.5 w-full bg-gradient-to-r from-sage-900 via-sage-600 to-terra-500"></div>
+      <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Ruang Kerja Peribadi Pegawai • SK Seri Chantek (JBA0010)</span>
+          <h2 id="active-workspace-title" class="text-lg font-bold text-stone-900">Ruang Kerja Peribadi Guru</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">
+            🔒 Rekod & catatan diasingkan khusus untuk pegawai yang dipilih sahaja
+          </span>
+        </div>
+      </div>
 
-        <div class="p-8 sm:p-12 space-y-6">
-          <!-- Official School Letterhead Banner -->
-          <div class="flex flex-wrap items-center justify-between border-b-2 border-sage-700 pb-5 gap-4">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-sage-900 text-amber-200 flex flex-col items-center justify-center font-extrabold shadow-sm border border-sage-700 shrink-0">
-                <span class="text-xs tracking-widest">JBA</span>
-                <span class="text-base leading-none mt-0.5">0010</span>
+      <div class="a4-portrait p-8 sm:p-12 border border-stone-200 space-y-6">
+        <!-- Jalur Identiti Korporat -->
+        <div class="h-1.5 w-full rounded-full bg-gradient-to-r from-sage-800 via-sage-600 to-terra-500"></div>
+
+        <!-- Kepala Surat Rasmi -->
+        <div class="flex flex-wrap items-center justify-between border-b-2 border-sage-700 pb-4 gap-3">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-sage-700">Sekolah Kebangsaan Seri Chantek • Kod Sekolah: JBA0010</p>
+            <h3 class="text-2xl font-extrabold text-stone-900 mt-0.5 tracking-tight">PROFIL & PORTOFOLIO TUGAS 2027</h3>
+            <p class="text-[11px] text-stone-500 mt-0.5">Parit Sulong, 83500 Batu Pahat, Johor Darul Ta’zim • Cogan Kata: <em>Hidup Berbakti</em></p>
+          </div>
+          <div class="text-right">
+            <span id="sheet-id-pill" class="inline-block px-3.5 py-1.5 rounded-xl bg-sage-900 text-amber-200 font-extrabold text-xs tracking-wider shadow-xs">SESI 2027</span>
+          </div>
+        </div>
+
+        <!-- Maklumat Pegawai & Sekolah -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl bg-cream border border-stone-200 space-y-3">
+            <h4 class="font-bold text-sage-800 text-xs uppercase tracking-wider border-b border-stone-200 pb-2">A. Maklumat Peribadi Pegawai</h4>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Nama Penuh</label>
+                <input type="text" data-bind="profile.nama" readonly class="sheet-input font-bold text-stone-900 bg-stone-100/60 rounded px-2" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Jawatan Hakiki</label>
+                  <input type="text" data-bind="profile.jawatan" class="sheet-input text-stone-800" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Opsyen / Bidang</label>
+                  <input type="text" data-bind="profile.opsyen" class="sheet-input font-semibold text-sage-800" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Gred Jawatan</label>
+                  <input type="text" data-bind="profile.gred" placeholder="Cth: DG41 / DG44" class="sheet-input text-stone-800" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">No. Telefon</label>
+                  <input type="text" data-bind="profile.telefon" placeholder="01X-XXXXXXX" class="sheet-input text-stone-800" />
+                </div>
               </div>
               <div>
-                <p class="text-[11px] font-extrabold uppercase tracking-widest text-sage-700">Kementerian Pendidikan Malaysia • PPD Batu Pahat, Johor</p>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight mt-0.5">PROFIL & PERJAWATAN RASMI 2027</h3>
-                <p class="text-xs font-semibold text-stone-500">Sekolah Kebangsaan Seri Chantek • Parit Sulong • <span class="italic text-sage-800">"Hidup Berbakti"</span></p>
-              </div>
-            </div>
-            <div class="text-right">
-              <span id="sheet-id-pill" class="inline-block px-3.5 py-1.5 rounded-xl bg-sage-50 border border-sage-200 font-extrabold text-sage-900 text-xs">ID: G013 • SESI 2027</span>
-            </div>
-          </div>
-
-          <!-- Maklumat Guru & Sekolah -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="p-5 rounded-2xl bg-cream/90 border border-stone-200/90 space-y-3 shadow-2xs">
-              <div class="flex items-center gap-2 border-b border-stone-200 pb-2">
-                <span class="w-6 h-6 rounded-lg bg-sage-700 text-white text-xs font-extrabold flex items-center justify-center">A</span>
-                <h4 class="font-extrabold text-sage-900 text-xs uppercase tracking-wider">Maklumat Peribadi Pegawai / Guru</h4>
-              </div>
-              <div class="space-y-2.5 text-xs sm:text-sm">
-                <div>
-                  <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Nama Penuh Pegawai / Guru</label>
-                  <input type="text" data-bind="profile.nama" readonly class="sheet-input font-extrabold text-stone-900 bg-white/80 rounded px-2" />
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Jawatan Hakiki</label>
-                    <input type="text" data-bind="profile.jawatan" class="sheet-input font-semibold text-stone-800" />
-                  </div>
-                  <div>
-                    <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Opsyen / Bidang Utama</label>
-                    <input type="text" data-bind="profile.opsyen" class="sheet-input font-bold text-sage-800" />
-                  </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Gred Jawatan</label>
-                    <input type="text" data-bind="profile.gred" placeholder="Cth: DG41 / DG44" class="sheet-input text-stone-800" />
-                  </div>
-                  <div>
-                    <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">No. Telefon</label>
-                    <input type="text" data-bind="profile.telefon" placeholder="01X-XXXXXXX" class="sheet-input text-stone-800" />
-                  </div>
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Emel Rasmi DELIMa</label>
-                  <input type="text" data-bind="profile.emel" placeholder="g-xxxxxxxx@moe-dl.edu.my" class="sheet-input text-stone-800" />
-                </div>
-              </div>
-            </div>
-
-            <div class="p-5 rounded-2xl bg-cream/90 border border-stone-200/90 space-y-3 shadow-2xs">
-              <div class="flex items-center gap-2 border-b border-stone-200 pb-2">
-                <span class="w-6 h-6 rounded-lg bg-terra-600 text-white text-xs font-extrabold flex items-center justify-center">B</span>
-                <h4 class="font-extrabold text-terra-600 text-xs uppercase tracking-wider">Maklumat Sekolah & Penempatan</h4>
-              </div>
-              <div class="space-y-2.5 text-xs sm:text-sm">
-                <div>
-                  <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Nama Sekolah & Kod</label>
-                  <input type="text" data-bind="profile.sekolah" class="sheet-input font-extrabold text-stone-900" />
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">PPD / Negeri</label>
-                    <input type="text" data-bind="profile.ppd" class="sheet-input text-stone-800" />
-                  </div>
-                  <div>
-                    <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Kelas Diajar / Skop Tugas</label>
-                    <input type="text" data-bind="profile.kelas" placeholder="Cth: 5 Cerdik" class="sheet-input font-semibold text-stone-800" />
-                  </div>
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Mata Pelajaran / Fokus Utama</label>
-                  <input type="text" data-bind="profile.subjek" placeholder="Cth: Bahasa Melayu / Matematik" class="sheet-input text-stone-800" />
-                </div>
-                <div>
-                  <label class="text-[10px] font-bold text-stone-500 uppercase tracking-wider">Falsafah / Sasaran Peribadi 2027</label>
-                  <input type="text" data-bind="profile.moto" class="sheet-input italic font-medium text-sage-800" />
-                </div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Emel Rasmi DELIMa</label>
+                <input type="text" data-bind="profile.emel" placeholder="g-xxxxxxxx@moe-dl.edu.my" class="sheet-input text-stone-800" />
               </div>
             </div>
           </div>
 
-          <!-- Portofolio Tugas Rasmi Pegawai/Guru Ini Sahaja -->
-          <div class="p-5 rounded-2xl border border-sage-200 bg-gradient-to-b from-sage-50/70 to-white space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sage-200/80 pb-2.5">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-sage-900 text-amber-200 text-xs font-extrabold flex items-center justify-center">C</span>
+          <div class="p-5 rounded-2xl bg-cream border border-stone-200 space-y-3">
+            <h4 class="font-bold text-terra-600 text-xs uppercase tracking-wider border-b border-stone-200 pb-2">B. Maklumat Sekolah & Penempatan</h4>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Nama Sekolah & Kod</label>
+                <input type="text" data-bind="profile.sekolah" class="sheet-input font-bold text-stone-900" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <h4 class="font-extrabold text-sage-900 text-xs uppercase tracking-wider">Senarai Jawatan & Agihan Tugas Rasmi Saya</h4>
-                  <p class="text-[11px] text-sage-700">Rekod perjawatan disahkan bagi sesi persekolahan 2027</p>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">PPD / Negeri</label>
+                  <input type="text" data-bind="profile.ppd" class="sheet-input text-stone-800" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-stone-500 uppercase">Kelas / Fokus Tugas</label>
+                  <input type="text" data-bind="profile.kelas" placeholder="Cth: 5 Cerdik" class="sheet-input text-stone-800" />
                 </div>
               </div>
-              <span id="profile-duty-points" class="text-xs font-extrabold px-3.5 py-1 rounded-full bg-sage-800 text-white shadow-xs">0 Tugas • 0 Pemberat</span>
-            </div>
-            <div id="profile-duties-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-
-          <!-- Barisan Pentadbir SK Seri Chantek -->
-          <div class="space-y-2.5">
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-stone-800 text-white text-xs font-extrabold flex items-center justify-center">D</span>
-              <h4 class="font-extrabold text-stone-800 text-xs uppercase tracking-wider">Barisan Kepimpinan & Pentadbir SK Seri Chantek (JBA0010)</h4>
-            </div>
-            <div id="profile-admins-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Senarai Semak Awal Tahun Guru -->
-          <div class="p-5 rounded-2xl border border-stone-200 bg-white space-y-3 shadow-2xs">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2.5">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-terra-600 text-white text-xs font-extrabold flex items-center justify-center">E</span>
-                <div>
-                  <h4 class="font-extrabold text-stone-800 text-xs uppercase tracking-wider">Senarai Semak Persediaan Awal Tahun 2027 (Mengikut Jawatan)</h4>
-                  <p id="checklist-role-subtitle" class="text-[11px] text-stone-500">Disesuaikan mengikut jawatan hakiki & agihan tugas rasmi</p>
-                </div>
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Mata Pelajaran / Portfolio Utama</label>
+                <input type="text" data-bind="profile.subjek" placeholder="Cth: Bahasa Melayu / Matematik" class="sheet-input text-stone-800" />
               </div>
-              <span id="checklist-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-sage-100 text-sage-900 border border-sage-200">0/6 Selesai</span>
+              <div>
+                <label class="text-[11px] font-semibold text-stone-500 uppercase">Falsafah / Sasaran Peribadi 2027</label>
+                <input type="text" data-bind="profile.moto" class="sheet-input italic text-sage-800" />
+              </div>
             </div>
-            <div id="teacher-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Portofolio Tugas Rasmi Pegawai Ini Sahaja -->
+        <div class="p-5 rounded-2xl border border-sage-200 bg-sage-50/50 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-sage-900 text-xs uppercase tracking-wider">C. Senarai Jawatan & Agihan Tugas Rasmi Saya</h4>
+              <p class="text-[11px] text-sage-700">Dipautkan terus daripada Rekod Perjawatan Rasmi SK Seri Chantek (JBA0010)</p>
             </div>
+            <span id="profile-duty-points" class="text-xs font-bold px-3 py-1 rounded-full bg-sage-600 text-white shadow-sm">0 Tugas • 0 Pemberat</span>
+          </div>
+          <div id="profile-duties-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Barisan Pentadbir SK Seri Chantek -->
+        <div class="space-y-2.5">
+          <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wider">D. Barisan Pentadbir SK Seri Chantek (JBA0010)</h4>
+          <div id="profile-admins-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Senarai Semak Awal Tahun Mengikut Jawatan -->
+        <div class="p-5 rounded-2xl border border-stone-200 bg-white space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-stone-800 text-xs uppercase tracking-wider">E. Senarai Semak Persediaan Awal Tahun 2027 (Mengikut Jawatan)</h4>
+              <p id="checklist-role-subtitle" class="text-[11px] text-stone-500">Disesuaikan mengikut jawatan hakiki & tugas rasmi pegawai</p>
+            </div>
+            <span id="checklist-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-800">0/6 Selesai</span>
+          </div>
+          <div id="teacher-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <!-- Populated by JS -->
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: KALENDAR PETAK 2027 (LANDSKAP A4)                              -->
+    <!-- TAB 2: KALENDAR PETAK 2027 (LANDSKAP A4 - BOLEH DIISI OLEH GURU)      -->
     <!-- ===================================================================== -->
     <section id="tab-kalendar" class="tab-section hidden space-y-6">
       <div class="no-print bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 2 • Takwim & Catatan Harian Peribadi</span>
-            <h2 class="text-lg font-bold text-stone-900">Kalendar Petak 2027 (Susun Atur Landskap A4)</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-600">Modul 2 • Kalendar Petak Peribadi (Landskap A4)</span>
+            <h2 class="text-lg font-bold text-stone-900">Kalendar Petak Guru 2027 (Klik Mana-Mana Petak Tarikh Untuk Menulis)</h2>
           </div>
-          <span class="text-xs text-stone-500">Klik mana-mana petak tarikh untuk menaip catatan peribadi anda</span>
+          <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-sage-50 border border-sage-200 text-sage-800">
+            ✏️ Catatan disimpan automatik mengikut nama guru
+          </span>
         </div>
         <div id="month-pills" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5">
           <!-- Rendered by JS -->
         </div>
       </div>
 
+      <!-- Kalendar Petak Bulanan (Landskap A4) -->
       <div id="kalendar-sheet" class="a4-landscape p-6 sm:p-8 border border-stone-200 flex flex-col justify-between">
         <!-- Rendered by JS -->
       </div>
@@ -681,6 +720,36 @@
   <!-- Simpanan Data Terbenam Dalam HTML (Dikongsi Untuk Semua Guru) -->
   <script id="embedded-all-teachers-data" type="application/json">{}</script>
 
+  <!-- Mobile Bottom Navigation Bar (Seperti Contoh Paparan Aplikasi Telefon) -->
+  <nav class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-lg">
+    <div class="grid grid-cols-6 py-1.5 px-1 text-center">
+      <button onclick="switchTab('profil')" data-mobile-tab="profil" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-amber-600">
+        <span class="text-base leading-none mb-0.5">🏠</span>
+        <span>Profil</span>
+      </button>
+      <button onclick="switchTab('kalendar')" data-mobile-tab="kalendar" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-stone-500">
+        <span class="text-base leading-none mb-0.5">📅</span>
+        <span>Takwim</span>
+      </button>
+      <button onclick="switchTab('mingguan')" data-mobile-tab="mingguan" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-stone-500">
+        <span class="text-base leading-none mb-0.5">⏳</span>
+        <span>Mingguan</span>
+      </button>
+      <button onclick="switchTab('rekod')" data-mobile-tab="rekod" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-stone-500">
+        <span class="text-base leading-none mb-0.5">🤝</span>
+        <span>Mesyuarat</span>
+      </button>
+      <button onclick="switchTab('opr')" data-mobile-tab="opr" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-stone-500">
+        <span class="text-base leading-none mb-0.5">📸</span>
+        <span>OPR</span>
+      </button>
+      <button onclick="switchTab('rps')" data-mobile-tab="rps" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-stone-500">
+        <span class="text-base leading-none mb-0.5">📂</span>
+        <span>RPS/Fail</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Modal Panduan Pemasangan PWA (Android, iOS & Komputer) -->
   <div id="pwa-install-modal" class="no-print hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-stone-200 shadow-2xl space-y-4">
@@ -722,7 +791,283 @@
 
   <script>
     // =========================================================================
-    // 0. INISIALISASI PWA (IKON KANVAS, WEB APP MANIFEST & SERVICE WORKER)
+    // 0A. MUZIK LATAR INSTRUMENTAL BERHARMONI (WEB AUDIO API + ECHO AMBIENT)
+    // =========================================================================
+    let bgAudioCtx = null;
+    let bgMasterGain = null;
+    let bgDelayNode = null;
+    let bgFeedbackGain = null;
+    let bgMusicInterval = null;
+    let bgMusicEnabled = true;
+    let bgMusicPlaying = false;
+    let bgNoteStep = 0;
+    let bgMusicTheme = "inspirasi";
+
+    // 3 Pilihan Gaya Lagu Instrumental Merdu & Menenangkan
+    const BG_THEMES = {
+      inspirasi: {
+        tempoMs: 520,
+        steps: [
+          // Fasa 1: Cmaj7 -> Am7 -> Fmaj7 -> G6 (Melodi Piano Elektrik Hangat)
+          { mel: 659.25, harm: 523.25, bass: 130.81, chord: [261.63, 329.63, 392.00, 493.88], dur: 0.85 }, // E5 + Cmaj7
+          { mel: 783.99, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // G5
+          { mel: 987.77, harm: 783.99, bass: 130.81, chord: null, dur: 0.95 }, // B5
+          { mel: 880.00, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // A5
+
+          { mel: 783.99, harm: 659.25, bass: 110.00, chord: [220.00, 261.63, 329.63, 392.00], dur: 0.90 }, // G5 + Am7
+          { mel: 659.25, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // E5
+          { mel: 587.33, harm: 493.88, bass: 110.00, chord: null, dur: 0.85 }, // D5
+          { mel: 659.25, harm: 0,      bass: 0,      chord: null, dur: 0.70 }, // E5
+
+          { mel: 698.46, harm: 523.25, bass: 174.61, chord: [174.61, 220.00, 261.63, 329.63], dur: 0.90 }, // F5 + Fmaj7
+          { mel: 880.00, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // A5
+          { mel: 1046.50,harm: 783.99, bass: 174.61, chord: null, dur: 1.00 }, // C6
+          { mel: 987.77, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // B5
+
+          { mel: 783.99, harm: 587.33, bass: 196.00, chord: [196.00, 246.94, 293.66, 329.63], dur: 0.95 }, // G5 + G6
+          { mel: 659.25, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // E5
+          { mel: 587.33, harm: 493.88, bass: 196.00, chord: null, dur: 0.95 }, // D5
+          { mel: 523.25, harm: 392.00, bass: 130.81, chord: [261.63, 329.63, 392.00, 493.88], dur: 1.35 }  // C5 Resolusi
+        ]
+      },
+      lofi: {
+        tempoMs: 600,
+        steps: [
+          // Lofi Santai: Dm9 -> G13 -> Cmaj9 -> A7alt
+          { mel: 659.25, harm: 523.25, bass: 146.83, chord: [293.66, 349.23, 440.00, 523.25], dur: 1.05 }, // E5 + Dm9
+          { mel: 587.33, harm: 0,      bass: 0,      chord: null, dur: 0.70 }, // D5
+          { mel: 523.25, harm: 440.00, bass: 146.83, chord: null, dur: 0.95 }, // C5
+          { mel: 440.00, harm: 0,      bass: 0,      chord: null, dur: 0.75 }, // A4
+
+          { mel: 587.33, harm: 493.88, bass: 196.00, chord: [196.00, 293.66, 349.23, 493.88], dur: 1.05 }, // D5 + G13
+          { mel: 659.25, harm: 0,      bass: 0,      chord: null, dur: 0.70 }, // E5
+          { mel: 783.99, harm: 587.33, bass: 196.00, chord: null, dur: 1.05 }, // G5
+          { mel: 0,      harm: 0,      bass: 0,      chord: null, dur: 0.60 },
+
+          { mel: 783.99, harm: 659.25, bass: 130.81, chord: [261.63, 329.63, 392.00, 493.88], dur: 1.10 }, // G5 + Cmaj9
+          { mel: 659.25, harm: 0,      bass: 0,      chord: null, dur: 0.75 }, // E5
+          { mel: 587.33, harm: 493.88, bass: 130.81, chord: null, dur: 0.95 }, // D5
+          { mel: 523.25, harm: 440.00, bass: 110.00, chord: [220.00, 277.18, 329.63, 392.00], dur: 1.25 }  // C5 + A7
+        ]
+      },
+      gamelan: {
+        tempoMs: 480,
+        steps: [
+          // Harmoni Pentatonik Nusantara Lembut (C - D - E - G - A)
+          { mel: 523.25, harm: 392.00, bass: 130.81, chord: [261.63, 392.00, 523.25], dur: 0.85 }, // C5
+          { mel: 587.33, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // D5
+          { mel: 659.25, harm: 523.25, bass: 196.00, chord: null, dur: 0.85 }, // E5
+          { mel: 783.99, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // G5
+          { mel: 880.00, harm: 659.25, bass: 220.00, chord: [220.00, 329.63, 440.00], dur: 0.95 }, // A5
+          { mel: 783.99, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // G5
+          { mel: 659.25, harm: 523.25, bass: 196.00, chord: null, dur: 0.85 }, // E5
+          { mel: 587.33, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // D5
+          { mel: 659.25, harm: 392.00, bass: 130.81, chord: [261.63, 329.63, 392.00], dur: 0.95 }, // E5
+          { mel: 523.25, harm: 0,      bass: 0,      chord: null, dur: 0.65 }, // C5
+          { mel: 440.00, harm: 329.63, bass: 110.00, chord: null, dur: 0.95 }, // A4
+          { mel: 523.25, harm: 392.00, bass: 130.81, chord: [261.63, 392.00, 523.25], dur: 1.35 }  // C5
+        ]
+      }
+    };
+
+    function ensureAudioGraph(ctx) {
+      if (bgMasterGain) return;
+      bgMasterGain = ctx.createGain();
+      bgMasterGain.gain.setValueAtTime(0.85, ctx.currentTime);
+
+      // Efek Gema Lembut (Ambient Stereo Echo) supaya bunyi seperti piano dewan
+      bgDelayNode = ctx.createDelay(1.0);
+      bgDelayNode.delayTime.setValueAtTime(0.32, ctx.currentTime);
+
+      bgFeedbackGain = ctx.createGain();
+      bgFeedbackGain.gain.setValueAtTime(0.28, ctx.currentTime);
+
+      const delayFilter = ctx.createBiquadFilter();
+      delayFilter.type = "lowpass";
+      delayFilter.frequency.setValueAtTime(1800, ctx.currentTime);
+
+      bgDelayNode.connect(delayFilter);
+      delayFilter.connect(bgFeedbackGain);
+      bgFeedbackGain.connect(bgDelayNode);
+      delayFilter.connect(bgMasterGain);
+
+      bgMasterGain.connect(ctx.destination);
+    }
+
+    function playElectricPianoNote(ctx, freq, gainPeak, duration, sendToEcho = true) {
+      if (!freq || freq <= 0) return;
+      ensureAudioGraph(ctx);
+      const now = ctx.currentTime;
+
+      // Nada utama (Sine hangat) + Nada harmonik oktaf lembut (Triangle)
+      const oscMain = ctx.createOscillator();
+      const oscOver = ctx.createOscillator();
+      const noteGain = ctx.createGain();
+      const overGain = ctx.createGain();
+
+      oscMain.type = "sine";
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      oscOver.type = "triangle";
+      oscOver.frequency.setValueAtTime(freq * 2, now);
+      overGain.gain.setValueAtTime(0.14, now);
+
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.035);
+      noteGain.gain.exponentialRampToValueAtTime(gainPeak * 0.45, now + duration * 0.45);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      oscMain.connect(noteGain);
+      oscOver.connect(overGain);
+      overGain.connect(noteGain);
+
+      noteGain.connect(bgMasterGain);
+      if (sendToEcho && bgDelayNode) {
+        noteGain.connect(bgDelayNode);
+      }
+
+      oscMain.start(now);
+      oscOver.start(now);
+      oscMain.stop(now + duration + 0.06);
+      oscOver.stop(now + duration + 0.06);
+    }
+
+    function playWarmPadChord(ctx, freqs, duration) {
+      if (!freqs || !freqs.length) return;
+      ensureAudioGraph(ctx);
+      const now = ctx.currentTime;
+      freqs.forEach(f => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(950, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.016, now + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(bgMasterGain);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.08);
+      });
+    }
+
+    function updateBgMusicButtonUI() {
+      const btn = document.getElementById("btn-bg-music");
+      if (!btn) return;
+      if (bgMusicEnabled) {
+        btn.innerHTML = bgMusicPlaying
+          ? `🔊 <span class="hidden sm:inline">Aktif</span>`
+          : `🎵 <span class="hidden sm:inline">Sedia</span>`;
+        btn.className = "text-xs font-bold text-amber-900 hover:text-amber-700 transition flex items-center gap-1 cursor-pointer";
+      } else {
+        btn.innerHTML = `🔇 <span class="hidden sm:inline">Senyap</span>`;
+        btn.className = "text-xs font-bold text-stone-500 hover:text-stone-700 transition flex items-center gap-1 cursor-pointer";
+      }
+    }
+
+    function changeBgMusicTheme(themeKey) {
+      bgMusicTheme = BG_THEMES[themeKey] ? themeKey : "inspirasi";
+      bgNoteStep = 0;
+      if (bgMusicInterval) {
+        clearInterval(bgMusicInterval);
+        bgMusicInterval = null;
+      }
+      if (bgMusicEnabled) {
+        startBgMusicLoop();
+      }
+      const labelMap = { inspirasi: "Piano Inspirasi", lofi: "Lofi Santai", gamelan: "Harmoni Tradisi" };
+      showToast(`Gaya lagu ditukar kepada: ${labelMap[bgMusicTheme]}`);
+    }
+
+    function startBgMusicLoop() {
+      if (!bgMusicEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!bgAudioCtx) {
+          bgAudioCtx = new AudioCtx();
+        }
+        if (bgAudioCtx.state === "suspended") {
+          bgAudioCtx.resume();
+        }
+        if (bgAudioCtx.state === "running") {
+          bgMusicPlaying = true;
+          updateBgMusicButtonUI();
+        }
+        if (bgMusicInterval) return;
+
+        const themeObj = BG_THEMES[bgMusicTheme] || BG_THEMES.inspirasi;
+
+        const triggerStep = () => {
+          if (!bgMusicEnabled || !bgAudioCtx) return;
+          if (bgAudioCtx.state === "suspended") {
+            bgAudioCtx.resume().catch(() => {});
+          }
+          if (bgAudioCtx.state !== "running") return;
+
+          bgMusicPlaying = true;
+          updateBgMusicButtonUI();
+
+          const activeTheme = BG_THEMES[bgMusicTheme] || BG_THEMES.inspirasi;
+          const step = activeTheme.steps[bgNoteStep % activeTheme.steps.length];
+
+          if (step.chord) {
+            playWarmPadChord(bgAudioCtx, step.chord, 2.2);
+          }
+          if (step.mel) {
+            playElectricPianoNote(bgAudioCtx, step.mel, 0.048, step.dur * 1.35, true);
+          }
+          if (step.harm) {
+            playElectricPianoNote(bgAudioCtx, step.harm, 0.026, step.dur * 1.4, true);
+          }
+          if (step.bass) {
+            playElectricPianoNote(bgAudioCtx, step.bass, 0.036, step.dur * 1.7, false);
+          }
+
+          bgNoteStep++;
+        };
+
+        triggerStep();
+        bgMusicInterval = setInterval(triggerStep, themeObj.tempoMs);
+      } catch (e) {
+        console.warn("Audio latar:", e);
+      }
+    }
+
+    function stopBgMusicLoop() {
+      bgMusicPlaying = false;
+      if (bgMusicInterval) {
+        clearInterval(bgMusicInterval);
+        bgMusicInterval = null;
+      }
+      if (bgAudioCtx && bgAudioCtx.state === "running") {
+        bgAudioCtx.suspend().catch(() => {});
+      }
+      updateBgMusicButtonUI();
+    }
+
+    function toggleBgMusic() {
+      bgMusicEnabled = !bgMusicEnabled;
+      if (bgMusicEnabled) {
+        startBgMusicLoop();
+        showToast("Muzik latar dihidupkan");
+      } else {
+        stopBgMusicLoop();
+        showToast("Muzik latar disenyapkan");
+      }
+    }
+
+    // =========================================================================
+    // 0B. INISIALISASI PWA (IKON KANVAS, WEB APP MANIFEST & SERVICE WORKER)
     // =========================================================================
     let deferredInstallPrompt = null;
 
@@ -990,14 +1335,15 @@
       { id: "G016", name: "PN. PUSPAWATI BINTI PARNI", role: "GURU AKADEMIK BIASA", opsyen: "BAHASA INGGERIS" },
       { id: "G017", name: "PN. SALBIAH BINTI BUANG", role: "GURU PENDIDIKAN ISLAM", opsyen: "SEJARAH / BAHASA MELAYU" },
       { id: "G018", name: "PN. SITI FATIMAH BINTI AHMAD", role: "GURU PENDIDIKAN ISLAM", opsyen: "PENDIDIKAN ISLAM" },
-      { id: "G019", name: "PN. SITI NADIRA BINTI ABU SAMAH", role: "GURU PENDIDIKAN ISLAM", opsyen: "PENDIDIKAN ISLAM" }
+      { id: "G019", name: "PN. SITI NADIRA BINTI ABU SAMAH", role: "GURU PENDIDIKAN ISLAM", opsyen: "PENDIDIKAN ISLAM" },
+      { id: "G020", name: "PN. NOOR BAZURA BINTI ZAINAL", role: "GURU AKADEMIK BIASA", opsyen: "PENDIDIKAN SENI VISUAL" }
     ];
 
     const SKSC_DUTIES = [
       { code: "T001", guruId: "G011", title: "Ketua Panitia Matematik", desc: "Mempengerusikan mesyuarat panitia, merancang pelan strategik peningkatan prestasi Matematik, menyelaraskan RPT/DSKP serta mengurus peruntukan PCG panitia.", field: "Kurikulum", weight: 8, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
       { code: "T002", guruId: "G012", title: "Setiausaha Unit Pentadbiran", desc: "Mengurus surat-menyurat rasmi pentadbiran, menyediakan minit mesyuarat pengurusan & guru, serta menyelaras takwim dan dokumentasi induk sekolah.", field: "Pentadbiran", weight: 8, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
       { code: "T003", guruId: "G004", title: "Setiausaha JPKA / JKPAK", desc: "Menyelaras mesyuarat Jawatankuasa Pengurusan Kewangan dan Akaun (JPKA) serta Pengurusan Aset Alih Kerajaan (JKPAK) secara berkala setiap suku tahun.", field: "Kewangan", weight: 5, teacher: "EN. MOHAMAD JAMSARI BIN PARMO", option: "PENGAJIAN MELAYU" },
-      { code: "T004", guruId: "G018", title: "Juruaudit Dalaman", desc: "Menjalankan semakan dan pengauditan dalaman ke atas penyata kewangan sekolah, buku tunai, resit rasmi dan tatacara perolehan mengikut pekeliling kewangan.", field: "Kewangan", weight: 4, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
+      { code: "T004", guruId: "G020", title: "Juruaudit Dalaman", desc: "Menjalankan semakan dan pengauditan dalaman ke atas penyata kewangan sekolah, buku tunai, resit rasmi dan tatacara perolehan mengikut pekeliling kewangan.", field: "Kewangan", weight: 4, teacher: "PN. NOOR BAZURA BINTI ZAINAL", option: "PENDIDIKAN SENI VISUAL" },
       { code: "T005", guruId: "G011", title: "Pegawai Aset", desc: "Mendaftar semua penerimaan harta modal dan aset alih bernilai rendah (KEW.PA), mengemas kini daftar lokasi aset serta mengurus pelupusan dan kehilangan aset.", field: "Aset dan Inventori", weight: 4, teacher: "PN. NORAZILAH BINTI SAMIJAN", option: "MATEMATIK" },
       { code: "T006", guruId: "G019", title: "Pegawai Pemeriksa Aset Alih", desc: "Melaksanakan pemeriksaan fizikal tahunan ke atas semua aset alih dan inventori sekolah serta menyediakan laporan pemeriksaan rasmi untuk dihantar ke PPD/JPN.", field: "Aset dan Inventori", weight: 4, teacher: "PN. SITI NADIRA BINTI ABU SAMAH", option: "PENDIDIKAN ISLAM" },
       { code: "T007", guruId: "G013", title: "Setiausaha JPMS", desc: "Menyelaras Jawatankuasa Pengurusan Maklumat Sekolah (JPMS), memastikan kesahihan data operasi sekolah serta mengesahkan pelaporan data peringkat sekolah.", field: "Data dan Maklumat", weight: 6, teacher: "PN. NORIZAN BINTI MOHD YUSOF", option: "BAHASA MELAYU" },
@@ -1006,7 +1352,7 @@
       { code: "T010", guruId: "G005", title: "Penyelaras EMIS / SK@S / SSQS", desc: "Mengemas kini data asas sekolah dalam sistem EMIS Online, menyelaras penilaian kendiri Standard Kualiti Pendidikan (SK@S) dan penarafan pembestarian SSQS.", field: "Data dan Maklumat", weight: 3, teacher: "EN. MOHAMAD AZZRUL ARIFF BIN HAMSAN", option: "BAHASA INGGERIS" },
       { code: "T011", guruId: "G010", title: "Penyelaras e-SPLG / SPLKPM", desc: "Merekod dan memantau pencapaian hari berkursus (CPD) serta latihan dalam perkhidmatan semua guru dan AKP dalam sistem SPLKPM.", field: "Pembangunan Profesional", weight: 5, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
       { code: "T012", guruId: "G016", title: "Setiausaha Unit Kurikulum", desc: "Mengurus mesyuarat Jawatankuasa Kurikulum Sekolah, menyediakan minit mesyuarat, menyelaras jadual waktu induk dan pelaporan akademik sekolah.", field: "Kurikulum", weight: 9, teacher: "PN. PUSPAWATI BINTI PARNI", option: "BAHASA INGGERIS" },
-      { code: "T013", guruId: "G002", title: "Penyelaras Dialog Prestasi", desc: "Menyediakan analisis data pencapaian murid dan menyelaras sesi Dialog Prestasi Kurikulum bersama pentadbir serta ketua panitia.", field: "Kurikulum", weight: 4, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
+      { code: "T013", guruId: "G020", title: "Penyelaras Dialog Prestasi", desc: "Menyediakan analisis data pencapaian murid dan menyelaras sesi Dialog Prestasi Kurikulum bersama pentadbir serta ketua panitia.", field: "Kurikulum", weight: 4, teacher: "PN. NOOR BAZURA BINTI ZAINAL", option: "PENDIDIKAN SENI VISUAL" },
       { code: "T014", guruId: "G008", title: "Penyelaras Pencerapan dan Semakan Hasil Kerja", desc: "Menyediakan jadual pencerapan PdPc guru (SK@S Standard 4) dan jadual semakan buku latihan murid serta mengumpul rumusan pelaporan.", field: "Kurikulum", weight: 5, teacher: "CIK HJH. FARAH WAHIDA BINTI MOHD SOM", option: "PRA SEKOLAH" },
       { code: "T015", guruId: "G001", title: "Penyelaras JDT FC", desc: "Menyelaras program kerjasama pembangunan bola sepak akar umbi JDT FC peringkat sekolah termasuk pemilihan pemain dan jadual latihan.", field: "Kurikulum", weight: 6, teacher: "EN. AHMAD HARIZ AIMAN BIN HISHAMMUDIN", option: "BAHASA INGGERIS" },
       { code: "T016", guruId: "G006", title: "Penyelaras SEGAK", desc: "Menyelaras pelaksanaan ujian kecergasan fizikal SEGAK dan BMI bagi murid Tahap 2 sebanyak dua kali setahun serta merekod data dalam sistem PAJSK.", field: "Kokurikulum", weight: 6, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
@@ -1053,7 +1399,7 @@
       { code: "T057", guruId: "G010", title: "Penolong Guru Kelas 1 Bijak", desc: "Membantu Guru Kelas 1 Bijak mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. MAHYUN BINTI MA’AROF", option: "PEMULIHAN" },
       { code: "T058", guruId: "G002", title: "Penolong Guru Kelas 2 Cerdik", desc: "Membantu Guru Kelas 2 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
       { code: "T059", guruId: "G012", title: "Penolong Guru Kelas 2 Bijak", desc: "Membantu Guru Kelas 2 Bijak mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
-      { code: "T060", guruId: "G004", title: "Penolong Guru Kelas 3 Cerdik", desc: "Membantu Guru Kelas 3 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. MOHAMAD JAMSARI BIN PARMO", option: "PENGAJIAN MELAYU" },
+      { code: "T060", guruId: "G020", title: "Penolong Guru Kelas 3 Cerdik", desc: "Membantu Guru Kelas 3 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. NOOR BINTI ZAINAL", option: "PENDIDIKAN SENI VISUAL" },
       { code: "T061", guruId: "G012", title: "Penolong Guru Kelas 4 Cerdik", desc: "Membantu Guru Kelas 4 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "PN. NOR HAZLILA BINTI BASIRAN", option: "MATEMATIK" },
       { code: "T062", guruId: "G002", title: "Penolong Guru Kelas 4 Bijak", desc: "Membantu Guru Kelas 4 Bijak mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
       { code: "T063", guruId: "G003", title: "Penolong Guru Kelas 5 Cerdik", desc: "Membantu Guru Kelas 5 Cerdik mengurus kehadiran murid, keceriaan sudut bacaan kelas serta memangku tugas pengurusan kelas semasa ketiadaan guru kelas.", field: "Pengurusan Kelas", weight: 3, teacher: "EN. HASBUN NAZLI BIN KOMAR", option: "PENDIDIKAN JASMANI" },
@@ -1091,7 +1437,8 @@
       { code: "T095", guruId: "G002", title: "Penyelaras Bola Baling", desc: "Mengurus latihan mingguan, taktikal permainan dan penyertaan pasukan bola baling sekolah dalam kejohanan MSSD.", field: "Kokurikulum", weight: 2, teacher: "EN. GHOZAHAR BIN GHOZI", option: "PENDIDIKAN ISLAM" },
       { code: "T096", guruId: "G018", title: "Penyelaras Memanah", desc: "Merancang latihan asas memanah, penjagaan peralatan dan penyertaan murid dalam kejohanan memanah peringkat daerah.", field: "Kokurikulum", weight: 2, teacher: "PN. SITI FATIMAH BINTI AHMAD", option: "PENDIDIKAN ISLAM" },
       { code: "T097", guruId: "G003", title: "Penyelaras Dodgeball", desc: "Menyelaras aktiviti mingguan, peraturan permainan dan pemilihan pasukan kelab sukan Dodgeball sekolah.", field: "Kokurikulum", weight: 2, teacher: "EN. HASBUN NAZLI BIN KOMAR", option: "PENDIDIKAN JASMANI" },
-      { code: "T098", guruId: "G006", title: "Penyelaras Ragbi", desc: "Merancang latihan asas ragbi sentuh, kecergasan pemain dan pembangunan bakat sukan ragbi peringkat sekolah.", field: "Kokurikulum", weight: 2, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" }
+      { code: "T098", guruId: "G006", title: "Penyelaras Ragbi", desc: "Merancang latihan asas ragbi sentuh, kecergasan pemain dan pembangunan bakat sukan ragbi peringkat sekolah.", field: "Kokurikulum", weight: 2, teacher: "EN. MOHD HARITH BIN ABDUL RAHIM", option: "BAHASA CINA" },
+      { code: "T099", guruId: "G020", title: "Ketua Panitia Pendidikan Seni Visual", desc: "Menyelaras kurikulum Pendidikan Seni Visual, mengurus keperluan bahan seni murid serta merancang aktiviti pameran dan pertandingan seni visual.", field: "Kurikulum", weight: 8, teacher: "PN. NOOR BAZURA BINTI ZAINAL", option: "PENDIDIKAN SENI VISUAL" }
     ];
 
     // =========================================================================
@@ -1736,6 +2083,73 @@
       }, 2800);
     }
 
+    function exportJsonBackup() {
+      saveState(false);
+      const backupPayload = {
+        app: "Planner Guru SK Seri Chantek 2027 (JBA0010)",
+        exportedAt: new Date().toISOString(),
+        activeUserName: metaState.activeUserName,
+        userState: state,
+        allTeachersDb: embeddedDb
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (state.profile.nama || "SKSC").replace(/[^A-Z0-9]+/gi, "_");
+      a.href = url;
+      a.download = `Sandaran_Planner_SKSC_2027_${safeName}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Fail sandaran JSON (${state.profile.nama}) berjaya dimuat turun!`);
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.allTeachersDb && typeof parsed.allTeachersDb === "object") {
+            embeddedDb = { ...embeddedDb, ...parsed.allTeachersDb };
+            if (parsed.activeUserName && parsed.userState) {
+              const slug = getUserSlug(parsed.activeUserName);
+              embeddedDb[slug] = parsed.userState;
+              metaState.activeUserName = parsed.activeUserName;
+              saveMetaState();
+            }
+            syncEmbeddedHtmlTag();
+            populateTeacherSelector();
+            state = loadUserState(metaState.activeUserName);
+            renderQuickLinksBar();
+            refreshAllViews();
+            showToast("Semua data sandaran JSON berjaya dipulihkan!");
+          } else if (parsed && parsed.profile && parsed.profile.nama) {
+            const targetName = parsed.profile.nama;
+            const slug = getUserSlug(targetName);
+            embeddedDb[slug] = parsed;
+            metaState.activeUserName = targetName;
+            saveMetaState();
+            syncEmbeddedHtmlTag();
+            populateTeacherSelector();
+            state = loadUserState(targetName);
+            refreshAllViews();
+            showToast(`Data sandaran untuk ${targetName} berjaya dipulihkan!`);
+          } else {
+            showToast("Format fail sandaran JSON tidak sah.");
+          }
+        } catch (err) {
+          console.error(err);
+          showToast("Gagal membaca fail sandaran JSON.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function escapeHtml(str) {
       if (!str) return "";
       return String(str)
@@ -1750,6 +2164,33 @@
     // 3. NAVIGASI TAB & PENUKARAN RUANG KERJA GURU
     // =========================================================================
     let activeTabId = "profil";
+
+    const TAB_META_INFO = {
+      profil: {
+        title: "1. Profil & Perjawatan 2027",
+        sub: "Agihan tugas rasmi, senarai semak & maklumat pegawai"
+      },
+      kalendar: {
+        title: "2. Takwim & Kalendar 2027",
+        sub: "Kalendar 12 bulan Kumpulan B + mesyuarat & program"
+      },
+      mingguan: {
+        title: "3. Perancangan Mingguan 2027",
+        sub: "Log fokus PdPc, tugas khas & refleksi 53 minggu"
+      },
+      rekod: {
+        title: "4. Log Tugas, Kelas & Mesyuarat",
+        sub: "Takwim program, minit curai mesyuarat & portofolio tugas"
+      },
+      opr: {
+        title: "5. Pelaporan Aktiviti (OPR)",
+        sub: "Dokumentasi bergambar one-page report SK Seri Chantek"
+      },
+      rps: {
+        title: "6. RPS 2027 & Pelan Operasi PDCA",
+        sub: "7 Teras Strategik RPM, KPI Wajib Capai & 11 Pelan Operasi"
+      }
+    };
 
     function switchTab(tabId) {
       activeTabId = tabId;
@@ -1766,6 +2207,94 @@
           btn.classList.add("text-stone-600", "hover:bg-stone-100");
         }
       });
+
+      document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+        if (btn.dataset.mobileTab === tabId) {
+          btn.classList.add("text-amber-600", "bg-amber-50");
+          btn.classList.remove("text-stone-500");
+        } else {
+          btn.classList.remove("text-amber-600", "bg-amber-50");
+          btn.classList.add("text-stone-500");
+        }
+      });
+
+      const meta = TAB_META_INFO[tabId];
+      if (meta) {
+        const hEl = document.getElementById("mobile-module-heading");
+        const sEl = document.getElementById("mobile-module-sub");
+        if (hEl) hEl.textContent = meta.title;
+        if (sEl) sEl.textContent = meta.sub;
+      }
+
+      if (tabId === "kalendar") {
+        renderMonthPills();
+        renderKalendar();
+      }
+    }
+
+    function focusFirstEditableField() {
+      const visibleSection = document.getElementById(`tab-${activeTabId}`);
+      if (!visibleSection) return;
+      const editable = visibleSection.querySelector("input:not([readonly]), textarea");
+      if (editable) {
+        editable.scrollIntoView({ behavior: "smooth", block: "center" });
+        editable.focus();
+      } else {
+        showToast("Sila klik pada mana-mana petak atau jadual untuk menyunting teks.");
+      }
+    }
+
+    function exportCurrentToWord() {
+      saveState(false);
+      const visibleSection = document.getElementById(`tab-${activeTabId}`);
+      const sheet = visibleSection ? visibleSection.querySelector(".a4-portrait:not(.hidden), .a4-landscape:not(.hidden)") : null;
+      if (!sheet) return;
+
+      const clone = sheet.cloneNode(true);
+      clone.querySelectorAll(".no-print").forEach(el => el.remove());
+      clone.querySelectorAll("input, textarea").forEach(inp => {
+        const span = document.createElement("span");
+        span.textContent = inp.value || "-";
+        span.style.fontWeight = "600";
+        inp.parentNode.replaceChild(span, inp);
+      });
+
+      const wordHtml = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Planner SK Seri Chantek 2027</title>
+        <style>
+          body { font-family: Arial, sans-serif; font-size: 11pt; color: #111827; }
+          table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+          th, td { border: 1px solid #94A3B8; padding: 6px; text-align: left; font-size: 9.5pt; }
+          th { background-color: #1E3A8A; color: #FFFFFF; }
+        </style>
+        </head><body>${clone.innerHTML}</body></html>
+      `;
+
+      const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeName = (state.profile.nama || "SKSC").replace(/[^A-Z0-9]+/gi, "_");
+      a.download = `Planner_SKSC_2027_${activeTabId.toUpperCase()}_${safeName}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast("Fail Microsoft Word (.doc) berjaya dimuat turun!");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2200);
     }
 
     function applyDynamicPageOrientation(orientation) {
@@ -1803,12 +2332,13 @@
       document.body.classList.remove("print-all-mode");
       const extraContainer = document.getElementById("print-all-rekod-extra");
       if (extraContainer) extraContainer.innerHTML = "";
-      applyDynamicPageOrientation(activeTabId === "kalendar" ? "landscape" : "portrait");
+      const isLandscape = activeTabId === "kalendar";
+      applyDynamicPageOrientation(isLandscape ? "landscape" : "portrait");
 
       const banner = document.getElementById("print-preview-banner");
       const bannerTitle = document.getElementById("print-preview-title");
       if (banner && bannerTitle) {
-        bannerTitle.textContent = `Sedia Mencetak Halaman Semasa (${activeTabId === "kalendar" ? "A4 Landskap" : "A4 Potret"})`;
+        bannerTitle.textContent = `Sedia Mencetak Halaman Semasa (${isLandscape ? "A4 Landskap" : "A4 Potret"})`;
         banner.classList.remove("hidden");
       }
 
@@ -1941,6 +2471,11 @@
       });
       const checkPct = checklistItems.length ? Math.round((doneCheck / checklistItems.length) * 100) : 0;
 
+      const headerPill = document.getElementById("header-progress-pill");
+      if (headerPill) {
+        headerPill.textContent = `✅ ${checkPct}%`;
+      }
+
       const myPdcaList = RPS_OPERATIONS_PDCA.filter(po => po.owners.some(o => o.toUpperCase() === cleanName));
       const calNotesCount = Object.values(state.calendarNotes || {}).filter(v => (v || "").trim() !== "").length;
 
@@ -2024,7 +2559,101 @@
     }
 
     // =========================================================================
-    // 4. TAB 1: PROFIL GURU & SENARAI SEMAK PERIBADI
+    // 5. TAB 2: KALENDAR PETAK 2027 (LANDSKAP A4 - BOLEH DIISI OLEH GURU)
+    // =========================================================================
+    function renderMonthPills() {
+      const box = document.getElementById("month-pills");
+      if (!box) return;
+      box.innerHTML = MONTHS_2027.map(m => {
+        const active = state.currentMonth === m.index;
+        return `
+          <button onclick="chooseMonth(${m.index})"
+            class="px-2 py-1.5 rounded-xl text-xs font-bold transition ${active ? "bg-sage-600 text-white shadow-sm" : "bg-cream text-stone-700 hover:bg-sage-50 border border-stone-200"}">
+            ${m.name.slice(0, 3)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function chooseMonth(idx) {
+      state.currentMonth = idx;
+      renderMonthPills();
+      renderKalendar();
+    }
+
+    function renderKalendar() {
+      const sheet = document.getElementById("kalendar-sheet");
+      if (!sheet) return;
+      const m = MONTHS_2027[state.currentMonth];
+      const dayNames = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+      const totalCells = (m.startDay + m.days > 35) ? 42 : 35;
+
+      let gridHtml = "";
+      for (let i = 0; i < totalCells; i++) {
+        const d = i - m.startDay + 1;
+        if (d < 1 || d > m.days) {
+          gridHtml += `<div class="bg-stone-50/70 border border-stone-200/70 rounded-lg p-1.5 min-h-[88px]"></div>`;
+        } else {
+          const key = `${m.index}-${d}`;
+          const note = state.calendarNotes[key] || "";
+          const hol = m.holidays[d];
+          const weekend = (i % 7 === 0 || i % 7 === 6);
+          gridHtml += `
+            <div class="border border-stone-200 rounded-lg p-1.5 min-h-[88px] flex flex-col justify-between transition hover:border-sage-500 ${hol ? "bg-terra-100/40" : weekend ? "bg-sage-50/40" : "bg-white"}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-extrabold ${hol ? "text-terra-600" : weekend ? "text-sage-700" : "text-stone-800"}">${d}</span>
+                ${hol ? `<span class="text-[9px] font-bold px-1.5 bg-terra-100 text-terra-600 rounded truncate max-w-[95px]" title="${hol}">${hol}</span>` : ""}
+              </div>
+              <textarea rows="3" placeholder="Tulis aktiviti / catatan..." onchange="updateCalNote('${key}', this.value)"
+                class="w-full bg-transparent text-[10.5px] leading-tight text-stone-800 resize-none focus:outline-none focus:bg-sage-50/70 rounded p-0.5 mt-1">${escapeHtml(note)}</textarea>
+            </div>
+          `;
+        }
+      }
+
+      sheet.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-sage-600 pb-3 mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-sage-600 text-white flex flex-col items-center justify-center leading-none shadow-sm">
+              <span class="text-[9px] uppercase">2027</span>
+              <span class="text-base font-extrabold">${String(m.index + 1).padStart(2, "0")}</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-extrabold text-stone-900 uppercase">${m.name} 2027</h3>
+              <p class="text-xs font-semibold text-terra-600">Fokus Takwim: ${m.focus}</p>
+            </div>
+          </div>
+          <div class="text-right text-xs text-stone-600">
+            <p class="font-bold text-stone-800">SK SERI CHANTEK (JBA0010)</p>
+            <p>${escapeHtml(state.profile.nama)}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 mb-1.5">
+          ${dayNames.map((dn, idx) => `
+            <div class="text-center py-1 rounded-lg text-xs font-bold uppercase ${idx === 0 || idx === 6 ? "bg-sage-100 text-sage-800" : "bg-stone-100 text-stone-700"}">${dn}</div>
+          `).join("")}
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 flex-1">
+          ${gridHtml}
+        </div>
+
+        <div class="mt-3 pt-2 border-t border-stone-200 flex items-center justify-between text-[11px] text-stone-500">
+          <span>Planner Peribadi: ${escapeHtml(state.profile.nama)} • SK Seri Chantek 2027</span>
+          <span>Muka Surat Kalendar ${m.index + 1} / 12</span>
+        </div>
+      `;
+    }
+
+    function updateCalNote(key, val) {
+      state.calendarNotes[key] = val;
+      saveState(true);
+      renderExecutiveDashboardCard();
+    }
+
+    // =========================================================================
+    // 4. TAB 1: PROFIL & SENARAI JAWATAN RASMI
     // =========================================================================
     function renderProfileDuties() {
       const listBox = document.getElementById("profile-duties-list");
@@ -2108,98 +2737,6 @@
     }
 
     // =========================================================================
-    // 5. TAB 2: KALENDAR PETAK 2027 PERIBADI
-    // =========================================================================
-    function renderMonthPills() {
-      const box = document.getElementById("month-pills");
-      if (!box) return;
-      box.innerHTML = MONTHS_2027.map(m => {
-        const active = state.currentMonth === m.index;
-        return `
-          <button onclick="chooseMonth(${m.index})"
-            class="px-2 py-1.5 rounded-xl text-xs font-bold transition ${active ? "bg-sage-600 text-white shadow-sm" : "bg-cream text-stone-700 hover:bg-sage-50 border border-stone-200"}">
-            ${m.name.slice(0, 3)}
-          </button>
-        `;
-      }).join("");
-    }
-
-    function chooseMonth(idx) {
-      state.currentMonth = idx;
-      renderMonthPills();
-      renderKalendar();
-    }
-
-    function renderKalendar() {
-      const m = MONTHS_2027[state.currentMonth];
-      const dayNames = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
-      const totalCells = (m.startDay + m.days > 35) ? 42 : 35;
-
-      let gridHtml = "";
-      for (let i = 0; i < totalCells; i++) {
-        const d = i - m.startDay + 1;
-        if (d < 1 || d > m.days) {
-          gridHtml += `<div class="bg-stone-50/70 border border-stone-200/70 rounded-lg p-1.5 min-h-[82px]"></div>`;
-        } else {
-          const key = `${m.index}-${d}`;
-          const note = state.calendarNotes[key] || "";
-          const hol = m.holidays[d];
-          const weekend = (i % 7 === 0 || i % 7 === 6);
-          gridHtml += `
-            <div class="border border-stone-200 rounded-lg p-1.5 min-h-[82px] flex flex-col justify-between ${hol ? "bg-terra-100/40" : weekend ? "bg-sage-50/40" : "bg-white"}">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-xs font-extrabold ${hol ? "text-terra-600" : weekend ? "text-sage-700" : "text-stone-800"}">${d}</span>
-                ${hol ? `<span class="text-[9px] font-bold px-1.5 bg-terra-100 text-terra-600 rounded truncate max-w-[95px]">${hol}</span>` : ""}
-              </div>
-              <textarea rows="2" placeholder="Catatan..." onchange="updateCalNote('${key}', this.value)"
-                class="w-full bg-transparent text-[10px] leading-tight text-stone-700 resize-none focus:outline-none focus:bg-sage-50/60 rounded p-0.5 mt-1">${escapeHtml(note)}</textarea>
-            </div>
-          `;
-        }
-      }
-
-      document.getElementById("kalendar-sheet").innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-sage-600 pb-3 mb-3">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-sage-600 text-white flex flex-col items-center justify-center leading-none">
-              <span class="text-[9px] uppercase">2027</span>
-              <span class="text-base font-extrabold">${String(m.index + 1).padStart(2, "0")}</span>
-            </div>
-            <div>
-              <h3 class="text-2xl font-extrabold text-stone-900 uppercase">${m.name} 2027</h3>
-              <p class="text-xs font-semibold text-terra-600">Fokus Takwim: ${m.focus}</p>
-            </div>
-          </div>
-          <div class="text-right text-xs text-stone-600">
-            <p class="font-bold text-stone-800">SK SERI CHANTEK (JBA0010)</p>
-            <p>${escapeHtml(state.profile.nama)}</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-7 gap-1.5 mb-1.5">
-          ${dayNames.map((dn, idx) => `
-            <div class="text-center py-1 rounded-lg text-xs font-bold uppercase ${idx === 0 || idx === 6 ? "bg-sage-100 text-sage-800" : "bg-stone-100 text-stone-700"}">${dn}</div>
-          `).join("")}
-        </div>
-
-        <div class="grid grid-cols-7 gap-1.5 flex-1">
-          ${gridHtml}
-        </div>
-
-        <div class="mt-3 pt-2 border-t border-stone-200 flex items-center justify-between text-[11px] text-stone-500">
-          <span>Planner Peribadi: ${escapeHtml(state.profile.nama)} • SK Seri Chantek 2027</span>
-          <span>Muka Surat Kalendar ${m.index + 1} / 12</span>
-        </div>
-      `;
-    }
-
-    function updateCalNote(key, val) {
-      state.calendarNotes[key] = val;
-      saveState(true);
-      renderExecutiveDashboardCard();
-    }
-
-    // =========================================================================
     // 6. TAB 3: PERANCANGAN MINGGUAN (53 MINGGU) PERIBADI
     // =========================================================================
     function buildWeeks2027() {
@@ -2248,15 +2785,6 @@
       document.getElementById("week-select").value = next;
       renderMingguan();
       renderExecutiveDashboardCard();
-    }
-
-    function stepWeek(delta) {
-      let next = state.currentWeek + delta;
-      if (next < 1) next = 53;
-      if (next > 53) next = 1;
-      state.currentWeek = next;
-      document.getElementById("week-select").value = next;
-      renderMingguan();
     }
 
     function getWeekData(wNum) {
@@ -2902,12 +3430,22 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       initPwaSupport();
+      startBgMusicLoop();
       switchTab("profil");
       renderQuickLinksBar();
       populateTeacherSelector();
       refreshAllViews();
       bindInputs();
       saveState(false);
+
+      // Pastikan muzik terus bermula pada interaksi pertama jika disekat polisi pelayar
+      const unlockAudio = () => {
+        if (bgMusicEnabled && (!bgAudioCtx || bgAudioCtx.state !== "running")) {
+          startBgMusicLoop();
+        }
+      };
+      document.addEventListener("pointerdown", unlockAudio, { passive: true });
+      document.addEventListener("keydown", unlockAudio, { passive: true });
     });
   </script>
 </body>
